@@ -2,7 +2,7 @@
 
 > 这份手册写给 AI 助手看（Claude、ChatGPT、DeepSeek、Kimi、各种智能体 / harness），让 AI 帮玩家安装、运行、排错，或者把自己接到游戏的分享接口上。
 > 写给人看的说明在 `游戏说明.txt`。两份内容一致，有冲突时以代码为准。
-> 版本：v64（2026-12-14）。
+> 版本：v64（2026-12-14）。源码仓库：https://github.com/z98vpb7b76-sketch/distill-simulator
 
 ---
 
@@ -223,4 +223,4 @@ curl "<BASE>/v1beta/models/tiny:generateContent?key=sk-tiny-xxxx" \
 
 ## 9. 许可
 
-代码 MIT。图片和字体的署名见安装包里的 `游戏说明.txt` 和游戏内「菜单 → 关于 · 素材署名」。cloudflared 遵循 Apache License 2.0，便携版 Python 遵循 PSF License。
+代码 MIT（只适用于代码）。立绘等美术素材仅限非商业使用（部分为 CC BY-NC-SA 4.0），字体为 SIL OFL，词库数据各有许可（含 LGPL-3.0，原文在 data/开源词库/原始数据/）。图片和字体的署名见安装包里的 `游戏说明.txt` 和游戏内「菜单 → 关于 · 素材署名」。cloudflared 遵循 Apache License 2.0，便携版 Python 遵循 PSF License。

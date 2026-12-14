@@ -24,4 +24,4 @@
 - 跨网给外地朋友玩：点「开启临时公网链接」。**Releases 里的压缩包已自带 cloudflared**；从源码运行时，请到 Cloudflare 官方发布页 https://github.com/cloudflare/cloudflared/releases 下载 `cloudflared-windows-amd64.exe`，改名为 `cloudflared.exe` 放进 `tools/` 文件夹（链接在关闭分享或关掉游戏时失效）。
 
 ## 许可
-代码 MIT（见 LICENSE）；图片和字体见 ASSETS.md。
+代码 MIT（见 LICENSE，只适用于代码）；图片、字体、词库数据不适用 MIT，见 ASSETS.md（立绘等素材仅限非商业使用）。

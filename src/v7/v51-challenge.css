@@ -1,0 +1,337 @@
+/* v51: challenge presentation only; card face artwork is inherited unchanged. */
+html body.challenge15.v51{--v51-paper:#fffaf0;--v51-ink:#70503c;--v51-coral:#ff9c8d;--v51-blue:#a9d8ff;--v51-yellow:#ffdf83;--v51-mint:#b7e3c9;--v51-shadow:0 5px 0 #926c4b38,0 10px 22px #40261626;font-family:'ResourceHanRounded','YouYuan','Microsoft YaHei',sans-serif;color:var(--v51-ink)}
+html body.v51 #stage,html body.v51 button,html body.v51 select{font-family:inherit}
+html body.v51 #stage>header{height:60px!important;margin:9px 70px 5px 14px!important;padding:8px 16px!important;gap:12px!important;border:4px solid white!important;border-radius:28px!important;background:var(--v51-paper)!important;box-shadow:var(--v51-shadow)!important;color:var(--v51-ink)!important}
+html body.v51 #stage>header #exam{font-size:17px!important;max-width:38%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}html body.v51 #round{font-weight:700;color:var(--v51-ink)!important}
+html body.v51 #stage>header button,html body.v51 #openBook,html body.v51 #teacherSkill,html body.v51 #again,html body.v51 #closeViewer{background:white!important;border:2px solid #efdab9!important;border-radius:25px!important;color:var(--v51-ink)!important;padding:7px 12px!important}
+html body.v51 #familiarBar{margin:4px 14px!important;padding:7px 12px!important;border:3px solid #fff!important;border-radius:20px!important;background:#fff8e9e8!important;min-height:80px!important;max-height:92px!important;box-shadow:var(--v51-shadow)!important}
+html body.v51 #notes .note{background:#fff!important;border:2px solid #f0dfc7!important;border-radius:15px!important;color:var(--v51-ink)!important;box-shadow:none!important}
+html body.v51 #table{flex:1!important;min-height:0!important;display:grid!important;grid-template-columns:210px minmax(0,1fr) 235px!important;gap:16px!important;padding:8px 16px!important;overflow:visible!important}
+html body.v51 .person.teacher{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;width:100%!important;height:100%!important;min-height:0!important;overflow:visible!important}
+html body.v51 .person.teacher img{height:calc(100% - 85px)!important;width:100%!important;object-fit:contain!important;object-position:bottom!important;mask-image:linear-gradient(90deg,transparent,black 7%,black 93%,transparent),linear-gradient(black 83%,transparent);mask-composite:intersect}
+html body.v51 #teacherSpeech,html body.v51 #guide,html body.v51 #studentSpeech{background:var(--v51-paper)!important;color:var(--v51-ink)!important;border:3px solid #fff!important;border-radius:16px!important;box-shadow:var(--v51-shadow)!important;padding:8px 12px!important;font-size:14px!important;line-height:1.45!important;position:relative!important;inset:auto!important;width:auto!important;max-width:none!important;margin:0 0 8px!important}
+html body.v51 #teacherSpeech{max-height:70px!important;overflow:auto!important;flex:none!important}html body.v51 .person.teacher h2{display:none!important}html body.v51 #teacherSkill{position:absolute!important;bottom:0!important;left:50%!important;transform:translateX(-50%);white-space:nowrap}
+html body.v51 #center{min-height:0!important;display:flex!important;flex-direction:column!important;overflow:visible!important}html body.v51 #playZone{flex:1!important;min-height:0!important;border:3px solid #fff!important;border-radius:25px!important;background:#fffaf1db!important;box-shadow:var(--v51-shadow)!important;color:var(--v51-ink)!important}html body.v51 #playZone>h1{font-size:24px!important;color:#ad8763!important}html body.v51 #centerContent{background:none!important;box-shadow:none!important;max-height:100%!important;overflow:auto!important;padding:8px!important}html body.v51 #centerContent>h2{font-size:21px!important;color:var(--v51-ink)!important;margin:0 0 5px!important}html body.v51 #turnHistory{max-height:26px!important;overflow:auto!important}html body.v51 #buffs{font-size:12px!important;color:var(--v51-ink)!important}
+html body.v51 .model-side{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:5px!important;position:relative!important;padding:0!important;min-width:0!important;overflow:visible!important}html body.v51 .model-side>.particle-model,html body.v51 .model-side>#student,html body.v51 .model-side>h2,html body.v51 #studentSpeech{display:none!important}
+html body.v51 #v51Pet{position:relative;display:grid;grid-template-columns:86px 1fr;grid-template-rows:1fr 1fr;align-items:center;flex:none;width:100%;height:92px;padding:0 8px;border:3px solid white;border-radius:22px;background:var(--v51-paper);color:var(--v51-ink);box-shadow:var(--v51-shadow)}#v51Baby{grid-row:1/3;width:86px;height:88px;object-fit:contain;filter:drop-shadow(0 3px 0 #9b704e38)}#v51Pet b{align-self:end;font-size:19px}#v51Pet small{align-self:start;font-size:12px;margin-top:5px;color:#9a7959}
+#v51Standing{padding:8px 10px;border:3px solid white;border-radius:15px;background:var(--v51-yellow);color:var(--v51-ink);box-shadow:var(--v51-shadow)}#v51Standing b{font-size:16px;display:block}#v51Standing small{font-size:10px;display:block;margin-top:3px}
+html body.v51 .model-side #ranks{flex:1!important;min-height:0!important;max-height:none!important;min-width:0!important;width:100%!important;margin:2px 0 0!important;padding:7px!important;border:3px solid white!important;border-radius:17px!important;background:#fff7cc!important;overflow:auto!important;box-shadow:var(--v51-shadow)!important}html body.v51 #ranks h3{font-size:14px!important;margin:0 0 5px!important;color:var(--v51-ink)!important}html body.v51 #ranks .rank-row{display:flex!important;justify-content:space-between!important;min-height:25px!important;margin:2px 0!important;border:0!important;background:#fffdf6!important;box-shadow:none!important;border-radius:9px!important;color:var(--v51-ink)!important}html body.v51 #ranks .rank-row b{font-size:13px!important}
+html body.v51 #stage #handArea{height:235px!important;min-height:235px!important;flex:none!important;padding-top:0!important;background:transparent!important}html body.v51 #handLabel{color:var(--v51-ink)!important;background:#fffaf1;border:3px solid white;border-radius:20px;padding:3px 12px;display:inline-block}
+html body.v51 #drawPile,html body.v51 #discardPile{background:var(--v51-blue)!important;color:var(--v51-ink)!important;border:4px solid white!important;border-radius:20px!important;box-shadow:var(--v51-shadow)!important}html body.v51 #discardPile{background:var(--v51-mint)!important}html body.v51 #drawPile small,html body.v51 #discardPile small{color:var(--v51-ink)!important}
+html body.v51 #v27ap{background:var(--v51-yellow)!important;border:4px solid white!important;box-shadow:var(--v51-shadow)!important;left:145px!important;bottom:22px!important;width:83px!important;height:83px!important;color:var(--v51-ink)!important}html body.v51 #endTurn{background:var(--v51-coral)!important;border:4px solid white!important;border-radius:25px!important;animation:none!important;color:white!important}html body.v51 #confirmTurn,html body.v51 #confirmTarget{background:var(--v51-mint)!important;color:#426c55!important;border:3px solid white!important;border-radius:22px!important}
+html body.v51 #eventBanner{background:#fff0e8!important;color:#9d5947!important;border:2px solid white!important;border-radius:14px!important;font-size:13px!important;padding:5px 12px!important;margin:2px 15px!important}
+html body.v51 #v51Daily{display:flex;gap:20px;align-items:center;justify-content:space-between;text-align:left;padding:17px 22px;margin:18px 0;background:#e8f4ff;border:4px solid white;border-radius:23px;box-shadow:var(--v51-shadow);color:var(--v51-ink)}html body.v51 #v51Daily h2{font-size:23px;color:var(--v51-ink);font-weight:700;margin:5px 0}#v51Daily span{font-size:13px;color:#5484ad}#v51Daily p{font-size:15px;margin:5px 0}#v51Daily small{color:#7f7363;font-size:13px}html body.v51 #v51Daily.active{background:#e4f4d8}html body.v51 #v51Daily #daily{background:var(--v51-blue)!important;white-space:nowrap;flex:none}
+#v51Half{position:fixed;left:50%;top:100px;transform:translateX(-50%);max-width:calc(90 * 19.2px);z-index:260;border:4px solid white;border-radius:24px;background:#fff0b0;color:#6c5035;padding:17px 25px;font:700 19px 'ResourceHanRounded',sans-serif;box-shadow:var(--v51-shadow)}
+html body.v51 #result{background:#fff8ecd9!important;backdrop-filter:blur(10px);padding:24px!important;overflow:auto!important;color:var(--v51-ink)!important}html body.v51 #result h1,html body.v51 #result h2,html body.v51 #result h3{color:var(--v51-ink)!important}html body.v51 #finalReport,html body.v51 #fullRanks{background:var(--v51-paper)!important;border:4px solid white!important;border-radius:24px!important;padding:16px!important;box-shadow:var(--v51-shadow)!important}html body.v51 #result .rank-row{border-radius:16px!important;border:3px solid white!important;background:#fce9ba!important;color:var(--v51-ink)!important}html body.v51 #result .rank-row.mine{background:#d4eedb!important}html body.v51 #result .score-big{color:#eb8373!important}
+#v51Reveal{max-width:1050px;margin:10px auto 22px;background:var(--v51-paper);border:5px solid white;border-radius:27px;padding:18px 26px;box-shadow:var(--v51-shadow)}.v51-reveal-top{display:flex;align-items:center;gap:22px}.v51-reveal-top>strong{font-size:54px;color:#eb8373}.v51-reveal-top small{font-size:20px}.v51-reveal-top button{margin-left:auto;border-radius:24px!important}#v51Comparisons{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0}.v51-comparison{flex:1;min-width:145px;background:#e6f3fb;border:3px solid white;border-radius:17px;padding:10px;display:grid;gap:3px;font-size:14px}.v51-comparison strong{color:#548368}#v51FinalPlace{font-size:26px;margin:10px 0}#v51FinalHint{font-size:15px}.v51-revealing .result-columns{visibility:hidden}.v51-pop{position:absolute;top:5px;left:25%;background:#fff0b0;border:3px solid white;border-radius:20px;padding:5px 12px;white-space:nowrap;pointer-events:none;z-index:5;font-size:17px;font-weight:700;color:#9b693c}
+.v51-confetti{position:fixed;inset:0;pointer-events:none;z-index:500;overflow:hidden}.v51-confetti i{position:absolute;top:-15px;width:10px;height:18px;animation:v51confetti 1.3s ease-in forwards}@keyframes v51confetti{to{transform:translateY(calc(95 * 10.8px)) rotate(470deg);opacity:0}}
+html body.v51 #challengeTutorial{left:12px!important;top:auto!important;bottom:250px!important;width:192px!important;font-family:inherit!important;font-size:12px!important;border:3px solid white!important;border-radius:16px!important}html body.v51 #demo-status{top:auto!important;bottom:8px!important;right:15px!important}
+@media(max-height:720px){html body.v51 #stage #handArea{height:205px!important;min-height:205px!important}html body.v51 #table{grid-template-columns:175px minmax(0,1fr) 210px!important;gap:12px!important}html body.v51 #familiarBar{max-height:78px!important;min-height:70px!important}html body.v51 #v51Pet{height:70px;grid-template-columns:65px 1fr}#v51Baby{width:65px;height:66px}#v51Pet b{font-size:16px}html body.v51 #ranks .rank-row{min-height:22px!important;padding:3px 6px!important}html body.v51 #challengeTutorial{bottom:215px!important;width:170px!important}html body.v51 #teacherSpeech{font-size:12px!important}html body.v51 #guide{padding:4px 9px!important;font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){html body.v51 *,html body.v51 *:before,html body.v51 *:after{animation:none!important;scroll-behavior:auto!important}}
+/* Keep the picking panel and hand in separate rows, including 660px windows. */
+html body.challenge15.v51 #centerContent{gap:5px!important;justify-content:flex-start!important}
+html body.challenge15.v51 #centerContent:has(.inline-picker){position:absolute!important;inset:0!important;transform:none!important;width:100%!important;max-width:none!important;padding:8px!important;overflow:auto!important}
+html body.challenge15.v51 #centerContent:has(.inline-picker)>h2{font-size:20px!important;line-height:24px!important;letter-spacing:0!important;flex:none!important;color:var(--v51-ink)!important}
+html body.challenge15.v51 #centerContent .inline-picker{flex:none!important;gap:8px!important;zoom:.79}
+html body.challenge15.v51 #centerContent .inline-picker .card{width:230px!important;height:300px!important;max-width:none!important}
+html body.challenge15.v51 #centerContent .inline-actions{flex:none!important;margin:0!important;min-height:39px!important}
+html body.challenge15.v51 #confirmTurn{height:38px!important;min-height:38px!important;padding:5px 16px!important;width:175px!important}
+html body.challenge15.v51 #stage #hand{height:210px!important;align-items:flex-end!important;padding-bottom:0!important}
+html body.challenge15.v51 #stage #handArea{padding:0 165px 0 230px!important;gap:8px!important}
+html body.challenge15.v51 #handLabel{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:12px!important;z-index:0}
+html body.challenge15.v51 #stage #drawPile,html body.challenge15.v51 #stage #discardPile{position:absolute!important;bottom:15px!important;width:128px!important;min-width:128px!important;height:154px!important}
+html body.challenge15.v51 #stage #drawPile{left:16px!important}html body.challenge15.v51 #stage #discardPile{right:16px!important}
+html body.challenge15.v51 #ranks .rank-row{padding:3px 7px!important;height:26px!important;min-height:26px!important;font-size:13px!important}
+html body.challenge15.v51 #ranks h3{font-size:13px!important}
+html body.challenge15.v51 #v51Standing b{font-size:14px!important}html body.challenge15.v51 #v51Standing{padding:6px 8px!important}
+html body.challenge15.v51 .rules{padding:18px 22px!important}
+html body.challenge15.v51 .rules h1{font-size:32px!important;margin:5px 0 12px!important}
+html body.challenge15.v51 #v51Daily{padding:12px 18px!important;margin:12px 0!important}
+html body.challenge15.v51 .rules .teacher-option{padding:4px!important;min-height:105px!important}
+html body.challenge15.v51 .rules .teacher-option img{height:96px!important}
+html body.challenge15.v51 .rules .teacher-start-heading{margin:12px 0 8px!important}
+html body.challenge15.v51 #begin{background:var(--v51-coral)!important;border-color:white!important;color:#633f32!important}
+html body.challenge15.v51 #endTurn{color:#633f32!important}
+html body.challenge15.v51 #v51Daily #daily{background:var(--v51-blue)!important;border-color:white!important}
+@media(max-height:720px){
+ html body.challenge15.v51 #stage #hand{height:190px!important}
+ html body.challenge15.v51 #stage #hand .card.in-hand{width:132px!important;height:185px!important}
+ html body.challenge15.v51 #centerContent .inline-picker{zoom:.54}
+ html body.challenge15.v51 #centerContent .inline-picker .card{width:240px!important;height:300px!important}
+ html body.challenge15.v51 #centerContent .inline-picker .card .effect{font-size:22px!important}
+ html body.challenge15.v51 #centerContent .inline-picker .card .leaf{font-size:19px!important}
+ html body.challenge15.v51 #v51Standing small{font-size:9px!important}
+ html body.challenge15.v51 .rules h1{font-size:27px!important}
+ html body.challenge15.v51 .rules .teacher-option img{height:68px!important}
+ html body.challenge15.v51 .rules .teacher-option{min-height:83px!important}
+ html body.challenge15.v51 #v51Daily h2{font-size:20px!important}
+ html body.challenge15.v51 #v51Daily{padding:8px 15px!important;margin:8px 0!important}
+ html body.challenge15.v51 .rules .eyebrow{display:none!important}
+}
+/* Final responsive sizing; keep confirmations visible without scrolling. */
+html body.challenge15.v51 #stage #handArea{position:relative!important}
+html body.challenge15.v51 #handLabel{top:0!important}
+html body.challenge15.v51 #guide{min-height:0!important}
+html body.challenge15.v51 #centerContent .inline-picker .card{flex:0 0 230px!important}
+html body.challenge15.v51 #centerContent .inline-picker{zoom:.73!important}
+html body.challenge15.v51 .rules .teacher-option{height:130px!important}
+html body.challenge15.v51 .rules .teacher-start-heading{padding:0!important;font-size:15px!important}
+html body.challenge15.v51 .rules .setup-exam{margin:8px 0!important}
+html body.challenge15.v51 .rules #begin{margin:10px 0!important;height:48px!important;padding:7px 32px!important;font-size:20px!important}
+html body.challenge15.v51 .rules #startExam{margin:6px!important;font-size:14px!important}
+html body.challenge15.v51 .rules .teacher-start{margin:8px 0!important}
+html body.challenge15.v51 #ranks .rank-row{height:22px!important;min-height:22px!important;padding:1px 6px!important}
+html body.challenge15.v51 #ranks{padding:5px!important}
+@media(max-height:720px){
+ html body.challenge15.v51 #centerContent .inline-picker{zoom:.51!important}
+ html body.challenge15.v51 #centerContent .inline-picker .card{flex-basis:255px!important;height:280px!important}
+ html body.challenge15.v51 #centerContent .inline-picker .card .name{font-size:24px!important}
+ html body.challenge15.v51 .rules .teacher-option{height:93px!important}
+ html body.challenge15.v51 .rules .teacher-start-heading span{font-size:12px!important}
+ html body.challenge15.v51 #v51Daily p{margin:2px 0!important;font-size:13px!important}
+ html body.challenge15.v51 #v51Daily h2{margin:2px 0!important}
+ html body.challenge15.v51 .rules .setup-exam{margin:3px 0!important}
+ html body.challenge15.v51 .rules{padding:12px 20px!important}
+ html body.challenge15.v51 #ranks h3{margin:0 0 2px!important}
+ html body.challenge15.v51 #ranks .rank-row{height:20px!important;min-height:20px!important;font-size:12px!important}
+ html body.challenge15.v51 #v51Standing{padding:4px 7px!important}
+}
+html body.challenge15.v51 #handLabel{left:16px!important;top:7px!important;transform:none!important;font-size:12px!important;z-index:1!important}
+html body.challenge15.v51 #stage.v24-picking #hand .card{transform:translateY(var(--rise)) rotate(var(--tilt))!important;filter:none!important;pointer-events:none!important}
+html[data-theme=night] body.challenge15.v51 #ranks :is(b,span,h3){color:var(--v51-ink)!important}
+html[data-theme=night] body.challenge15.v51 #stage>header :is(button,#round,#apMeter){background:var(--v51-paper)!important;color:var(--v51-ink)!important}
+html[data-theme=night] body.challenge15.v51 #v27ap{background:var(--v51-yellow)!important;color:var(--v51-ink)!important;border-color:white!important}
+html body.challenge15.v51 .person.teacher:has(#challengeTutorial) #teacherSpeech{visibility:hidden!important}
+html body.challenge15.v51 #challengeTutorial{position:absolute!important;left:0!important;top:0!important;bottom:auto!important;width:100%!important;max-height:calc(100% - 56px)!important;overflow:auto!important;padding:10px!important;background:var(--v51-paper)!important;color:var(--v51-ink)!important}
+html body.challenge15.v51 #eventBanner{color:#80503b!important}
+html body.challenge15.v51 #demo-status{background:var(--v51-paper)!important;color:var(--v51-ink)!important;border:3px solid white!important;border-radius:16px!important}
+html body.challenge15.v51 #demo-status button{background:white!important;color:var(--v51-ink)!important;border-radius:20px!important}
+@media(max-height:720px){html body.challenge15.v51 .rules .teacher-option img{height:55px!important}html body.challenge15.v51 .rules .teacher-option b{font-size:13px!important;margin-top:2px!important}}
+html body.challenge15.v51 #centerContent .inline-picker{zoom:var(--v51-fit,.6)!important}
+html body.challenge15.v51 #centerContent .inline-actions>.muted{font-size:11px!important}
+/* Give choosing cards the vertical space they need on short windows. */
+html body.challenge15.v51 #centerContent .inline-actions{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:nowrap!important;width:100%!important;height:38px!important;min-height:38px!important}
+html body.challenge15.v51 #centerContent .inline-actions>.muted{display:none!important}
+html body.challenge15.v51 #stage #hand .card.in-hand{min-width:0!important;flex:0 0 auto!important}
+@media(max-height:720px){
+ html body.challenge15.v51 #stage.v24-picking #guide{display:none!important}
+ html body.challenge15.v51 #stage.v24-picking #handArea{height:175px!important;min-height:175px!important}
+ html body.challenge15.v51 #stage.v24-picking #hand{height:170px!important}
+ html body.challenge15.v51 #stage.v24-picking #hand .card.in-hand{width:116px!important;height:162px!important}
+}
+html[data-theme=night] body.challenge15.v51 #stage>header :is(#exam,a,#round,#apMeter,button){color:#70503c!important;background:#fffaf0!important}
+html[data-theme=night] body.challenge15.v51 #notes .note small,html[data-theme=night] body.challenge15.v51 #skipTurn,html[data-theme=night] body.challenge15.v51 #settingsHome{color:#70503c!important}
+html[data-theme=night] body.challenge15.v51.v50p #stage>header #round,html[data-theme=night] body.challenge15.v51.v50p #stage>header #apMeter{background:#fffaf0!important;color:#70503c!important}
+html body.challenge15.v51 #stage.v24-picking #hand .card{transform:translateY(calc(var(--rise) - 10px)) rotate(var(--tilt))!important}
+
+/* v52：提示条统一成贴纸样式；成绩页打开时挪到底部，不再压住"再组一局"和成绩卡 */
+html body.v51 #toast{padding:10px 24px!important;border:4px solid #fff!important;border-radius:999px!important;background:#fffaf0!important;color:#70503c!important;font-size:18px;font-weight:700;box-shadow:0 5px 0 #926c4b38,0 10px 22px #40261626!important}
+html body.v51:has(#result:not([hidden])) #toast{top:auto!important;bottom:26px!important;background:#ffdf83!important}
+
+/* v53：事件横幅没内容时不占位 */
+html body.v51 #eventBanner:empty,html body.v51 #eventBanner[hidden]{display:none!important}
+
+/* v53：和普通模式统一：顶栏改成漂浮的小药丸，老师放大，排行榜做成同款便利贴 */
+html body.v51 #stage>header{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none;height:auto!important;gap:12px!important;padding:6px 0!important}
+html body.v51 #stage>header>*{pointer-events:auto}
+html body.v51 #stage>header>a,html body.v51 #stage>header #exam,html body.v51 #stage>header #round,html body.v51 #stage>header #apMeter{background:#fffaf1!important;border:4px solid #fff!important;border-radius:999px!important;padding:8px 20px!important;box-shadow:0 4px 0 #e2d2b2,0 10px 18px #40261622;font-weight:700;color:#6b4a36!important;text-decoration:none;font-size:18px!important}
+html body.v51 #stage>header #exam{font-size:22px!important;padding:8px 22px 8px 14px!important;transform:rotate(-1deg)}
+html body.v51 #stage>header #exam::before{content:'考';display:inline-grid;place-items:center;width:34px;height:34px;margin-right:10px;border-radius:50%;background:#ff9a8b;color:#fff;font-size:18px;vertical-align:middle}
+html body.v51 #stage>header #round::before{content:'回';display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;border-radius:50%;background:#ffd76b;color:#8a5a12;font-size:16px;vertical-align:middle}
+html body.v51 #stage>header #apMeter::before{content:'行';display:inline-grid;place-items:center;width:30px;height:30px;margin-right:8px;border-radius:50%;background:#a8d8ff;color:#2f5f8f;font-size:16px;vertical-align:middle}
+html body.v51 #stage>header button{border:4px solid #fff!important;box-shadow:0 4px 0 #e2d2b2,0 8px 14px #40261618;font-weight:700}
+html body.v51 #ranks{transform:rotate(1.2deg);border-radius:6px 6px 26px 6px!important;box-shadow:0 8px 18px #3a1f1033!important;position:relative}
+html body.v51 #ranks::before{content:'';position:absolute;left:50%;top:-12px;width:30px;height:30px;margin-left:-15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a8b,#e0685a);box-shadow:0 4px 6px #0003}
+html body.v51 #ranks h3,html body.v51 #ranks>b:first-child{text-align:center}
+html body.v51 #teacher{transform:scale(1.28);transform-origin:50% 100%}
+html body.v51 #ranks{padding-top:30px!important}
+html body.v51 #ranks::before{top:-10px!important}
+
+/* v53b：继续和普通模式统一——熟悉度条、出牌区、小模型、结束回合都去掉"面板感"，改成贴在桌面上的贴纸 */
+html body.v51 #familiarBar{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body.v51 #familiarBar h2{background:#fffaf1!important;border:4px solid #fff!important;border-radius:999px!important;padding:6px 16px!important;box-shadow:0 4px 0 #e2d2b2;color:#e0685a!important;font-weight:700}
+html body.v51 #notes>*{background:#fffaf1!important;border:4px solid #fff!important;border-radius:20px!important;box-shadow:0 4px 0 #e2d2b2,0 8px 14px #40261614!important}
+html body.v51 #playZone{background:rgba(255,250,241,.38)!important;border:4px dashed rgba(255,255,255,.85)!important;border-radius:36px!important;box-shadow:none!important;backdrop-filter:none!important}
+html body.v51 #playZone:has(#centerContent:not(:empty)){background:rgba(255,250,241,.82)!important;border-style:solid!important;box-shadow:0 8px 0 #e2d2b2,0 18px 30px #40261622!important}
+html body.v51 #v51Pet{background:transparent!important;border:0!important;box-shadow:none!important;height:150px!important;grid-template-columns:140px 1fr!important}
+html body.v51 #v51Baby{width:140px!important;height:140px!important;filter:drop-shadow(0 0 22px rgba(255,236,190,.9)) drop-shadow(0 12px 10px rgba(80,40,10,.3))}
+html body.challenge15.v51 #endTurn:not(:disabled){background:#ff9a8b!important;color:#fff!important;border:4px solid #fff!important;border-radius:999px!important;box-shadow:0 6px 0 #e0685a,0 12px 20px #3a1f1033!important;font-weight:700}
+html body.v51 .model-side #ranks{padding-top:34px!important}
+html body.v51 #v51Pet b{color:#6b4a36!important;text-shadow:0 0 6px #fffaf1,0 0 3px #fffaf1}
+html body.v51 #v51Pet small{color:#8a6a4a!important;text-shadow:0 0 6px #fffaf1}
+html body.challenge15.v51 .model-side #v51Pet b,html[data-theme] body.challenge15.v51 .model-side #v51Pet b{color:#6b4a36!important;-webkit-text-fill-color:#6b4a36!important}
+html body.challenge15.v51 .model-side #v51Pet small,html[data-theme] body.challenge15.v51 .model-side #v51Pet small{color:#8a6a4a!important;-webkit-text-fill-color:#8a6a4a!important}
+html body.challenge15.v51 #v51Pet,html body.challenge15.v51 #v51Pet *{opacity:1!important}html body.challenge15.v51 #v51Pet small{font-size:13px!important;font-weight:700}
+
+/* v53c：真正的重排——老师改成和普通模式一样的大立绘站在左边，小模型放大，出牌区、手牌给老师让位 */
+html body.v51 #table{grid-template-columns:minmax(0,1fr) 280px!important;gap:0 16px!important}
+html body.v51 #center{margin-left:max(260px,calc(19 * 19.2px))!important}
+html body.v51 .person.teacher{position:fixed!important;left:0!important;bottom:0!important;top:auto!important;width:max(360px,calc(30 * 19.2px))!important;height:min(calc(88 * 10.8px),980px)!important;z-index:4;pointer-events:none;padding:0!important}
+html body.v51 .person.teacher img#teacher{transform:none!important;position:absolute!important;left:calc(-1 * 19.2px)!important;bottom:0!important;height:100%!important;width:100%!important;object-fit:contain!important;object-position:left bottom!important;pointer-events:auto;mask-image:linear-gradient(90deg,#000 80%,transparent),linear-gradient(#000 90%,transparent)!important;mask-composite:intersect!important}
+html body.v51 #teacherSpeech{position:absolute!important;left:max(150px,calc(10 * 19.2px))!important;top:calc(-6 * 10.8px)!important;width:min(280px,calc(16 * 19.2px))!important;max-height:none!important;z-index:6;pointer-events:auto;font-size:15px!important;border-radius:22px!important}
+html body.v51 #teacherSkill{z-index:6!important;pointer-events:auto;bottom:auto!important;top:calc(-1 * 10.8px)!important;left:max(150px,calc(10 * 19.2px))!important;transform:none!important}
+html body.v51 #stage #handArea{padding-left:max(330px,calc(24 * 19.2px))!important}
+html body.v51 #stage #drawPile,html body.v51 #stage #discardPile,html body.v51 #v27ap,html body.v51 #handLabel{z-index:7!important}
+html body.v51 #v51Pet{grid-template-columns:1fr!important;grid-template-rows:auto auto auto!important;height:auto!important;justify-items:center;text-align:center;padding:0!important}
+html body.v51 #v51Baby{grid-row:auto!important;width:min(190px,calc(17 * 10.8px))!important;height:min(190px,calc(17 * 10.8px))!important}
+/* v53d：老师按图片本身的高度站在左下角；气泡和技能钮挂在头顶上方 */
+html body.v51 .person.teacher{width:min(calc(38 * 19.2px),820px)!important;height:auto!important}
+html body.v51 .person.teacher img#teacher{position:relative!important;left:calc(-1 * 19.2px)!important;bottom:auto!important;width:100%!important;height:auto!important;max-height:calc(84 * 10.8px)!important;object-fit:contain!important;display:block}
+html body.v51 #teacherSpeech{top:auto!important;bottom:calc(100% - calc(2 * 10.8px))!important;left:8%!important}
+html body.v51 #teacherSkill{top:auto!important;bottom:calc(100% - calc(2 * 10.8px))!important;left:62%!important}
+html body.v51 #teacherSkill{left:8%!important;bottom:calc(100% + calc(5 * 10.8px))!important}
+/* v53e：小窗口适配 */
+html body.v51 .person.teacher img#teacher{max-height:min(calc(84 * 10.8px),calc(64 * 10.8px) + 90px)!important}
+html body.v51 #teacherSkill{bottom:calc(100% - calc(2 * 10.8px) - 54px)!important;left:12%!important}
+@media(max-height:800px){
+ html body.v51 .person.teacher img#teacher{max-height:calc(58 * 10.8px)!important}
+ html body.v51 #teacherSpeech{font-size:13px!important;padding:6px 10px!important}
+ html body.v51 .model-side #ranks{min-height:150px!important}
+ html body.v51 #v51Baby{width:min(120px,calc(14 * 10.8px))!important;height:min(120px,calc(14 * 10.8px))!important}
+}
+html body.v51 #teacherSkill{width:max-content!important;max-width:none!important;padding:6px 18px!important}
+html body.v51 .model-side #ranks{overflow:auto!important}
+/* v53f：手牌排成真正的扇形；小窗口里老师不再缩得太小、排行榜不再顶出去 */
+html body.challenge15.v51 #stage:not(.v24-picking) #hand .card.in-hand:not(:hover){transform:translateY(calc(var(--rise,0px)*2.6)) rotate(calc(var(--tilt,0deg)*2.1))!important}
+html body.challenge15.v51 #stage:not(.v24-picking) #hand{padding-top:14px!important}
+@media(max-height:800px){
+ html body.v51 .person.teacher img#teacher{max-height:calc(66 * 10.8px)!important}
+ html body.v51 .model-side #ranks{min-height:96px!important}
+ html body.v51 #v51Baby{width:min(100px,calc(13 * 10.8px))!important;height:min(100px,calc(13 * 10.8px))!important}
+ html body.v51 #v51Pet b{font-size:15px!important}
+}
+
+/* v53g：卡牌换成和普通模式一样的贴纸卡——彩色圆角、白边、顶部色块；去掉旧的复古金属牌框 */
+html body.v51 .card.card{--cc:#ff9a8b;--cd:#e0685a;background:#fffaf1!important;background-image:none!important;border:5px solid #fff!important;border-radius:11% / 8%!important;box-shadow:0 7px 0 rgba(140,96,60,.32),0 14px 20px rgba(60,30,10,.28)!important;overflow:hidden!important;filter:none!important;font-family:'ResourceHanRounded','YouYuan','幼圆','Microsoft YaHei',sans-serif}
+html body.v51 .card.answer-card{--cc:#8ec8ff;--cd:#3a78b8}
+html body.v51 .card.process-card{--cc:#ffd76b;--cd:#b7791a}
+html body.v51 .card.draw-card{--cc:#8fdcb8;--cd:#2f8f66}
+html body.v51 .card.review-card{--cc:#c8b4ff;--cd:#7a5ac8}
+html body.v51 .card.test-card{--cc:#8fd8e0;--cd:#2f8f9a}
+html body.v51 .card.quality-card,html body.v51 .card.clean-card{--cc:#ffb86b;--cd:#b8691a}
+html body.v51 .card.tool-card{--cc:#ff9a8b;--cd:#e0685a}
+html body.v51 .card::after{display:block!important;content:''!important;position:absolute;left:0;right:0;top:0;bottom:auto;height:47%;border:0!important;border-radius:0 0 42% 42% / 0 0 24% 24%;background:var(--cc)!important;z-index:0;pointer-events:none}
+html body.v51 .card>*{z-index:1}
+html body.v51 .card .cost{background:#fff!important;color:var(--cd)!important;border:3px solid var(--cc)!important;box-shadow:0 3px 0 rgba(0,0,0,.14)!important;font-family:inherit!important;font-weight:700!important;z-index:3!important}
+html body.v51 .card .name{color:#fff!important;font-weight:700!important;text-shadow:0 2px 0 rgba(0,0,0,.2)!important;top:15.5%!important}
+html body.v51 .card .art{color:#fff!important}
+html body.v51 .card .leaf{color:#9a7959!important;top:51%!important}
+html body.v51 .card .effect{color:#6b4a36!important;font-weight:600;top:61%!important}
+html body.v51 .card .unaffordable{color:#e0685a!important;font-weight:700}
+html body.v51 .card.rarity-rare{box-shadow:0 0 0 3px #ffe9a6,0 7px 0 rgba(140,96,60,.32),0 14px 20px rgba(60,30,10,.28)!important}
+html body.v51 .card.rarity-legendary{box-shadow:0 0 0 4px #ffd24a,0 0 22px 4px #ffe58a99,0 7px 0 rgba(140,96,60,.32),0 14px 20px rgba(60,30,10,.28)!important}
+html body.v51 .card[aria-disabled=true]{filter:saturate(.45) brightness(.97)!important}
+html body.v51 .card.selected{box-shadow:0 0 0 4px #ffd76b,0 10px 20px rgba(60,30,10,.35)!important}
+
+/* 点老师（大模型）出来的聊天框：换成大一些的贴纸样式，不再是小小的灰面板 */
+html body.v51 #v20Chat{background:#fffaf1!important;color:#6b4a36!important;border:6px solid #fff!important;border-radius:30px!important;box-shadow:0 9px 0 #e2d2b2,0 24px 44px #3a1f1040!important;width:min(560px,calc(calc(100 * 19.2px) - 24px))!important;max-height:min(calc(78 * 10.8px),720px)!important;font-family:'ResourceHanRounded','YouYuan','幼圆','Microsoft YaHei',sans-serif}
+html body.v51 #v20ChatHead{border-bottom:3px dashed #f0d9b5!important;color:#e0685a!important;font-size:22px;font-weight:700;padding:14px 18px!important}
+html body.v51 #v20ChatHead button{border:3px solid #f0d9b5;border-radius:50%;background:#fff;color:#8a6a4a;width:38px;height:38px;padding:0}
+html body.v51 #v20Messages{max-height:min(calc(46 * 10.8px),420px)!important;min-height:140px!important;font-size:18px!important;line-height:1.7!important;padding:16px 18px!important}
+html body.v51 #v20Messages p{background:#fff3d6!important;color:#6b4a36!important;border-radius:18px!important;padding:10px 14px!important}
+html body.v51 #v20Controls{border-top:3px dashed #f0d9b5!important;padding:14px 18px!important}
+html body.v51 #v20Controls input{background:#fff!important;color:#6b4a36!important;border:3px solid #f0d9b5!important;border-radius:18px!important;font-size:17px!important;padding:12px!important}
+html body.v51 #v20Controls button,html body.v51 #v20Suggestions button{border:3px solid #fff!important;border-radius:999px!important;background:#ffd76b!important;color:#8a5a12!important;font-weight:700;font-size:15px!important;padding:8px 16px!important}
+html body.v51 #v20Suggestions button{background:#fff3d6!important;color:#6b4a36!important;text-align:left;border-radius:16px!important}
+html body.v51 #v20Hints button{color:#e0685a!important;font-size:14px}
+html body.v51 #v20Help,html body.v51 #v20Chat .source{color:#8a6a4a!important;font-size:14px!important}
+html body.v51 .card.rarity-rare::after,html body.v51 .card.rarity-legendary::after{inset:0 0 auto 0!important;height:47%!important;border:0!important;border-radius:0 0 42% 42% / 0 0 24% 24%!important}
+html body.v51 .card .type{display:block!important;font-size:7.4cqw!important;color:#fff!important;opacity:.9;right:8%!important;top:3%!important;left:auto!important;letter-spacing:0}
+
+/* v54：手牌放大、牌里不再出现滚动条、牌库和弃牌改成叠牌堆 */
+html body.v51 #stage #handArea{height:min(calc(36 * 10.8px),330px)!important;min-height:0!important}
+html body.challenge15.v51 #stage #hand{height:min(calc(34 * 10.8px),310px)!important}
+html body.challenge15.v51 #stage #hand .card.in-hand{height:min(calc(31 * 10.8px),290px)!important;width:calc(min(calc(31 * 10.8px),290px)/1.4)!important}
+html body.challenge15.v51 #stage.v24-picking #handArea{height:min(calc(30 * 10.8px),270px)!important}
+html body.challenge15.v51 #stage.v24-picking #hand{height:min(calc(28 * 10.8px),250px)!important}
+html body.challenge15.v51 #stage.v24-picking #hand .card.in-hand{height:min(calc(26 * 10.8px),240px)!important;width:calc(min(calc(26 * 10.8px),240px)/1.4)!important}
+html body.v51 #playZone .card,html body.v51 .inline-picker .card{height:min(calc(37 * 10.8px),340px)!important;width:calc(min(calc(37 * 10.8px),340px)/1.4)!important}
+html body.v51 .card .effect,html body.v51 .card .leaf,html body.v51 .card .name{overflow:hidden!important;scrollbar-width:none!important;-ms-overflow-style:none!important}
+html body.v51 .card *::-webkit-scrollbar{display:none!important}
+html body.v51 .card .effect{max-height:32%!important;display:-webkit-box!important;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+html body.v51 .card .name{font-size:11.5cqw!important}
+html body.v51 .card .leaf{font-size:8.2cqw!important}
+html body.v51 .card .effect{font-size:9.4cqw!important}
+html body.challenge15.v51 #stage #drawPile,html body.challenge15.v51 #stage #discardPile{width:clamp(120px,calc(9 * 19.2px),170px)!important;min-width:0!important;height:clamp(150px,calc(12 * 19.2px),215px)!important;border:5px solid #fff!important;border-radius:24px!important;gap:6px!important}
+html body.challenge15.v51 #stage #drawPile{background:repeating-linear-gradient(135deg,#8ec8ff 0 14px,#a8d6ff 14px 28px)!important;box-shadow:6px -6px 0 -1px #e9f4ff,6px -6px 0 2px #fff,12px -12px 0 -1px #d3e9fc,12px -12px 0 2px #fff,0 10px 20px #40261638!important}
+html body.challenge15.v51 #stage #discardPile{background:repeating-linear-gradient(135deg,#a8e6c6 0 14px,#bdf0d4 14px 28px)!important;border-style:dashed!important;box-shadow:0 10px 20px #40261638!important}
+html body.v51 #drawPile>span,html body.v51 #discardPile>span{font-size:clamp(34px,calc(3.4 * 19.2px),54px)!important;color:#fff!important;text-shadow:0 3px 0 rgba(0,0,0,.18)!important;line-height:1}
+html body.v51 #drawPile b,html body.v51 #discardPile b{background:#fff;color:#6b4a36!important;border-radius:999px;padding:3px 16px;font-size:clamp(17px,calc(1.5 * 19.2px),24px)!important;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+html body.v51 #drawPile small,html body.v51 #discardPile small{color:#fff!important;font-weight:700;text-shadow:0 1px 0 rgba(0,0,0,.25);font-size:clamp(12px,calc(1 * 19.2px),15px)!important}
+html body.challenge15.v51 #stage #discardPile.drag-over,html body.challenge15.v51 #stage #discardPile:hover{transform:scale(1.05);box-shadow:0 0 0 4px #ffd76b,0 10px 22px #40261644!important}
+html body.challenge15.v51 #stage #drawPile:hover{transform:translateY(-4px)}
+/* v54b：右栏别被手牌挤没；手牌不要被窗口底边切掉 */
+html body.v51 #stage #handArea{height:min(calc(34 * 10.8px),320px)!important}
+html body.challenge15.v51 #stage #hand .card.in-hand{height:min(calc(29 * 10.8px),275px)!important;width:calc(min(calc(29 * 10.8px),275px)/1.4)!important}
+html body.v51 #v51Baby{width:min(160px,calc(13 * 10.8px))!important;height:min(160px,calc(13 * 10.8px))!important}
+html body.v51 #v51Pet b{font-size:16px!important}
+html body.v51 .model-side #ranks{min-height:150px!important;flex:1 1 150px!important}
+
+/* v55：小模型待机漂浮 */
+@keyframes v51float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+html body.v51 #v51Baby{animation:v51float 3.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){html body.v51 #v51Baby{animation:none}}
+
+/* v56：卡牌换成和普通模式一模一样的牌面比例和样式（顶上大色块带高光、大图标、色字标题）并放大 */
+html body.v51 .card.card{border-radius:12% / 8.5%!important}
+html body.v51 .card::after,html body.v51 .card.rarity-rare::after,html body.v51 .card.rarity-legendary::after{height:40%!important;inset:0 0 auto 0!important;border:0!important;background:radial-gradient(circle at 20% 26%,rgba(255,255,255,.55) 0 7cqw,transparent 7.6cqw),radial-gradient(circle at 84% 70%,rgba(255,255,255,.38) 0 5cqw,transparent 5.6cqw),var(--cc)!important;border-radius:0 0 46% 46% / 0 0 32% 32%!important}
+html body.v51 .card .art{top:7%!important;width:30cqw!important;height:30cqw!important;color:#fff!important}
+html body.v51 .card .name{top:43%!important;left:6%!important;right:6%!important;color:var(--cd)!important;text-shadow:none!important;font-size:13.5cqw!important}
+html body.v51 .card .leaf{top:57%!important;font-size:8.4cqw!important;color:#a88360!important}
+html body.v51 .card .effect{top:65%!important;font-size:9.8cqw!important;max-height:30%!important}
+html body.v51 .card .cost{left:4%!important;top:2.5%!important;width:21cqw!important;height:21cqw!important;font-size:12cqw!important;line-height:15cqw!important}
+html body.v51 .card .type{top:3.5%!important;right:7%!important;font-size:7.6cqw!important}
+html body.v51 .card .unaffordable{bottom:4%!important}
+html body.v51 #stage #handArea{height:min(calc(40 * 10.8px),380px)!important}
+html body.challenge15.v51 #stage #hand{height:min(calc(38 * 10.8px),360px)!important}
+html body.challenge15.v51 #stage #hand .card.in-hand{height:min(calc(35 * 10.8px),330px)!important;width:calc(min(calc(35 * 10.8px),330px)/1.48)!important}
+html body.challenge15.v51 #stage.v24-picking #handArea{height:min(calc(34 * 10.8px),320px)!important}
+html body.challenge15.v51 #stage.v24-picking #hand{height:min(calc(32 * 10.8px),300px)!important}
+html body.challenge15.v51 #stage.v24-picking #hand .card.in-hand{height:min(calc(29 * 10.8px),270px)!important;width:calc(min(calc(29 * 10.8px),270px)/1.48)!important}
+html body.v51 #playZone .card,html body.v51 .inline-picker .card{height:min(calc(46 * 10.8px),420px)!important;width:calc(min(calc(46 * 10.8px),420px)/1.48)!important}
+html body.v51 .card .art{top:6%!important;width:36cqw!important;height:36cqw!important;color:#fff!important;opacity:1!important;filter:drop-shadow(0 2px 0 rgba(0,0,0,.15))}
+html body.v51 .card .art svg g{stroke-width:3.4!important}
+html body.v51 .card .name{font-size:15cqw!important;top:42.5%!important}
+html body.v51 .card .leaf{font-size:9.2cqw!important;top:57.5%!important}
+html body.v51 .card .effect{font-size:10.8cqw!important;top:66%!important;-webkit-line-clamp:4}
+html body.v51 .card .art{left:32%!important;width:36%!important;height:auto!important;aspect-ratio:1!important;transform:none!important}
+html body.v51 .card .art svg,html body.v51 .card .art svg *{stroke:#fff!important}
+html body.v51 #stage .card .art,html body.v51 #stage .inline-picker .card .art,html body.v51 #stage #hand .card .art{left:30%!important;top:5%!important;width:40%!important;height:auto!important;aspect-ratio:1!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important}
+html body.v51 #stage .card .art svg{width:100%!important;height:100%!important}
+
+/* v57：卡牌模式和普通模式一样——固定 1920×1080 的舞台，按窗口整体缩放，大小、比例完全一致 */
+html,html body.v51{overflow:hidden!important;height:100%}
+html body.v51 #stage{position:fixed!important;left:50%!important;top:50%!important;width:1920px!important;height:1080px!important;min-height:0!important;max-width:none!important;margin:0!important;transform:translate(-50%,-50%) scale(var(--fit,1))!important;transform-origin:center center!important}
+html body.challenge15.v51 #stage #hand .card.in-hand{width:236px!important;height:350px!important}
+html body.challenge15.v51 #stage #hand{height:390px!important}
+html body.v51 #stage #handArea{height:400px!important;min-height:0!important}
+html body.challenge15.v51 #stage.v24-picking #hand .card.in-hand{width:200px!important;height:296px!important}
+html body.challenge15.v51 #stage.v24-picking #hand{height:330px!important}
+html body.challenge15.v51 #stage.v24-picking #handArea{height:340px!important}
+html body.v51 #playZone .card,html body.v51 .inline-picker .card{width:260px!important;height:385px!important}
+/* 去掉老师图上最耗显卡的遮罩，图标阴影 */
+html body.v51 .person.teacher img#teacher{mask-image:none!important;-webkit-mask-image:none!important;will-change:transform}
+html body.v51 .card .art{filter:none!important}
+html body.v51 #v51Baby{will-change:transform}
+/* v57b */
+html body.challenge15.v51 #stage:not(.v24-picking) #hand .card.in-hand:not(:hover){transform:translateY(calc(var(--rise,0px)*1.3)) rotate(calc(var(--tilt,0deg)*1.35))!important}
+html body.challenge15.v51 #stage #drawPile,html body.challenge15.v51 #stage #discardPile{width:170px!important;height:215px!important}
+html body.challenge15.v51 #stage #roundControls{position:absolute!important;right:215px!important;bottom:56px!important;left:auto!important;z-index:9;width:auto!important;height:auto!important}
+html body.challenge15.v51 #stage #handArea{padding-right:420px!important;padding-left:300px!important}
+html body.challenge15.v51 #stage #endTurn{min-width:150px}
+html body.challenge15.v51 #stage #hand .card.in-hand{width:214px!important;height:317px!important}
+html body.challenge15.v51 #stage #hand{height:360px!important}
+html body.challenge15.v51 #stage #handArea{padding-left:285px!important;padding-right:395px!important;height:380px!important}
+html body.challenge15.v51 #stage.v24-picking #hand .card.in-hand{width:190px!important;height:281px!important}
+
+/* v58：颜色只表示类型，稀有程度只用星星 */
+html body.v51 .card.card[data-cat="教材"]{--cc:#8ec8ff;--cd:#3a78b8}
+html body.v51 .card.card[data-cat="道具"]{--cc:#ff9a8b;--cd:#e0685a}
+html body.v51 .card.card[data-cat="摸牌"]{--cc:#8fdcb8;--cd:#2f8f66}
+html body.v51 .card.card[data-cat="小测"]{--cc:#ffd76b;--cd:#b7791a}
+html body.v51 .card.card.rarity-rare,html body.v51 .card.card.rarity-legendary{box-shadow:0 7px 0 rgba(140,96,60,.32),0 14px 20px rgba(60,30,10,.28)!important;filter:none!important}
+html body.v51 .card.card[aria-disabled=true]{filter:none!important;opacity:.74}
+html body.v51 .card[data-stars]:not([data-stars=""])::before{display:block!important;content:attr(data-stars)!important;position:absolute!important;right:7%;bottom:3.5%;left:auto;top:auto;color:#f0a21c;font-size:13cqw;letter-spacing:1px;text-shadow:0 1px 0 rgba(0,0,0,.18);z-index:4}
+html body.v51 .card[data-stars]:not([data-stars=""])::before{background:none!important;border:0!important;width:auto!important;height:auto!important;padding:0!important;box-shadow:none!important;inset:auto 7% 3.5% auto!important}
+html body.v51 #centerContent .inline-actions{margin-top:64px!important;position:relative}
+html body.v51 #stage #centerContent .inline-actions{transform:translateY(70px)!important}

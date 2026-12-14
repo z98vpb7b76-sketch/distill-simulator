@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大模型模拟器 · API 分享与后台冒充</title>
+<style>
+  @view-transition{navigation:auto}
+  @font-face{font-family:RHR;src:url('../../assets/fonts/ResourceHanRounded/ResourceHanRoundedCN-Regular.woff2') format('woff2');font-weight:400}
+  @font-face{font-family:RHR;src:url('../../assets/fonts/ResourceHanRounded/ResourceHanRoundedCN-Bold.woff2') format('woff2');font-weight:700}
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#131118;--panel:#1c1923;--panel2:#24202d;--line:#3b3347;
+    --ink:#f4ead8;--sub:#b8ab96;--gold:#e6c278;--green:#2ee88a;--coral:#f07167;
+  }
+  body{min-height:100vh;background:radial-gradient(ellipse 80% 60% at 20% 0%,#261f33 0%,#131118 65%);color:var(--ink);font-family:RHR,"Microsoft YaHei",system-ui,sans-serif;line-height:1.5}
+  .wrap{max-width:1360px;margin:0 auto;padding:18px 22px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  .h-left{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .back{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);font-size:14px;font-weight:700}
+  .back:hover{border-color:var(--gold)}
+  h1{font-size:24px;color:var(--gold);letter-spacing:.02em}
+  .sub-note{font-size:13px;color:var(--sub);margin-top:2px}
+  .h-right{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .status-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:var(--panel);border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--sub)}
+  .status-pill i{width:9px;height:9px;border-radius:50%;background:#64748b}
+  .status-pill.on{color:#a7f3d0;border-color:rgba(46,232,138,.45);background:rgba(16,48,36,.55)}
+  .status-pill.on i{background:var(--green);box-shadow:0 0 10px var(--green)}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:9px 15px;font-size:14px;font-weight:700;transition:.15s}
+  button:hover:not(:disabled){border-color:var(--gold)}
+  button:not(.green,.primary,.danger,.active):hover:not(:disabled){background:#2d2738}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button.primary{background:linear-gradient(180deg,#f2d391,#d7ac57);color:#1d150a;border-color:#fae4b3}
+  button.primary:hover:not(:disabled){filter:brightness(1.06)}
+  button.danger{background:rgba(240,113,103,.16);color:#ffb4ad;border-color:rgba(240,113,103,.5)}
+  button.danger:hover:not(:disabled){background:rgba(240,113,103,.28)}
+  button.green{background:linear-gradient(180deg,#3cf098,#21c974);color:#061a10;border-color:#7bf5b8}
+  button.green:hover:not(:disabled){filter:brightness(1.06)}
+  button.sm{padding:5px 11px;font-size:12px;border-radius:8px}
+
+  .grid{display:grid;grid-template-columns:minmax(320px, 440px) minmax(0,1fr);gap:18px;align-items:start}
+  @media(max-width:960px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+  .card h2{font-size:16px;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .sec-note{font-size:12px;color:var(--sub);line-height:1.6}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:13px;color:var(--sub);margin-bottom:5px;font-weight:700}
+  .field input,.field select,textarea{width:100%;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#121017;color:var(--ink);font:inherit;font-size:14px;outline:none}
+  .field input:focus,.field select:focus,textarea:focus{border-color:var(--gold)}
+
+  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+  .mode-btn{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px;text-align:left;background:#16131d;border:1.5px solid var(--line);border-radius:12px}
+  .mode-btn strong{font-size:13px;color:var(--ink)}
+  .mode-btn span{font-size:11px;color:var(--sub);font-weight:400;line-height:1.35}
+  .mode-btn.active{border-color:var(--green);background:rgba(20,56,42,.55);box-shadow:0 0 0 1px rgba(46,232,138,.25)}
+  .mode-btn.active strong{color:#86efac}
+
+  .sliders{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+  .sliders input[type=range]{width:100%;accent-color:var(--gold);padding:0;background:transparent;border:none}
+  .kv{display:flex;align-items:center;gap:8px;background:#121017;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px}
+  .kv code{flex:1;font-family:Consolas,monospace;font-size:12.5px;color:#f6e6c2;word-break:break-all}
+  .kv-label{font-size:12px;color:var(--sub);min-width:64px}
+  .btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .safe-banner{font-size:12px;color:#b8e6cf;background:rgba(16,48,36,.42);border:1px solid rgba(46,232,138,.28);border-radius:10px;padding:10px 12px;line-height:1.6}
+  .warn-box{font-size:13px;color:#ffd2cc;background:rgba(127,29,29,.35);border:1px solid rgba(240,113,103,.45);border-radius:10px;padding:12px;margin-bottom:14px}
+
+  /* 右侧：待接管队列与对话导播台 */
+  .queue-empty{padding:26px 18px;text-align:center;color:var(--sub);border:1.5px dashed var(--line);border-radius:14px;font-size:14px;line-height:1.7}
+  .pending-card{background:linear-gradient(155deg,rgba(20,52,40,.6),#1a1722);border:2px solid var(--green);border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 0 32px rgba(46,232,138,.12)}
+  .p-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:12px;color:#86efac}
+  .p-q{font-size:17px;font-weight:700;color:#fff;background:#10141c;border:1px solid rgba(255,255,255,.1);padding:12px 14px;border-radius:10px;margin-bottom:10px;white-space:pre-wrap;word-break:break-word}
+  .p-draft{font-size:13px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px}
+  .p-draft .tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-bottom:6px}
+  .p-draft .tag.ok{background:rgba(46,232,138,.18);color:#86efac}
+  .p-draft .tag.no{background:rgba(240,113,103,.18);color:#fca5a5}
+  .p-draft pre{font-family:inherit;white-space:pre-wrap;word-break:break-word;color:var(--ink)}
+  .quick-chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 10px}
+  .chip{font-size:12px;padding:4px 10px;border-radius:999px;background:#262133;border:1px solid var(--line);color:#e2d5bd;font-weight:400}
+  .chip:hover{border-color:var(--gold);color:#fff}
+
+  .hist-list{display:flex;flex-direction:column;gap:10px;max-height:480px;overflow:auto;padding-right:4px}
+  .hist-item{background:#16131d;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .hist-meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--sub);margin-bottom:6px}
+  .src-badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+  .src-badge.human{background:rgba(240,113,103,.2);color:#ffb4ad;border:1px solid rgba(240,113,103,.45)}
+  .src-badge.model{background:rgba(46,232,138,.16);color:#86efac;border:1px solid rgba(46,232,138,.4)}
+  .src-badge.timeout{background:rgba(230,194,120,.16);color:#f3dca8;border:1px solid rgba(230,194,120,.4)}
+  .hist-q{font-size:14px;font-weight:700;color:#fff;margin-bottom:6px}
+  .hist-a{font-size:13.5px;color:#dfd4c0;white-space:pre-wrap;word-break:break-word;padding-left:10px;border-left:2px solid var(--line)}
+  .toast{position:fixed;right:22px;bottom:22px;background:#1e293b;border:1px solid var(--green);color:#ecfdf5;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:700;z-index:99;box-shadow:0 12px 30px #0008}
+  .field-help{display:inline-block;margin-top:6px;color:var(--gold);font-size:13px;text-underline-offset:3px}
+  .grid>div{min-width:0}.p-timer{text-align:right}.hist-q{overflow-wrap:anywhere}.queue-empty strong{display:block;color:var(--ink);margin-bottom:4px}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  @media(max-width:600px){.wrap{padding:14px 12px 24px}.card{padding:14px}.back{font-size:12px}.modes{gap:5px}.mode-btn{padding:8px}.kv code{min-width:0}}
+  [hidden]{display:none!important}
+</style>
+<link rel="stylesheet" href="v56-sim.css?v=63"></head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="h-left">
+      <a class="back" href="modes.html">← 回开始页</a>
+      <div>
+        <h1>🎭 大模型模拟器 · API 分享与后台冒充</h1>
+        <div class="sub-note">分享你的小模型。朋友在网页或聊天软件里提问，你在这里决定谁来回答。</div>
+      </div>
+    </div>
+    <div class="h-right">
+      <span class="status-pill" id="statusPill"><i></i><span id="statusText">未开启分享</span></span>
+      <button class="green" id="toggleShare" type="button">开启对外分享</button>
+    </div>
+  </header>
+
+  <div class="warn-box" id="serverWarn" hidden>
+    暂时连不上游戏服务器。请确认 <b>启动游戏.bat</b> 的服务窗口仍在运行，然后刷新本页。
+  </div>
+
+  <div class="grid">
+    <!-- 左栏：模型、接管模式与分享卡片 -->
+    <div>
+      <section class="card">
+        <h2>1. 模型与后台接管模式</h2>
+        <div class="field">
+          <label for="modelSelect">这次分享哪个小模型</label>
+          <select id="modelSelect"></select>
+          <a class="field-help" href="modes.html?library=share">从「我的小模型」选择…</a>
+        </div>
+        <div class="field">
+          <label for="displayName">对朋友显示的模型名（留空则显示 tiny:模型名）</label>
+          <input id="displayName" maxlength="40" placeholder="例如：DeepSeek-Mini 或 tiny:小鲸鱼">
+        </div>
+
+        <label style="display:block;font-size:13px;color:var(--sub);margin-bottom:7px;font-weight:700">谁来回答下一道题</label>
+        <div class="modes" id="modeBtns">
+          <button type="button" class="mode-btn" data-mode="auto">
+            <strong>🤖 纯小模型</strong>
+            <span>让练过的模型自己回答</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="intercept">
+            <strong>🎭 拦截代打</strong>
+            <span>先看草稿，再放行或改写</span>
+          </button>
+          <button type="button" class="mode-btn" data-mode="human">
+            <strong>⌨️ 纯人工冒充</strong>
+            <span>你直接写，朋友逐字看到</span>
+          </button>
+        </div>
+
+        <div class="sliders">
+          <div>
+            <label for="cpsRange" style="font-size:12px;color:var(--sub)">吐字速度：<b id="cpsLabel">32</b> 字/秒</label>
+            <input id="cpsRange" type="range" min="10" max="90" step="2" value="32">
+          </div>
+          <div>
+            <label for="thinkRange" style="font-size:12px;color:var(--sub)">开口前停顿：<b id="thinkLabel">0.65</b> 秒</label>
+            <input id="thinkRange" type="range" min="0" max="3000" step="50" value="650">
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="shareCard">
+        <h2>2. 发给朋友试玩 <button type="button" class="sm" id="rotateToken" hidden>更换口令</button></h2>
+        <div id="shareOffTip" class="sec-note">
+          点击右上角「开启对外分享」后，会在独立端口启动只读问答服务，生成网页聊天链接和 OpenAI 兼容 API。
+        </div>
+        <div id="shareInfo" hidden>
+          <div class="sec-note" style="margin-bottom:6px;color:#a7f3d0"><b>方式 A · 极简网页聊天（朋友免装软件，浏览器直开）</b></div>
+          <div class="kv"><span class="kv-label">聊天链接</span><code id="chatUrl"></code><button class="sm" data-copy="chatUrl">复制</button></div>
+          <div class="btn-row">
+            <button class="sm primary" id="copyMagicUrl" type="button">复制免输口令直达链接</button>
+            <button class="sm" id="openSelfPreview" type="button">本机打开朋友视角自测 ↗</button>
+          </div>
+
+          <div class="sec-note" style="margin:16px 0 6px;color:#f3dca8"><b>方式 B · API 接入（聊天软件、AI 智能体、harness 都能接）</b></div>
+          <div class="kv"><span class="kv-label">API 地址</span><code id="apiBase"></code><button class="sm" data-copy="apiBase">复制</button></div>
+          <div class="kv"><span class="kv-label">访问口令</span><code id="apiToken"></code><button class="sm" data-copy="apiToken" aria-label="复制访问口令">复制</button></div>
+          <div class="kv"><span class="kv-label">模型名</span><code id="apiModel"></code><button class="sm" data-copy="apiModel">复制</button></div>
+          <div class="api-tip">提示：在 Cherry Studio / Chatbox 里，<b>模型名称</b>填上面这行模型名（不要把访问口令 <code>sk-tiny-…</code> 填到模型名称里）。</div>
+          <details class="agent-guide" id="agentGuide">
+            <summary>接进 AI 智能体 / harness（WorkBuddy、Claude Code、Codex、OpenClaw、Cline、DeepSeek Harness…）怎么填</summary>
+            <p>智能体每次都会附带很长的说明书和工具清单，这里会自动忽略，只把<b>最后那句话</b>交给小模型（或交给你冒充）。读文件、执行命令这类「干活」功能用不了，只能聊天。模型名可以随便填，回复会报成对方填的名字。</p>
+            <table class="agent-table">
+              <tr><th>软件用的格式</th><th>地址（Base URL）怎么填</th><th>API Key</th></tr>
+              <tr><td><b>OpenAI 兼容</b><br><span>WorkBuddy、Cherry Studio、Cline、OpenClaw、DeepSeek Harness 等大多数软件</span></td><td><code id="agentOpenai"></code> <button class="sm" data-copy="agentOpenai">复制</button></td><td>访问口令</td></tr>
+              <tr><td><b>Anthropic 兼容</b><br><span>Claude Code 等</span></td><td><code id="agentAnthropic"></code> <button class="sm" data-copy="agentAnthropic">复制</button><br><span>（不带 /v1）</span></td><td>访问口令</td></tr>
+              <tr><td><b>OpenAI Responses</b><br><span>Codex 等</span></td><td>同 OpenAI 兼容那行</td><td>访问口令</td></tr>
+              <tr><td><b>Gemini 兼容</b></td><td>同 Anthropic 兼容那行</td><td>访问口令</td></tr>
+              <tr><td><b>Ollama / 没地方填 Key 的软件</b></td><td><code id="agentKeyUrl"></code> <button class="sm" data-copy="agentKeyUrl">复制</button><br><span>（口令已经写在地址里，别发到公开的地方）</span></td><td>不用填</td></tr>
+            </table>
+          </details>
+
+          <div class="btn-row" style="margin-top:14px;align-items:center">
+            <button class="sm" id="tunnelBtn" type="button">开启临时公网链接（跨网给外地朋友）</button>
+            <span class="sec-note" id="tunnelTip"></span>
+            <div class="tunnel-err" id="tunnelErr" hidden></div>
+          </div>
+          <label class="sec-note" style="display:flex;gap:8px;align-items:center;margin-top:10px;cursor:pointer">
+            <input type="checkbox" id="lanOpen"> 允许同一 WiFi 的设备直接连（关掉后只有本机和公网链接能访问）
+          </label>
+          <div class="sec-note" id="rateNote"></div>
+        </div>
+      </section>
+
+      <div class="safe-banner">
+        <b>分享范围</b>　朋友能向选中的模型提问，每题最多 600 字。关闭分享或退出游戏服务器后，链接立即失效。
+      </div>
+    </div>
+
+    <!-- 右栏（v63）：聊天软件式的访客对话——左边对话列表，点开一段只看这一段，底下回复 -->
+    <div>
+      <section class="card chat-card" id="chatCard">
+        <h2>3. 访客对话 <span class="sec-note" id="pendingCount">正在读取…</span></h2>
+        <div class="chat-wrap">
+          <aside class="chat-list" id="chatList" aria-label="对话列表"><div class="chat-list-empty">还没有人来聊天</div></aside>
+          <div class="chat-main">
+            <div class="chat-head" id="chatHead"></div>
+            <div class="chat-thread" id="chatThread"><div class="queue-empty">正在读取分享状态…</div></div>
+            <div class="chat-composer" id="chatComposer"></div>
+          </div>
+        </div>
+        <div class="sec-note chat-legend">访客的话在右边；回答在左边，下面小字标出是「🤖 小模型答」还是「🎭 你冒充的」。智能体（WorkBuddy、Claude Code 等）每开一段新对话，左边就多一条。</div>
+      </section>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="simulator.js?v=63"></script>
+</body>
+</html>

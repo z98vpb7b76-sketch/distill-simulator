@@ -1,0 +1,61 @@
+/* 由 tools/css_merge.py 合并生成（v12-theme.css），保持原来的加载顺序。改样式请改这个文件。 */
+:root{--bg:#0B0B10;--panel:#15151C;--border:#2A2723;--card:#1B1A21;--inner:#34302A;--gold:#D4B06A;--bright:#F2DDA6;--text:#E9E5DC;--muted:#8F897D;--error:#B13A2C;--unknown:#5E5A52;--low:#8C4A3C;--mid:#C08A4A}
+html,body,#stage{background-color:var(--bg)!important;color:var(--text)}
+body,#stage{background-image:radial-gradient(ellipse at 50% 40%,#D4B06A09,transparent 65%)!important}
+#stage:before,body:before{background-image:linear-gradient(#D4B06A12 1px,transparent 1px),linear-gradient(90deg,#D4B06A12 1px,transparent 1px)!important}
+#stage:after{background-image:radial-gradient(ellipse at center,transparent 35%,#0B0B10dd),radial-gradient(circle at 20% 28%,#D4B06A44 0 1px,transparent 2px)!important}
+.panel,header,#familiarBar,.exam-ticket,.teacher-option,.rule-card,.mode,.overlay,#notebook,#toolbar,#selector,#cartPanel,.speech,#teacherBubble,.person.teacher p{background:var(--panel)!important;border-color:var(--border)!important;color:var(--text)}
+h1,h2,header b,.person.teacher h2,.mode b{color:var(--gold)!important}
+.person.teacher h2{background:var(--panel)}
+small,.muted,.panel-head span,.model-caption,.specialty{color:var(--muted)!important}
+button{background:transparent;border:1px solid var(--gold);color:var(--text)}
+button:hover:not(:disabled){background:#D4B06A12!important;border-color:var(--bright)!important}
+button.next,#begin,#learnPlan:not(:disabled),#endTurn,#startPlan{background:var(--gold)!important;color:var(--bg)!important;border-color:var(--gold)!important}
+button:disabled{opacity:1;color:var(--muted)}
+.quiet-link,header button,#skipAnimations,#skipAnim,#menuToggle,#gameMenuToggle{background:transparent!important;border-color:transparent!important;color:var(--muted)!important}
+a{color:var(--muted)}
+a:hover{color:var(--gold)}
+#cards .card,#offers .card{background:var(--card)!important;opacity:1!important;border:1px solid var(--inner)!important;border-top:4px solid var(--card-color)!important;filter:none!important;box-shadow:0 10px 24px #0008!important}
+#cards .card h2,#offers .card h2,.card h2{color:var(--text)!important}
+.specialty{color:var(--gold)!important}
+.card-art{background:none;border-color:var(--inner)}
+.card-art svg{color:var(--card-color)}
+.card[data-rarity="稀有"],.card[data-rarity="罕见"]{border-color:var(--gold)!important}
+#offers .card:not(:disabled):hover{border-color:var(--card-color)!important;box-shadow:0 0 20px #D4B06A22!important}
+#offers .card:disabled{filter:brightness(.7)!important}
+#cards .card[aria-disabled=true]{color:var(--muted)}
+.card em{background:var(--card)!important;color:var(--muted)!important}
+#cards{display:flex!important;left:300px!important;width:1320px!important;top:760px!important;justify-content:center!important;gap:0!important}
+#cards>.card{position:relative!important;inset:auto!important;margin:0 calc(-15px - max(0,var(--hand-count) - 7)*8px)!important;flex:0 0 215px!important;visibility:visible!important;touch-action:none}
+#cards>.card:disabled{pointer-events:auto}
+#overflow{display:none!important}
+#event{width:850px!important;left:530px!important}
+#event>div{background:var(--panel)!important}
+#commission{top:285px!important;color:var(--muted)!important;background:none!important}
+#commission b,#commission.done{color:var(--gold)!important}
+.note,.study-row{background:var(--panel);border-color:var(--border)}
+[data-familiarity]{--familiar-color:var(--unknown)}
+[data-familiarity=low]{--familiar-color:var(--low)}
+[data-familiarity=mid]{--familiar-color:var(--mid)}
+[data-familiarity=high]{--familiar-color:var(--gold)}
+[data-familiarity=bright]{--familiar-color:var(--bright)}
+.note[data-familiarity]{background:color-mix(in srgb,var(--familiar-color) 12%,var(--panel))!important}
+.note b,.familiarity,.card-familiarity{color:var(--familiar-color,var(--unknown))!important}
+.test-track i{background:var(--familiar-color)!important}
+[data-familiarity=bright] b,[data-familiarity=bright].card-familiarity{filter:drop-shadow(0 0 4px #F2DDA655)}
+.particle-model[data-band=unknown] .model-score{color:var(--unknown)}
+.particle-model[data-band=low] .model-score{color:var(--low)}
+.particle-model[data-band=forming] .model-score{color:var(--mid)}
+.particle-model[data-band=sphere] .model-score{color:var(--gold)}
+.particle-model[data-band=bright] .model-score{color:var(--bright)}
+.rule-tooltip{color:var(--text)}
+.rule-card p>b{color:var(--muted)}
+.note>span{font-size:18px}
+#reward{background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+#event{top:310px!important;z-index:9!important;height:26px!important;overflow:hidden}
+#event>div{display:flex;gap:12px;justify-content:center;align-items:center;height:26px!important;padding:0!important;border:0!important;min-height:0!important}
+#event h1,#event p{margin:0!important;line-height:26px!important}
+#commission{height:30px!important}
+#cards .card[data-rarity="稀有"],#offers .card[data-rarity="稀有"],#cards .card[data-rarity="罕见"],#offers .card[data-rarity="罕见"]{border-left-color:var(--gold)!important;border-right-color:var(--gold)!important;border-bottom-color:var(--gold)!important}
+.note[data-familiarity=unknown] b{color:var(--muted)!important}
+.card-familiarity[data-familiarity=unknown]{color:var(--muted)!important}

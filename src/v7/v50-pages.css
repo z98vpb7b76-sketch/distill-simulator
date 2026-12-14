@@ -1,0 +1,163 @@
+/* 资源圆体 Resource Han Rounded（SIL OFL 1.1，许可见 assets/fonts/ResourceHanRounded/） */
+@font-face{font-family:'ResourceHanRounded';src:url('../../assets/fonts/ResourceHanRounded/ResourceHanRoundedCN-Regular.woff2') format('woff2');font-weight:400 600;font-display:swap}@font-face{font-family:'ResourceHanRounded';src:url('../../assets/fonts/ResourceHanRounded/ResourceHanRoundedCN-Bold.woff2') format('woff2');font-weight:700 900;font-display:swap}
+/* v50 其余页面：开始页、选老师页（普通/挑战开局）、老师出题库弹窗、挑战模式小修。统一贴纸风。 */
+body.v50p{--v50ink:#6b4a36;--v50sub:#b08a6a;--v50line:#f0d9b5;--v50cream:#fffaf1;--v50coral:#ff9a8b;--v50coralD:#e0685a;--v50sky:#8fc4ff;--v50gold:#ffd76b}
+body.v50p .v50s{background:var(--v50cream);border:4px solid #fff;box-shadow:0 6px 0 rgba(140,96,60,.35),0 14px 26px rgba(60,30,10,.28)}
+body.v50p,body.v50p #stage,body.v50p button,body.v50p input,body.v50p select,body.v50p textarea{font-family:'ResourceHanRounded','YouYuan','幼圆','Microsoft YaHei',sans-serif!important}
+/* ———————— 开始页 ———————— */
+html body.v50p.mode-landing #stage{color:var(--v50ink)!important}
+html body.v50p.mode-landing #stage>p:first-of-type{display:inline-block;margin:6px auto 0!important;padding:6px 22px;border-radius:999px;background:var(--v50coral);color:#fff!important;font-size:18px!important;font-weight:700;border:4px solid #fff;box-shadow:0 5px 0 var(--v50coralD);transform:rotate(-2deg)}
+html body.v50p.mode-landing #stage>h1{display:inline-block;margin:14px auto 4px!important;padding:16px 40px 18px!important;border-radius:36px;background:var(--v50cream);border:6px solid #fff;box-shadow:0 8px 0 rgba(140,96,60,.35),0 24px 40px rgba(60,30,10,.3);color:var(--v50ink)!important;font-size:56px!important;font-weight:700!important;letter-spacing:2px;text-shadow:none!important;transform:rotate(-1deg);animation:v50drop .6s cubic-bezier(.2,1.4,.4,1) both}
+html body.v50p.mode-landing #stage>h1 .v50-h1sub{display:block;font-size:24px;color:var(--v50coralD);letter-spacing:6px;margin-top:2px}
+html body.v50p.mode-landing #stage>p:nth-of-type(2){color:#fff!important;font-size:22px!important;text-shadow:0 2px 6px rgba(60,30,10,.8)!important;font-weight:700}
+html body.v50p.mode-landing .setup-bar{gap:12px!important}
+html body.v50p.mode-landing .setup-bar button:not(#openModelSettings){padding:10px 22px!important;border-radius:999px!important;background:var(--v50cream)!important;border:4px solid #fff!important;box-shadow:0 5px 0 rgba(140,96,60,.3)!important;color:var(--v50ink)!important;font-size:18px!important;font-weight:700}
+html body.v50p.mode-landing .setup-bar button:not(#openModelSettings):hover{transform:translateY(-3px)}
+html body.v50p.mode-landing .cast-preview{gap:14px!important;margin-top:10px!important}
+html body.v50p.mode-landing .cast-preview figure{transition:transform .2s}
+html body.v50p.mode-landing .cast-preview figure:hover{transform:translateY(-8px) rotate(-3deg)}
+html body.v50p.mode-landing .cast-preview img{width:92px!important;height:92px!important;border-radius:50%!important;border:5px solid #fff!important;background:var(--v50cream)!important;box-shadow:0 5px 0 rgba(140,96,60,.3)!important}
+html body.v50p.mode-landing .cast-preview figure.selected img{border-color:var(--v50gold)!important;box-shadow:0 0 0 5px rgba(255,215,107,.5),0 5px 0 rgba(140,96,60,.3)!important}
+html body.v50p.mode-landing .cast-preview figcaption{display:inline-block;margin-top:4px;padding:1px 10px;border-radius:999px;background:var(--v50cream);color:var(--v50ink)!important;font-size:14px!important;font-weight:700}
+html body.v50p.mode-landing .choices{gap:46px!important;margin-top:18px!important}
+html body.v50p.mode-landing a.mode{position:relative;overflow:visible!important;padding:0 0 26px!important;border-radius:36px!important;background:var(--v50cream)!important;border:6px solid #fff!important;box-shadow:0 8px 0 rgba(140,96,60,.35),0 24px 40px rgba(60,30,10,.3)!important;color:var(--v50ink)!important;transition:transform .2s;backdrop-filter:none!important}
+html body.v50p.mode-landing a.mode:nth-child(1){transform:rotate(-1.6deg)}html body.v50p.mode-landing a.mode:nth-child(2){transform:rotate(1.6deg)}
+html body.v50p.mode-landing a.mode:hover{transform:translateY(-10px) rotate(0)!important}
+html body.v50p.mode-landing a.mode:before{content:'✎';display:grid;place-items:center;height:110px;margin-bottom:12px;border-radius:30px 30px 60px 60px;background:var(--v50sky);color:#fff;font-size:56px}
+html body.v50p.mode-landing a.mode:nth-child(2):before{content:'♠';background:var(--v50coral)}
+html body.v50p.mode-landing a.mode b{display:block;font-size:36px!important;color:#3f7fd0!important}
+html body.v50p.mode-landing a.mode:nth-child(2) b{color:var(--v50coralD)!important}
+html body.v50p.mode-landing a.mode span{display:block;margin:10px 30px 0;font-size:19px!important;line-height:1.7;color:var(--v50ink)!important}
+html body.v50p.mode-landing a.mode small{color:var(--v50sub)!important}
+html body.v50p.mode-landing a.mode em{display:inline-block;margin-top:16px;padding:12px 30px;border-radius:999px;background:var(--v50coral)!important;color:#fff!important;font-style:normal;font-size:21px!important;font-weight:700;border:4px solid #fff;box-shadow:0 5px 0 var(--v50coralD)!important}
+html body.v50p.mode-landing a.mode:nth-child(1) em{background:#6aa8ff!important;box-shadow:0 5px 0 #3f7fd0!important}
+html body.v50p.mode-landing #stage>small{display:inline-block;margin-top:22px!important;padding:6px 16px;border-radius:999px;background:rgba(255,250,241,.85);color:var(--v50sub)!important;font-size:14px!important}
+html body.v50p.mode-landing .lab-link{position:static!important;display:inline-block;margin:22px 0 0 12px!important;padding:6px 16px!important;border-radius:999px!important;background:rgba(255,250,241,.92)!important;border:3px solid #fff!important;color:var(--v50ink)!important;font-size:14px!important;transform:none!important}
+.v50-landpet{position:absolute;right:120px;top:140px;width:150px;height:150px;filter:drop-shadow(0 0 22px rgba(255,214,140,.95)) drop-shadow(0 10px 10px rgba(80,40,10,.3));animation:v50float 3s ease-in-out infinite;pointer-events:none}
+.v50-landpet+.v50-landsay{position:absolute;right:250px;top:150px;padding:8px 16px;border-radius:20px 20px 4px 20px;background:#fff;color:var(--v50ink);font-size:16px;font-weight:700;box-shadow:0 4px 0 rgba(140,96,60,.3);transform:rotate(-3deg);white-space:nowrap}
+/* ———————— 选老师页（普通开局 #intro、挑战开局 .rules） ———————— */
+html body.v50p #intro{background:rgba(60,34,20,.35)!important;backdrop-filter:blur(3px)}
+html body.v50p #intro .intro-center,html body.v50p.challenge15 .rules{background:var(--v50cream)!important;border:6px solid #fff!important;border-radius:40px!important;box-shadow:0 10px 0 rgba(140,96,60,.35),0 30px 60px rgba(30,15,5,.4)!important;color:var(--v50ink)!important;animation:v50drop .5s cubic-bezier(.2,1.4,.4,1) both}
+html body.v50p #intro .eyebrow,html body.v50p.challenge15 .rules .eyebrow{display:inline-block;margin:0 auto!important;padding:5px 20px;border-radius:999px;background:var(--v50coral);color:#fff!important;font-size:16px!important;font-weight:700;letter-spacing:1px;border:3px solid #fff;transform:rotate(-2deg)}
+html body.v50p #intro h1,html body.v50p.challenge15 .rules h1{color:var(--v50ink)!important;font-weight:700!important;font-size:42px!important;text-shadow:none!important}
+html body.v50p #intro .exam-ticket{border-radius:28px!important;background:#fff6c9!important;border:0!important;box-shadow:0 8px 18px rgba(60,30,10,.18)!important;transform:rotate(-.8deg)}
+html body.v50p #intro .exam-ticket h2{color:var(--v50ink)!important;font-weight:700!important}
+html body.v50p #intro .exam-ticket p,html body.v50p.challenge15 #startExam{color:#8a6a4a!important}
+html body.v50p :is(#intro,.rules) .teacher-start-heading b{color:var(--v50ink)!important;font-size:20px!important}
+html body.v50p :is(#intro,.rules) .teacher-start-heading span{color:var(--v50sub)!important}
+html body.v50p :is(#intro,.rules) .teacher-option{border-radius:22px!important;background:#fff!important;border:4px solid #fff!important;box-shadow:0 5px 0 rgba(140,96,60,.25)!important;transition:transform .18s!important}
+html body.v50p :is(#intro,.rules) .teacher-option:hover{transform:translateY(-6px) rotate(-2deg)!important}
+html body.v50p :is(#intro,.rules) .teacher-option.selected,html body.v50p :is(#intro,.rules) .teacher-option[aria-pressed="true"]{border-color:var(--v50gold)!important;box-shadow:0 0 0 5px rgba(255,215,107,.5),0 5px 0 rgba(140,96,60,.25)!important;transform:translateY(-6px)!important}
+html body.v50p :is(#intro,.rules) .teacher-option :is(b,span,small,figcaption){color:var(--v50ink)!important;font-weight:700}
+html body.v50p #intro .actions button,html body.v50p.challenge15 .rules button,html body.v50p.challenge15 .rules .demo-link,html body.v50p.challenge15 .rules select{border-radius:999px!important;background:#fff!important;border:4px solid var(--v50line)!important;color:var(--v50ink)!important;font-weight:700!important;box-shadow:0 5px 0 rgba(140,96,60,.25)!important;text-decoration:none}
+html body.v50p #intro #startPlan,html body.v50p.challenge15 #begin{background:var(--v50coral)!important;color:#fff!important;border-color:#fff!important;box-shadow:0 6px 0 var(--v50coralD)!important;font-size:24px!important}
+html body.v50p #intro #startPlan:hover,html body.v50p.challenge15 #begin:hover{transform:translateY(-3px)}
+html body.v50p #intro .muted,html body.v50p.challenge15 .rules .muted{color:var(--v50sub)!important}
+html body.v50p :is(#intro,.rules) #openCustomLibrary{border-radius:999px!important;background:#fff6c9!important;border:3px solid #fff!important;color:var(--v50ink)!important;font-weight:700}
+html body.v50p.challenge15 .challenge-guide summary{color:#8a6a4a!important}
+/* ———————— 老师出题库弹窗 ———————— */
+html body.v50p #customLibrary{border-radius:40px!important;background:var(--v50cream)!important;border:6px solid #fff!important;box-shadow:0 10px 0 rgba(140,96,60,.35),0 40px 80px rgba(30,15,5,.5)!important;color:var(--v50ink)!important}
+html body.v50p #customLibrary::backdrop{background:rgba(60,34,20,.5);backdrop-filter:blur(4px)}
+html body.v50p #customLibrary *{font-family:'ResourceHanRounded','YouYuan','幼圆','Microsoft YaHei',sans-serif!important}
+html body.v50p #customLibrary>header h2{display:inline-block;padding:6px 26px;border-radius:999px;background:var(--v50coral);color:#fff!important;font-weight:700!important;border:4px solid #fff;box-shadow:0 5px 0 var(--v50coralD);transform:rotate(-2deg)}
+html body.v50p #customLibrary h3{color:var(--v50ink)!important;font-weight:700!important}
+html body.v50p #customLibrary #customClose{border-radius:50%!important;background:#fff!important;border:4px solid var(--v50line)!important;color:var(--v50ink)!important;box-shadow:0 4px 0 rgba(140,96,60,.25)!important}
+html body.v50p #customLibrary .qt-row button,html body.v50p #customLibrary #quickTree button{border-radius:999px!important;background:#fff!important;border:3px solid var(--v50line)!important;color:var(--v50ink)!important;font-weight:700;box-shadow:0 3px 0 rgba(140,96,60,.2)!important}
+html body.v50p #customLibrary #quickTree button:is(.sel,.selected,[aria-pressed="true"],.active){background:var(--v50gold)!important;border-color:#fff!important;color:#8a5a12!important;box-shadow:0 4px 0 #e0a030!important}
+html body.v50p #customLibrary .qt-sub{border-radius:22px!important;background:#fff6c9!important;border:0!important}
+html body.v50p #customLibrary :is(select,textarea,input:not([type=checkbox]):not([type=file])){border-radius:18px!important;background:#fff!important;border:3px solid var(--v50line)!important;color:var(--v50ink)!important}
+html body.v50p #customLibrary label,html body.v50p #customLibrary .v39-hint,html body.v50p #customLibrary small{color:#8a6a4a!important}
+html body.v50p #customLibrary .custom-note{color:var(--v50sub)!important;font-size:14px!important;line-height:1.6}
+html body.v50p #customLibrary .custom-actions button{border-radius:999px!important;background:#fff!important;border:4px solid var(--v50line)!important;color:var(--v50ink)!important;font-weight:700!important;box-shadow:0 5px 0 rgba(140,96,60,.25)!important}
+html body.v50p #customLibrary #quickGo{background:var(--v50coral)!important;color:#fff!important;border-color:#fff!important;box-shadow:0 6px 0 var(--v50coralD)!important;font-size:20px!important}
+html body.v50p #customLibrary #customSaved article,html body.v50p #customLibrary #quickResult article{border-radius:26px!important;background:#fff!important;border:4px solid #fff!important;box-shadow:0 6px 0 rgba(140,96,60,.25)!important}
+/* ———————— 挑战模式小修 ———————— */
+html body.v50p.challenge15 #endTurn:not(:disabled){background:var(--v50coral)!important;color:#fff!important;border:4px solid #fff!important;border-radius:999px!important;box-shadow:0 6px 0 var(--v50coralD)!important;font-weight:700!important;animation:v50nudge 2.2s ease-in-out infinite}
+html body.v50p.challenge15 #endTurn:disabled{opacity:.85!important}
+html body.v50p.challenge15 .v50-famlabel{position:relative;z-index:6;display:inline-block;padding:2px 10px;border-radius:999px;background:var(--v50cream);color:var(--v50ink)!important;font-weight:700}
+@keyframes v50drop{0%{opacity:0;transform:translateY(-30px) scale(.95)}100%{opacity:1}}
+@keyframes v50float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes v50nudge{0%,100%{transform:none}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){body.v50p *{animation:none!important}}
+/* 开始页修正 */
+html body.v50p.mode-landing #stage>p:first-of-type,html body.v50p.mode-landing #stage>h1{display:table!important;margin-left:auto!important;margin-right:auto!important}
+html body.v50p.mode-landing #stage>h1{margin-top:12px!important;padding:12px 40px 14px!important;font-size:50px!important}
+html body.v50p.mode-landing a.mode:before{align-self:stretch;width:100%;height:84px;margin-bottom:8px;font-size:44px}
+html body.v50p.mode-landing .choices{margin-top:14px!important}
+html body.v50p.mode-landing .choices a.mode{min-height:0!important;height:auto!important;padding-bottom:22px!important}
+html body.v50p.mode-landing .choices a.mode em{display:inline-block!important;margin-top:14px!important;padding:11px 30px!important;border-radius:999px!important;background:#ff9a8b!important;color:#fff!important;font-style:normal!important;font-size:20px!important;font-weight:700!important;border:4px solid #fff!important;box-shadow:0 5px 0 #e0685a!important;text-shadow:none!important}
+html body.v50p.mode-landing .choices a.mode:nth-child(1) em{background:#6aa8ff!important;box-shadow:0 5px 0 #3f7fd0!important}
+html body.v50p.mode-landing .choices a.mode span{margin-top:6px!important;font-size:18px!important}
+.v50-landpet{right:150px;top:318px;width:130px;height:130px}
+.v50-landpet+.v50-landsay{right:96px;top:282px}
+html body.v50p.mode-landing #stage .choices a.mode em{height:auto!important;padding:11px 30px!important;border-radius:999px!important;background:#ff9a8b!important;color:#fff!important;font-size:20px!important;border:4px solid #fff!important;box-shadow:0 5px 0 #e0685a!important;letter-spacing:1px}
+html body.v50p.mode-landing #stage .choices a.mode:nth-child(1) em{background:#6aa8ff!important;box-shadow:0 5px 0 #3f7fd0!important}
+.v50-landpet{right:-40px;top:300px}
+.v50-landpet+.v50-landsay{right:-70px;top:262px}
+img.v50-landpet{object-fit:contain;width:150px;height:150px;right:-50px;top:292px}
+/* —— 选小模型面板（三个页面共用） —— */
+.v50-babypick{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:rgba(60,34,20,.5);backdrop-filter:blur(4px);font-family:'ResourceHanRounded','YouYuan','幼圆','Microsoft YaHei',sans-serif;color:#6b4a36}
+.v50-babypick .panel{position:relative;width:min(760px,92vw);padding:26px 28px 24px;border-radius:36px;background:#fffaf1;border:6px solid #fff;box-shadow:0 10px 0 rgba(140,96,60,.35),0 40px 80px rgba(30,15,5,.5);text-align:center}
+.v50-babypick h3{font-size:28px;margin:0}
+.v50-babypick p{margin:6px 0 16px;font-size:16px;color:#b08a6a}
+.v50-babypick .v50-bgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.v50-babypick .v50-bgrid button{padding:10px 6px 10px;border-radius:24px;border:4px solid #f0d9b5;background:#fff;cursor:pointer;font-family:inherit;color:inherit;transition:transform .15s}
+.v50-babypick .v50-bgrid button:hover{transform:translateY(-4px) rotate(-2deg)}
+.v50-babypick .v50-bgrid button.on{border-color:#ffd76b;background:#fff6c9;box-shadow:0 0 0 5px rgba(255,215,107,.45)}
+.v50-babypick img,.v50-babypick .auto{display:block;width:104px;height:104px;margin:0 auto;object-fit:contain}
+.v50-babypick .auto{display:grid;place-items:center;font-size:54px;color:#ffb347}
+.v50-babypick b{display:block;font-size:19px}.v50-babypick i{font-style:normal;font-size:14px;color:#b08a6a}
+.v50-babypick .x{position:absolute;right:18px;top:16px;width:46px;height:46px;border-radius:50%;border:3px solid #f0d9b5;background:#fff;font-size:24px;cursor:pointer;color:#6b4a36}
+img.v50-landpet{pointer-events:auto;cursor:pointer}
+img.v50-landpet:hover{transform:scale(1.08)}
+.v50-landsay small{display:block;font-size:12px;font-weight:400;color:#b08a6a}
+.v50-babypick .panel{opacity:1!important;backdrop-filter:none}.v50-babypick button{opacity:1!important}
+
+/* v53：我来选考试 页面统一成贴纸风（科目标签、考试方块、随机按钮、记忆条） */
+html body.v50 #examChooser .et-mix{background:#fff6e3!important;border:3px solid #fff!important;border-radius:20px!important;box-shadow:0 4px 0 #e7d4ad55;color:#70503c}
+html body.v50 #examChooser .et-mix .et-dice,html body.v50 #examChooser .et-dice{border:3px solid #fff!important;border-radius:999px!important;background:#ffe6a6!important;color:#70503c!important;font-weight:700;box-shadow:0 3px 0 #e0b54f}
+html body.v50 #examChooser .et-tabs{display:flex;flex-wrap:wrap;gap:10px}
+html body.v50 #examChooser .et-tab{border:3px solid #fff!important;border-radius:999px!important;background:#fff8ea!important;color:#70503c!important;font-weight:700;font-size:16px;padding:7px 16px;box-shadow:0 3px 0 #e2d2b2,0 6px 12px #40261614;transition:transform .12s}
+html body.v50 #examChooser .et-tab:hover{transform:translateY(-2px)}
+html body.v50 #examChooser .et-tab.on{background:#ff9a8b!important;color:#fff!important;box-shadow:0 3px 0 #e0685a,0 6px 12px #e0685a33}
+html body.v50 #examChooser .et-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+html body.v50 #examChooser .et-tile{min-width:0!important;border:3px solid #fff!important;border-left-width:3px!important;border-radius:18px!important;background:#fffaf0!important;color:#70503c!important;box-shadow:0 4px 0 #e2d2b2,0 8px 14px #40261614;text-align:left;transition:transform .12s}
+html body.v50 #examChooser .et-tile:hover{transform:translateY(-3px) rotate(-.6deg)}
+html body.v50 #examChooser .et-tile b{font-size:17px}
+html body.v50 #examChooser .et-tile.on,html body.v50 #examChooser .et-tile.picked{background:#ffe9a6!important;box-shadow:0 4px 0 #e0b54f}
+html body.v50 #examChooser .et-memory{border:3px solid #fff!important;border-radius:18px!important;background:#fff6e3!important}
+html body.v50 #examChooser .et-memory-track i{background:#7ad3b0!important}
+
+/* v55：选模式页——去掉三处文字、下面两条信息上下摆放；老师做成和卡牌模式一样的方块 */
+html body.mode-landing #stage>p{display:none!important}
+html body.mode-landing .v50-landsay{display:none!important}
+html body.mode-landing #stage>small,html body.mode-landing .lab-link{display:table!important;margin:12px auto 0!important;text-align:center}
+html body.v50p.mode-landing .cast-preview{gap:16px!important;margin:18px auto 8px!important}
+html body.v50p.mode-landing .cast-preview figure{width:136px!important;height:150px!important;display:flex!important;flex-direction:column!important;align-items:center;justify-content:flex-end;padding:8px 6px!important;border-radius:22px!important;background:#fff!important;border:4px solid #fff!important;box-shadow:0 5px 0 rgba(140,96,60,.25)!important}
+html body.v50p.mode-landing .cast-preview img{width:120px!important;height:100px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;object-fit:contain!important}
+html body.v50p.mode-landing .cast-preview figure.selected{border-color:var(--v50gold)!important;box-shadow:0 0 0 5px rgba(255,215,107,.5),0 5px 0 rgba(140,96,60,.25)!important}
+html body.v50p.mode-landing .cast-preview figure.selected img{box-shadow:none!important}
+html body.v50p.mode-landing .cast-preview figcaption{background:transparent!important;margin-top:2px!important;padding:0!important}
+/* 普通模式选老师页：和卡牌模式开局页同样的宽度、方块大小 */
+html body.v50p #intro .intro-center{width:min(1200px,84vw)!important;max-width:none!important}
+html body.v50p #intro .teacher-strip{display:grid!important;grid-template-columns:repeat(8,1fr)!important;gap:10px!important}
+html body.v50p #intro .teacher-option.compact{width:auto!important;height:130px!important;padding:6px!important}
+html body.v50p #intro .teacher-option.compact img{width:100%!important;height:96px!important;object-fit:contain!important}
+html body.v50p #intro .exam-ticket{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:4px 24px;text-align:left!important;padding:18px 28px!important}
+html body.v50p #intro .exam-ticket h2{grid-column:1;text-align:left!important}
+html body.v50p #intro .exam-ticket p{grid-column:1;text-align:left!important}
+html body.v50p #intro .exam-ticket .actions{grid-column:2;grid-row:1/4;flex-direction:column;gap:10px}
+html body.v50p.mode-landing #stage>p:is(:first-of-type,:nth-of-type(n)){display:none!important}
+html body.v50p.mode-landing img.v50-landpet{right:36px!important;top:96px!important;width:120px!important;height:120px!important}
+html body.mode-landing .lab-link{position:static!important;display:block!important;width:max-content!important;margin:12px auto 0!important;transform:none!important}
+html body.mode-landing #stage>small{display:block!important;width:max-content!important;margin:14px auto 0!important}
+html body.v50p #intro .teacher-option.compact{height:136px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:space-between;overflow:visible!important}
+html body.v50p #intro .teacher-option.compact img{height:88px!important;flex:none}
+html body.v50p #intro .teacher-option.compact b{position:static!important;line-height:1.1;margin-top:2px}
+
+/* v56：进入页面不再闪——开局面板直接出现（不淡入），它盖着时底下的游戏界面不显示；页面切换淡出时底色是奶油色而不是白 */
+html{background:#f3e6d0}
+html body #rules:not([hidden]),html body #intro:not([hidden]){animation:none!important}
+html body.challenge15:has(#rules:not([hidden])) #stage>:not(#rules):not(.overlay):not(a):not(#toast),
+html body:has(#intro:not([hidden])) #stage>:not(#intro):not(.overlay):not(#toast):not(.v50-layer){visibility:hidden!important}
+html body:has(#intro:not([hidden])) .v50-layer{visibility:hidden!important}

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>真训练实验室（小样）</title>
+<style>
+:root{--paper:#fffaf0;--ink:#3f2f20;--sub:#8a7458;--line:#d9c3a0;--gold:#b8893e;--bg:#f3eadb;--ok:#4f8a5b;--bad:#b4543a}
+@media (prefers-color-scheme:dark){:root:not([data-theme=day]){--paper:#25202b;--ink:#f0e4cc;--sub:#bba98a;--line:#5c4a35;--gold:#d9b06a;--bg:#16121b}}
+:root[data-theme=night]{--paper:#25202b;--ink:#f0e4cc;--sub:#bba98a;--line:#5c4a35;--gold:#d9b06a;--bg:#16121b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Serif SC","Songti SC",serif}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
+h1{margin:0;font-size:28px}h2{margin:0 0 12px;font-size:18px}.sub{color:var(--sub);font-size:14px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+header a{color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.grid{display:grid;grid-template-columns:360px 1fr;gap:16px}@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 6px 20px #0000001a}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.pill{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:14px}
+.pill.on{background:#fdeac2;border-color:#d4a24c;color:#5a3c14;font-weight:600}:root[data-theme=night] .pill.on{background:#3a3024;color:#f3dca8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=day]) .pill.on{background:#3a3024;color:#f3dca8}}
+.leaf{display:grid;grid-template-columns:1fr 70px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.leaf input[type=range]{width:100%}.leaf label{display:flex;gap:6px;align-items:center}
+.key{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 26px;border:0;border-radius:14px;background:#f3e3c3;color:#4a2f14;font:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #a8793a,0 9px 14px #0000004d;transition:transform .08s,box-shadow .08s}
+.key:active{transform:translateY(5px);box-shadow:0 0 0 #a8793a,0 2px 4px #00000040}.key:disabled{opacity:.5;cursor:wait}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer}
+canvas{width:100%;height:220px;border-radius:12px;background:#00000008;border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.stats div{border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:24px}.stats span{font-size:12px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.note{font-size:13px;color:var(--sub)}
+input[type=text]{flex:1;min-width:200px;height:42px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);padding:0 12px;font:inherit}
+#askOut{font-size:22px;font-weight:700;min-height:34px}
+</style>
+<link rel="stylesheet" href="v53-polish.css?v=20261124c"></head>
+<body class="v53-lab">
+<main>
+<header>
+ <div><h1>真训练实验室 <small class="sub">小样</small></h1><div class="sub">在你自己的电脑上，真的训练一个迷你神经网络。不用装软件、不用显卡、不用联网。</div></div>
+ <a href="modes.html">← 回开始页</a>
+</header>
+<div class="grid">
+ <section class="card">
+  <h2>选哪块脑子</h2>
+  <div class="row" id="v30LabNetwork"><button class="pill on" type="button" data-network="special">专门的脑子（对照）</button><button class="pill" type="button" data-network="general">通用的脑子</button></div>
+  <p class="note" id="v30LabNetworkNote">这块专门的脑子能学加法和字母移位，适合对照。</p>
+  <h2>① 教什么</h2>
+  <div class="row" id="taskPick"></div>
+  <div id="leaves"></div>
+  <h2 style="margin-top:16px">② 怎么教</h2>
+  <div class="row" id="modePick"><button class="pill on" data-mode="answer">只给答案</button><button class="pill" data-mode="process">讲解题过程</button></div>
+  <p class="note" id="modeNote"></p>
+  <h2 style="margin-top:16px">③ 训练多久</h2>
+  <div class="row" id="speedPick"><button class="pill" data-ep="20">快速</button><button class="pill on" data-ep="40">标准</button><button class="pill" data-ep="80">认真</button></div>
+  <div class="row" style="margin-top:18px"><button class="key" id="go">开始训练</button><button class="btn" id="stop" hidden>停止</button></div>
+  <p class="note" id="plan"></p><button class="btn" id="v37LabExport">导出真训练数据（已扩充）</button><p class="note">按当前实验计划导出 JSONL；规律题扩充 ×20，记忆题复习 3 遍。仅导出数据，不开始训练。</p>
+ </section>
+ <section class="card">
+  <h2>训练过程</h2>
+  <canvas id="chart" width="900" height="300"></canvas>
+  <p class="note"><span style="color:#c07a2c">━</span> 错误程度（越低越好）　<span style="color:#4f8a5b">━</span> 考试题答对率</p>
+  <div class="stats"><div><b id="sParams">—</b><span>脑子的大小</span></div><div><b id="sData">—</b><span>练习题数</span></div><div><b id="sTime">—</b><span>用时</span></div><div><b id="sTest">—</b><span>考试答对率</span></div></div>
+  <h2>考试结果（规律类用新题，记忆类考学习原题）</h2>
+  <div id="perLeaf" class="note">训练完显示。</div>
+  <div id="samples"></div>
+  <h2 style="margin-top:16px">问它一题</h2>
+  <div class="row"><input type="text" id="ask" placeholder="例如：37 + 48 = ?"><button class="btn" id="askBtn">问</button></div>
+  <div id="askOut"></div>
+  <h2 style="margin-top:16px">保存与自用</h2>
+  <div class="row"><button class="btn" id="dl" disabled>下载模型文件</button><button class="btn" id="saveSrv" disabled>存到本地服务（可以用接口调用）</button><label class="btn">载入模型文件<input type="file" id="ul" accept=".json" hidden></label></div>
+  <p class="note" id="saveNote"></p>
+ </section>
+</div>
+</main>
+<script src="wordbanks.js?v=1"></script><script src="chinese-data.js"></script><script src="language-v6.js"></script><script src="language-groups.js"></script><script src="curriculum.js?v=wb2"></script><script src="rule-gen.js?v=50d"></script><script src="engine.js?v=46a"></script><script src="stage2.js?v=work1"></script><script src="custom-exams.js?v=58"></script><script src="tinynet.js?v=2"></script><script src="tinynet-seq.js?v=45h"></script><script src="tinynet-struct.js?v=8"></script><script src="tinynet-worker-source.js?v=44b"></script><script src="phrasings.js?v=1"></script><script src="real-training-data.js?v=46a"></script>
+<script>
+(()=>{'use strict';
+const E=DirectionalEngine,T=TinyNet,$=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]));
+try{const v=localStorage.getItem('distill-theme-v26');if(v==='dark')document.documentElement.dataset.theme='night';else if(v==='day')document.documentElement.dataset.theme='day';}catch{}
+const EXAMS=[['addition','加法'],['code-shift','字母移位（凯撒密码）']];
+let exam='addition',mode='answer',epochs=40,net=null,busy=false,stop=false,counts={},network='special',netKind='special',cancelGeneral=null;
+const leafName=id=>(E.catalog.leaves.find(l=>l.id===id)||{}).name||id;
+const leavesOf=ex=>E.examSpec(ex).leaves.filter(l=>network==='general'||!/facts/.test(l));
+function renderTasks(){if(network==='general'){const select=document.createElement('select');select.id='v30LabExam';select.className='btn';select.setAttribute('aria-label','通用脑子的考试方向');for(const d of E.catalog.directions)select.add(new Option(d.name,d.id));select.value=exam;select.onchange=()=>{exam=select.value;renderTasks()};$('taskPick').replaceChildren(select);}else $('taskPick').innerHTML=EXAMS.map(([id,n])=>'<button class="pill'+(id===exam?' on':'')+'" data-ex="'+id+'">'+n+'</button>').join('');
+ const ls=leavesOf(exam);ls.forEach(l=>{if(counts[l]===undefined)counts[l]=300;});
+ $('leaves').innerHTML=ls.map(l=>'<div class="leaf"><label><input type="checkbox" data-leaf="'+l+'" '+(counts[l]>0?'checked':'')+'> '+esc(leafName(l))+'</label><span><b data-n="'+l+'">'+counts[l]+'</b> 道</span><input type="range" min="0" max="800" step="50" value="'+counts[l]+'" data-r="'+l+'" style="grid-column:1/3"></div>').join('');plan();}
+function plan(){const ls=leavesOf(exam),total=ls.reduce((s,l)=>s+counts[l],0);$('plan').textContent=network==='general'?'通用的脑子会学 '+total+' 道题；用时随题目、练习次数和电脑性能变化。':'一共教 '+total+' 道题'+(mode==='process'?'，每道题还会拆出解题步骤一起学':'')+'。普通电脑大约 '+Math.max(3,Math.round(total*(mode==='process'?3.5:1)*epochs/9000))+' 秒。';
+ $('modeNote').textContent=mode==='process'?'讲解题过程：除了答案，还告诉它每一步怎么来的（比如加法的进位、每个字母怎么移）。更像"思维链"数据。':'只给答案：只告诉它最后的答案，让它自己琢磨规律。';}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ex],[data-mode],[data-ep]');if(!b||busy)return;if(b.dataset.ex){exam=b.dataset.ex;renderTasks();}if(b.dataset.mode){mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));plan();}if(b.dataset.ep){epochs=+b.dataset.ep;document.querySelectorAll('[data-ep]').forEach(x=>x.classList.toggle('on',x===b));plan();}});
+$('v30LabNetwork').onclick=e=>{const b=e.target.closest('[data-network]');if(!b||busy)return;network=b.dataset.network;if(network==='special'&&!EXAMS.some(x=>x[0]===exam))exam='addition';$('v30LabNetwork').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('v30LabNetworkNote').textContent=network==='general'?'通用的脑子按文字学习，可以选择内置方向和已保存的老师题库。':'这块专门的脑子能学加法和字母移位，适合对照。';renderTasks();};
+$('leaves').addEventListener('input',e=>{const l=e.target.dataset.r||e.target.dataset.leaf;if(!l)return;if(e.target.dataset.r)counts[l]=+e.target.value;else counts[l]=e.target.checked?(counts[l]||200):0;$('leaves').querySelector('[data-n="'+l+'"]').textContent=counts[l];$('leaves').querySelector('[data-r="'+l+'"]').value=counts[l];$('leaves').querySelector('[data-leaf="'+l+'"]').checked=counts[l]>0;plan();});
+// 画曲线
+const hist=[];function draw(){const c=$('chart'),g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);g.strokeStyle='#8884';g.lineWidth=1;for(let i=1;i<4;i++){g.beginPath();g.moveTo(0,H*i/4);g.lineTo(W,H*i/4);g.stroke();}
+ if(!hist.length)return;const maxL=Math.max(...hist.map(h=>h.loss),0.01),n=Math.max(epochs,hist.length),X=i=>20+(W-40)*i/Math.max(1,n-1);
+ const line=(f,col)=>{g.strokeStyle=col;g.lineWidth=3;g.beginPath();hist.forEach((h,i)=>{const y=f(h);i?g.lineTo(X(i),y):g.moveTo(X(i),y);});g.stroke();};
+ line(h=>H-12-(H-24)*(h.loss/maxL),'#c07a2c');line(h=>H-12-(H-24)*h.testAcc,'#4f8a5b');g.fillStyle='#4f8a5b';g.font='bold 22px sans-serif';const last=hist.at(-1);g.fillText(Math.round(last.testAcc*100)+'%',X(hist.length-1)-40,H-18-(H-24)*last.testAcc);}
+function questionsFor(ls,offset,per){const out=[];for(const l of ls)for(let n=0;n<per[l];n++)out.push({q:E.question(l,n+offset),mode,leaf:l});return out;}
+$('go').onclick=async()=>{if(busy)return;if(network==='general'){await trainGeneral();return;}const ls=leavesOf(exam).filter(l=>counts[l]>0);if(!ls.length){alert('至少教一个学习点');return;}
+ busy=true;stop=false;$('go').disabled=true;$('stop').hidden=false;hist.length=0;draw();
+ const task=T.TASK_OF_EXAM[exam],trainQ=questionsFor(ls,0,counts),seen=new Set(trainQ.map(x=>x.q.prompt)),data=T.examples(task,trainQ);
+ // 考试：这场考试的全部学习点（包括没教的），每个 60 道，全是训练时没出现过的题
+ const testBy={};for(const l of leavesOf(exam)){const qs=[];for(let n=90000;qs.length<60&&n<92000;n++){const q=E.question(l,n);if(!seen.has(q.prompt))qs.push({q,mode:'answer'});}testBy[l]=T.examples(task,qs);}
+ const test=Object.values(testBy).flat();net=T.create(task,{hidden:task==='addition'?64:48});netKind='special';$('sParams').textContent=T.paramCount(net).toLocaleString();$('sData').textContent=data.length.toLocaleString();
+ const t0=Date.now();await T.train(net,data,{epochs,test:test.filter((_,i)=>i%2===0),shouldStop:()=>stop,onEpoch:info=>{hist.push(info);draw();$('sTime').textContent=((Date.now()-t0)/1000).toFixed(0)+' 秒';$('sTest').textContent=Math.round(info.testAcc*100)+'%';}});
+ $('sTest').textContent=Math.round(T.accuracy(net,test)*100)+'%';
+ $('perLeaf').innerHTML='<table><tr><th>学习点</th><th>教了几道</th><th>没见过的题答对率</th></tr>'+leavesOf(exam).map(l=>{const a=T.accuracy(net,testBy[l]);return '<tr><td>'+esc(leafName(l))+'</td><td>'+(counts[l]||0)+'</td><td class="'+(!testBy[l].length?'':a>=.8?'ok':a<.5?'bad':'')+'">'+(testBy[l].length?Math.round(a*100)+'%':'—（这类题一共就几十道，全教过了，没有新题可考）')+'</td></tr>';}).join('')+'</table>';
+ const pick=test.filter((_,i)=>i%9===0).slice(0,8);$('samples').innerHTML='<table style="margin-top:10px"><tr><th>考试题</th><th>它的答案</th><th>正确答案</th></tr>'+pick.map(e=>{const a=T.answer(net,e.prompt).text;return '<tr><td>'+e.prompt+'</td><td class="'+(a===e.answer?'ok':'bad')+'">'+a+(a===e.answer?' ✓':' ✗')+'</td><td>'+e.answer+'</td></tr>';}).join('')+'</table>';
+ net.meta.exam=exam;net.meta.mode=mode;net.meta.taught=Object.fromEntries(ls.map(l=>[l,counts[l]]));net.meta.testAcc=+T.accuracy(net,test).toFixed(3);
+ busy=false;$('go').disabled=false;$('stop').hidden=true;$('dl').disabled=false;$('saveSrv').disabled=!(location.protocol.startsWith('http')&&location.host==='127.0.0.1:8765');
+ $('saveNote').textContent='模型文件约 '+Math.round(T.serialize(net).length/1024)+' KB。'+($('saveSrv').disabled?'要用接口调用，请用「启动游戏.bat」打开游戏。':'');};
+async function trainGeneral(){const ls=leavesOf(exam).filter(l=>counts[l]>0);if(!ls.length){alert('至少教一个学习点');return;}const trainQ=questionsFor(ls,0,counts);if(trainQ.length>6000){alert('一次最多训练 6000 条，请减少题量。');return;}const seen=new Set(trainQ.map(x=>x.q.prompt)),samples=trainQ.map(x=>({leaf:x.leaf,mode,prompt:x.q.prompt,answer:String(x.q.teacherAnswer??x.q.answer),steps:RealTrainingData.compact(x.q)})),test=[],testSeen=new Set(seen);for(const l of leavesOf(exam)){let got=0;const spec=E.examSpec(exam);if(spec.customVersion===2){for(const q of E.examPool(l)){if(!q.customMemory&&testSeen.has(q.prompt))continue;testSeen.add(q.prompt);test.push({leaf:l,prompt:q.prompt,answer:String(q.answer)});}}else for(let n=90000;got<60&&n<92000;n++){const q=E.question(l,n);if(testSeen.has(q.prompt))continue;testSeen.add(q.prompt);test.push({leaf:l,prompt:q.prompt,answer:String(q.answer)});got++;}}
+ if(!window.Worker||!window.TinySeqWorkerSource){$('saveNote').textContent='当前浏览器不支持后台训练，请使用最新版 Chrome 或 Edge。';return;}busy=true;stop=false;hist.length=0;draw();$('go').disabled=true;$('stop').hidden=false;$('sData').textContent=samples.length.toLocaleString();$('perLeaf').textContent='正在训练……';$('samples').replaceChildren();const t0=Date.now();let w,url;
+ try{url=URL.createObjectURL(new Blob([TinySeqWorkerSource],{type:'text/javascript'}));w=new Worker(url);const outcome=await new Promise((resolve,reject)=>{cancelGeneral=()=>resolve(null);w.onerror=e=>reject(Error(e.message));w.onmessage=e=>{const m=e.data;if(m.type==='start')$('sParams').textContent=m.params.toLocaleString();else if(m.type==='epoch'){hist.push(m);draw();$('sTime').textContent=((Date.now()-t0)/1000).toFixed(0)+' 秒';$('sTest').textContent=test.length?Math.round(m.testAcc*100)+'%':'—';}else if(m.type==='error')reject(Error(m.message));else if(m.type==='complete')resolve(m);};w.postMessage({samples:samples.map(x=>({...x,leafName:leafName(x.leaf)})),test,epochs,workers:Math.max(1,Math.min(6,(navigator.hardwareConcurrency||2)-1)),seed:7});});if(!outcome){$('perLeaf').textContent='训练已停止，本次没有保存模型。';return;}net=TinySeq.load(outcome.model);netKind='general';net.meta.exam=exam;net.meta.mode=mode;net.meta.taught=Object.fromEntries(ls.map(l=>[l,counts[l]]));net.meta.testAcc=test.length?outcome.correct/outcome.total:null;$('sTest').textContent=test.length?outcome.score+'%':'—';
+  const host=$('perLeaf');host.replaceChildren();for(const l of leavesOf(exam)){const subset=outcome.results.filter(r=>r.leaf===l),line=document.createElement('p');line.textContent=leafName(l)+' · 教 '+(counts[l]||0)+' 道 · '+(subset.length?'考试答对 '+subset.filter(x=>x.correct).length+' / '+subset.length:'没有可用的考试题');host.append(line);}const detail=document.createElement('details'),summary=document.createElement('summary');summary.textContent='查看模型回答和生成的过程';detail.append(summary);for(const r of outcome.results.slice(0,12)){const p=document.createElement('p');p.textContent=r.prompt+' → '+(r.text||'（空）')+(r.correct?' ✓':' ✗')+'，正确：'+r.answer+'\n完整输出：'+r.raw;detail.append(p);}$('samples').replaceChildren(detail);$('dl').disabled=false;$('saveSrv').disabled=!(location.protocol.startsWith('http')&&location.host==='127.0.0.1:8765');$('saveNote').textContent='通用的脑子约 '+Math.round(TinySeq.serialize(net).length/1024)+' KB。'+(test.length?'真分来自 '+test.length+' 道考试题；记忆类使用学习原题。':'没有可用的考试题，无法计算实考分。');
+ }catch(e){$('perLeaf').textContent='训练失败：'+e.message;}finally{if(w)w.terminate();if(url)URL.revokeObjectURL(url);cancelGeneral=null;busy=false;$('go').disabled=false;$('stop').hidden=true;}}
+$('v37LabExport').onclick=()=>{try{const ls=leavesOf(exam).filter(l=>counts[l]>0);if(!ls.length)throw Error('请先选择学习点和题量');const session=new E.Session(7,exam);session.history=questionsFor(ls,0,counts);const report={kind:'final',questions:session._paper('final',0),historyAtTest:session.history.length};const prepared=RealTrainingData.prepare(session,report,{factor:20}),text=prepared.samples.map(x=>JSON.stringify({messages:[{role:'user',content:x.prompt},{role:'assistant',content:x.mode==='process'&&x.steps?x.steps+'∴'+x.answer:x.answer}]})).join('\n')+'\n';const u=URL.createObjectURL(new Blob([text],{type:'application/x-ndjson;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='实验计划_真训练数据_已扩充.jsonl';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);$('saveNote').textContent='已导出 '+prepared.samples.length+' 条，未开始训练。';}catch(e){$('saveNote').textContent=e.message;}};
+$('stop').onclick=()=>{stop=true;if(cancelGeneral)cancelGeneral();};
+$('askBtn').onclick=()=>{if(!net){$('askOut').textContent='先训练或载入一个模型';return;}const r=(netKind==='general'?TinySeq:T).answer(net,$('ask').value.trim());$('askOut').textContent='它的答案：'+(r.text||'（没有生成答案）')+(netKind==='general'&&r.raw!==r.text?'　完整输出：'+r.raw:'');};
+$('ask').onkeydown=e=>{if(e.key==='Enter')$('askBtn').click();};
+$('dl').onclick=()=>{const api=netKind==='general'?TinySeq:T,blob=new Blob([api.serialize(net)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='我的小模型_'+(netKind==='general'?'通用的脑子':T.TASKS[net.task].name)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);};
+$('ul').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const raw=await f.text(),o=JSON.parse(raw);netKind=(o.format==='tinynet-4'||o.format==='tinynet-bundle-1')?'general':'special';const api=netKind==='general'?TinySeq:T;net=api.load(raw);$('sParams').textContent=api.paramCount(net).toLocaleString();$('saveNote').textContent='已载入：'+(netKind==='general'?'通用的脑子':T.TASKS[net.task].name)+'模型。可以在上面问它题。';$('dl').disabled=false;$('saveSrv').disabled=!(location.protocol.startsWith('http')&&location.host==='127.0.0.1:8765');}catch(err){$('saveNote').textContent=err.message;}e.target.value='';};
+$('saveSrv').onclick=async()=>{const api=netKind==='general'?TinySeq:T,name=(prompt('给你的小模型起个名字（字母或数字）','my-'+(netKind==='general'?'general':net.task))||'').trim();if(!name)return;try{const r=await fetch('/api/tiny/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,model:JSON.parse(api.serialize(net))})});const j=await r.json();if(!r.ok)throw Error(j.error||'保存失败');$('saveNote').textContent='已保存为 '+j.name+'。现在可以用接口调用：POST http://127.0.0.1:8765/v1/chat/completions，model 填 tiny:'+j.name+'。';}catch(err){$('saveNote').textContent=err.message;}};
+renderTasks();draw();
+})();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

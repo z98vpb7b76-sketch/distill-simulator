@@ -1,0 +1,101 @@
+/* 由 tools/css_merge.py 合并生成（training-trace.css + v10-polish.css），保持原来的加载顺序。改样式请改这个文件。 */
+.trace-dialog{z-index:190!important;text-align:left;padding:35px 60px!important;overflow:hidden!important}
+.trace-dialog h1{font-size:38px}
+.trace-difference{font-size:23px!important;text-align:left;color:#ecd09a!important;padding:15px;background:#bc9d4e14;border-left:3px solid #c7a45c;margin:15px 0!important}
+.trace-columns{display:grid;grid-template-columns:1fr 1fr;gap:25px;height:840px}
+.trace-columns>section{background:#121b27;border:1px solid #b5a16a44;border-radius:10px;padding:20px;overflow:auto}
+.trace-columns h2{font-size:29px}
+.trace-columns p{font-size:21px;line-height:1.6;margin:10px 0}
+.trace-columns .trace-legend{font-size:18px;color:#b6b3a9}
+.trace-columns ol{list-style:none;padding:0}
+.trace-columns li{display:grid;grid-template-columns:140px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid #b4a36622;font-size:20px;line-height:1.5}
+.trace-columns time{color:#b6ad91;font-size:17px}
+.spend-stack{height:12px;display:flex;gap:2px;border-radius:5px;overflow:hidden;background:#0004}
+.spend-stack i{min-width:0}
+.spend-answer{background:#76b7eb}
+.spend-process{background:#e5bf6a}
+.spend-tests{background:#b1bdcc}
+.spend-tools{background:#efa45d}
+.trace-scores{display:flex;flex-wrap:wrap;gap:8px}
+.trace-scores span{font-size:17px;padding:7px;background:#b6a87413;border-radius:5px}
+.trace-scores b{display:block;font-size:18px;color:#e4c68d}
+.rank-row[data-grade],.mini-row[data-trace],.rank[data-trace]{cursor:pointer}
+.rank-row[data-grade]:hover,.mini-row[data-trace]:hover,.rank[data-trace]:hover{background:#c7ab5c22;outline:1px solid #d9bb7444}
+:root{--v10-title:36px;--v10-body:24px;--v10-note:18px;--v10-ease:cubic-bezier(.2,.7,.2,1)}
+#stage{background:radial-gradient(ellipse at 50% 38%,#28314170,transparent 68%),#090e17}
+#stage:before{content:'';position:absolute;inset:50% -35% -30%;background-image:linear-gradient(#c2ac6e18 1px,transparent 1px),linear-gradient(90deg,#c2ac6e18 1px,transparent 1px);background-size:85px 85px;transform:perspective(650px) rotateX(58deg);transform-origin:50% 0;pointer-events:none;z-index:0}
+#stage:after{content:'';position:absolute;inset:0;background-image:radial-gradient(ellipse at 50% 40%,transparent 38%,#03060dc4 100%),radial-gradient(circle at 20% 28%,#e8c88265 0 1px,transparent 2px),radial-gradient(circle at 77% 65%,#e8c88235 0 1px,transparent 2px);background-size:auto,437px 347px,611px 457px;pointer-events:none;z-index:0}
+.grid{opacity:.35}
+.person{z-index:2}
+.person:after{content:'';position:absolute;left:10%;right:10%;top:320px;height:28px;border:1px solid #dcc48322;border-radius:50%;background:radial-gradient(ellipse,#d1ad5333,transparent 72%);box-shadow:0 0 30px #d6b55e12;pointer-events:none;z-index:-1}
+.panel,#familiarBar,.exam-ticket,.teacher-option,#commission{border:1px solid #b79d5e44;border-radius:10px;background:linear-gradient(125deg,#17202cce,#101722c9);backdrop-filter:blur(9px);box-shadow:0 12px 35px #0003}
+header{z-index:40;border:1px solid #ac945b33;border-radius:10px;background:#111925c9;backdrop-filter:blur(12px);box-shadow:0 8px 25px #0003}
+header b,header span{font-variant-numeric:tabular-nums}
+#coins,#spent,#remaining,#round,#apMeter{font-family:Consolas,Song,serif;font-size:24px;color:#e8dfcb}
+#coins:before,#spent:before{content:'◈ ';color:#d8bc78}
+#round:before,#remaining:before{content:'◷ ';color:#989fa9}
+#apMeter:before{content:'ϟ ';color:#d8bc78}
+button,a{transition:color .2s var(--v10-ease),border-color .2s var(--v10-ease),background .2s var(--v10-ease),box-shadow .2s var(--v10-ease),transform .2s var(--v10-ease)}
+button:hover:not(:disabled){border-color:#e0c183;background-color:#263240}
+.person.teacher img.community-portrait{display:block;width:300px;height:330px;margin:auto;object-fit:contain;object-position:50% 0;background:none;border:0;border-radius:0;mask-image:linear-gradient(#000 80%,transparent 100%)}
+body.challenge-page .person.teacher img{width:300px;height:330px}
+.person.teacher h2{display:inline-block;margin:0 auto;padding:5px 20px;font-size:20px;line-height:30px;color:#d9c18a;border:1px solid #b49a5c44;border-radius:5px;background:#111925d9;letter-spacing:2px}
+#teacherBubble,.person.teacher p{background:#182230e8;border:1px solid #ab966555;border-radius:10px;box-shadow:0 8px 25px #0004;font-size:22px;color:#d3ccbe;overflow:visible}
+#teacherBubble:after,.person.teacher p:after{content:'';position:absolute;bottom:-7px;left:70px;width:12px;height:12px;background:#182230;transform:rotate(45deg);border-bottom:1px solid #ab966555;border-right:1px solid #ab966555}
+.teacher-option img{height:235px;object-fit:cover;object-position:50% 15%;background:none}
+.teacher-option.compact img{height:170px;object-fit:cover;object-position:50% 10%}
+.teacher-option.compact b{font-size:20px}
+.teacher-option{background:#151e2c99}
+.teacher-gallery{gap:16px}
+#intro .intro-person.left{width:340px;height:360px;bottom:300px;left:0;object-fit:contain}
+#intro .exam-ticket{border-radius:10px;padding:24px}
+.particle-model{position:relative;width:300px;height:330px;margin:0 auto;pointer-events:none}
+.particle-model canvas{display:block;width:300px;height:300px}
+.model-score{position:absolute;left:50%;top:139px;transform:translate(-50%,-50%);font-family:Consolas,Song,serif;font-size:45px;font-weight:400;color:#aaa;line-height:1;text-shadow:0 2px 6px #090c11}
+.model-caption{position:absolute;left:-10px;right:-10px;bottom:13px;text-align:center;color:#929aa5;font-size:18px}
+.particle-model[data-band=forming] .model-score{color:#cdbb8c}
+.particle-model[data-band=sphere] .model-score{color:#e4c57e}
+.particle-model[data-band=bright] .model-score{color:#ffe4a5;text-shadow:0 0 14px #edc7759c}
+.person.student .model-orb{display:none!important}
+.person.student h2{font-size:22px!important;line-height:32px}
+.person.student:after{top:312px}
+.intro-model{position:absolute;right:8px;bottom:315px}
+.intro-model .model-caption{display:none}
+#notebook{box-shadow:0 20px 65px #0005}
+.panel-head{border-bottom:1px solid #b79d5e22}
+.panel-head h1{font-size:36px}
+.panel-head span{font-size:18px}
+.study-row{border-bottom:1px solid #c5baa40d}
+.study-row small,.direction-group summary small{font-size:18px}
+#miniBoard{opacity:.78}
+#miniBoard:hover{opacity:1}
+body.challenge-page header{position:absolute;left:20px;right:20px;top:10px;height:76px;padding:12px 16px}
+body.challenge-page #familiarBar{background:#111925ab;border-color:#b79d5e33}
+body.challenge-page .teacher{opacity:.87}
+body.challenge-page #commission{background:#111925a8;border:0;box-shadow:none;font-size:21px;color:#aeb0b3}
+body.challenge-page #commission b{color:#d8c084}
+body.challenge-page #forecast{font-size:18px;color:#a8a391;border-color:#a18b5344}
+body.challenge-page #event>div{background:#5b33332e;border-color:#a7787040}
+body.challenge-page #rules .rules{margin:100px auto 0;max-width:1250px}
+body.challenge-page #rules .rules>h1{font-size:36px;margin-bottom:16px}
+body.challenge-page .teacher-start{margin:32px 0}
+.particle{z-index:9999!important}
+.material-credits{z-index:195!important;text-align:left;padding:40px 65px!important}
+.material-credits>p{font-size:20px;line-height:1.7;color:#aeb2bb;margin:20px 0}
+.credits-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.credits-list article{display:flex;gap:16px;padding:16px;border:1px solid #b79d5e33;border-radius:10px;background:#151e2ccc}
+.credits-list img{width:100px;height:105px;object-fit:cover;object-position:50% 15%}
+.credits-list h2{font-size:25px}
+.credits-list p,.credits-list a{font-size:18px;line-height:1.7}
+.credits-list p{color:#aeb2bb;margin:8px 0}
+.credits-list a{color:#dac18b}
+.motion-off *,.motion-off *:before,.motion-off *:after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+}
+.study-row{grid-template-columns:270px 1fr 150px 140px 90px}
+.study-row .point-label{display:flex;align-items:center;gap:0;font-size:22px;min-width:0}
+.point-label .rule-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.point-label .rule-info{flex:none}
+.ui-motion-off .rule-tooltip,.ui-motion-off .rule-info{transition:none!important}
+.ui-motion-off .rule-hint{animation:none!important}

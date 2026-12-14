@@ -1,0 +1,86 @@
+/* 由 tools/css_merge.py 合并生成（teachers.css + course-rules.css），保持原来的加载顺序。改样式请改这个文件。 */
+.teacher-chooser{z-index:180!important;text-align:left;padding:35px 70px!important;background:radial-gradient(ellipse at 50% 0,#2b3145,#090e17 80%)!important}
+.teacher-modal-head{display:flex;align-items:center;justify-content:space-between}
+.teacher-modal-head p{color:#b6b2a8;font-size:21px}
+.teacher-modal-head h1{margin:8px 0;font-size:39px}
+.teacher-equality{font-size:22px!important;margin:10px 0 20px!important;color:#bbb8af}
+.teacher-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-height:760px;overflow:auto;padding:5px}
+.teacher-option{position:relative;border:1px solid #9e91634d;border-radius:12px;background:#161e2b;padding:10px;text-align:center;min-width:0;overflow:hidden;color:#ece4d0;transition:transform .18s,border-color .18s,box-shadow .18s}
+.teacher-option img{display:block;width:100%;height:255px;object-fit:contain;border-radius:7px}
+.teacher-option b{display:block;font-size:25px;margin-top:5px;color:#ecd7a3}
+.teacher-option small{display:block;font-size:17px;color:#b6b7c1}
+.teacher-option:hover{transform:translateY(-3px);border-color:var(--teacher-accent);background:#252d3d!important}
+.teacher-option[aria-pressed=true]{border:2px solid var(--teacher-accent);box-shadow:0 0 22px color-mix(in srgb,var(--teacher-accent) 30%,transparent);background:#2a3040}
+.teacher-check{display:none;position:absolute;top:14px;right:14px;background:#1a2330;color:#f2dba5;border:1px solid #cbb375;border-radius:50%;width:30px;height:30px;font:22px/28px sans-serif}
+.teacher-option[aria-pressed=true] .teacher-check{display:block}
+#teacherChoiceLine{font-size:23px;color:#e4c78d;margin-top:18px}
+.teacher-credits{color:#aaa89e;font-size:17px;margin-top:10px}
+.teacher-credits a{font-size:17px;margin-right:18px}
+.teacher-credits p{margin:8px 0}
+.teacher-start{margin:17px 0}
+.teacher-start-heading{display:flex;align-items:center;justify-content:space-between;font-size:22px;margin-bottom:10px}
+.teacher-start-heading span{color:#aaa9ac;font-size:18px}
+.teacher-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.teacher-option.compact{padding:6px;border-radius:8px}
+.teacher-option.compact img{height:140px;border-radius:4px}
+.teacher-option.compact b{font-size:20px}
+.teacher-option.compact small{display:none}
+.teacher-option.compact .teacher-check{right:8px;top:8px;width:22px;height:22px;font-size:16px;line-height:20px}
+#intro .eyebrow{font-size:39px}
+#intro h1{font-size:27px;margin:10px}
+#intro .exam-ticket{min-height:0;margin:14px auto;padding:18px}
+#intro .exam-ticket h2{font-size:35px}
+#intro .exam-ticket p{font-size:22px}
+#intro .actions.equal button{height:74px;font-size:27px}
+#intro .muted{margin:14px;font-size:21px}
+#intro .intro-person.left{width:295px;height:520px;bottom:240px;left:25px;mask-image:linear-gradient(#000 90%,transparent);object-fit:contain}
+#intro .intro-orb{width:250px;height:250px;right:35px;bottom:360px;mask-image:none}
+.person.teacher img.community-portrait{width:230px;height:408px;object-fit:contain;mask-image:linear-gradient(#000 94%,transparent);filter:drop-shadow(0 8px 18px #0007)}
+.person.teacher h2{font-size:25px;margin-top:8px;color:var(--teacher-accent)}
+.person.student img.model-orb{width:180px;height:180px;object-fit:contain;mask-image:none}
+.person.student{opacity:1}
+.person.student h2{font-size:23px!important;color:#d5b978!important}
+#studentSpeech,.person.student p{display:none!important}
+.model-orb{filter:drop-shadow(0 0 20px #efc86a33)}
+@keyframes model-learn{40%{filter:drop-shadow(0 0 40px #ffdc80);transform:scale(1.12)}100%{transform:scale(1)}}
+.report-student img.community-portrait,#resultFace.community-portrait{height:140px;width:100px;object-fit:cover;object-position:50% 8%;border-radius:8px;mask-image:none}
+.teacher-avatar{width:32px;height:38px;object-fit:cover;object-position:50% 4%;border-radius:5px;vertical-align:middle;margin-right:8px}
+.mini-row .teacher-avatar{width:26px;height:32px}
+.rank .teacher-avatar{width:25px;height:30px;margin-right:4px}
+body.challenge-page .teacher{top:340px}
+body.challenge-page .person.teacher img{width:210px;height:360px}
+body.challenge-page .person.student{top:330px}
+body.challenge-page #rules .rules{margin-top:0;max-width:1250px}
+body.challenge-page #rules .rules p{font-size:23px;line-height:1.5;margin:10px}
+body.challenge-page #rules .rules h1{margin:7px;font-size:38px}
+body.challenge-page #rules .rules h2{font-size:29px}
+body.challenge-page #rules .rules .actions{margin-top:10px}
+body.challenge-page #rules .legend{margin:12px}
+body.challenge-page #rules{padding:30px 80px}
+@media(prefers-reduced-motion:reduce){
+ .teacher-option{transition:none}
+}
+body.challenge-page .person.teacher p{top:-105px;bottom:auto;left:0;width:285px;z-index:2;max-height:98px;overflow:hidden;font-size:20px}
+.teacher-option img,.teacher-avatar,.report-student img.community-portrait,#resultFace.community-portrait{background:transparent}
+#intro .intro-person.left{background:transparent;border-radius:0;filter:drop-shadow(0 8px 22px #0009)}
+.person.teacher img.community-portrait{background:transparent;border:none;border-radius:0}
+.rule-info{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;vertical-align:middle;margin-left:5px;cursor:help;touch-action:pan-y;color:#bdab80;border-radius:50%;transition:color .2s,background .2s;outline-offset:2px}
+.rule-info svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rule-info:hover,.rule-info:focus-visible{color:#ffe0a0;background:#dac07818}
+.card .rule-info,.study-row .rule-info{width:32px;height:32px}
+.rule-hint{animation:rule-hint 1s ease-in-out 3}
+@keyframes rule-hint{50%{color:#ffe4a3;filter:drop-shadow(0 0 5px #e5bb65)}}
+.rule-tooltip{position:fixed;width:min(380px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:hidden;z-index:20000;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(3px);transition:opacity .15s,transform .15s,visibility 0s .15s;color:#e9e3d6;font-family:Song,serif;filter:drop-shadow(0 12px 24px #0009)}
+.rule-tooltip[data-open=true]{opacity:1;visibility:visible;transform:none;transition:opacity .15s,transform .15s,visibility 0s}
+.rule-card{background:#121b28f5;border:1px solid #baa16d88;border-radius:10px;padding:18px;text-align:left;backdrop-filter:blur(10px)}
+.rule-card h2{font-size:20px;font-weight:400;color:#e2c88f;margin:0 0 14px}
+.rule-card p{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;font-size:15px;line-height:1.7;margin:10px 0}
+.rule-card p>b{color:#9a9fa7;font-size:13px;font-weight:400}
+.rule-card mark,.answer-slot{color:#ffe4a3;background:#b58f381f;border:1px solid #d8b962;padding:1px 5px;border-radius:3px}
+.rule-teaching{color:#e8cf90;border-left:3px solid #c4a25d;background:#b58f3818;padding:9px!important}
+.motion-off .rule-info,.motion-off .rule-tooltip{transition:none}
+.motion-off .rule-hint{animation:none}
+@media(prefers-reduced-motion:reduce){
+ .rule-info,.rule-tooltip{transition:none}
+ .rule-hint{animation:none}
+}

@@ -1,0 +1,690 @@
+/* v56 界面整理：只改展示，不改规则（challenge15.js 不动） */
+
+/* ---------- 首页：顶部只留「大模型模拟器」「我的小模型」，其余收进右上角齿轮 ---------- */
+body.mode-landing .setup-bar > #openModelSettings,
+body.mode-landing .setup-bar > #openCustomLibrary,
+body.mode-landing .setup-bar > .v30-live-settings-entry,
+body.mode-landing .setup-bar > #v47TorchPill { display: none !important; }
+
+/* 齿轮面板里的本地训练状态，外观和面板里其他按钮一致 */
+/* 挪进面板时去掉了 v47-pill 类，外观跟随面板里的其他按钮；这里只补状态圆点 */
+#settingsHome #v47TorchPill.v56-in-settings .dot { width: 9px; height: 9px; border-radius: 50%; background: #c9b48f; display: inline-block; margin-right: 8px; vertical-align: 1px; }
+#settingsHome #v47TorchPill.v56-in-settings .dot.on { background: #5fae5a; box-shadow: 0 0 6px #5fae5a; }
+
+/* ---------- 选老师页：「老师出题库」原来太小，放大成次要按钮 ---------- */
+html body :is(.intro-center, #rules .rules, #intro) > #openCustomLibrary.custom-open {
+  font-size: 20px !important; padding: 10px 28px !important; margin-top: 6px !important;
+  border-radius: 999px !important; border: 2px solid #d9b977 !important;
+  background: #fff6c9 !important; color: #5a3d25 !important; font-weight: 600;
+  box-shadow: 0 3px 0 #d9b97799 !important; cursor: pointer;
+}
+html body :is(.intro-center, #rules .rules, #intro) > #openCustomLibrary.custom-open::before { content: '📚 '; }
+html body :is(.intro-center, #rules .rules, #intro) > #openCustomLibrary.custom-open:hover { background: #ffefaa !important; }
+
+/* ---------- 普通模式：悬空的「换老师」收进左侧按钮列 ---------- */
+body:has(.v50-deck #v56Switch) .person.teacher > .v46-switch { display: none !important; }
+
+/* =====================================================================
+   全局字号阶梯（舞台按 1920×1080 设计，再整体缩放；这里的 px 都是舞台上的尺寸）
+   最小 16px：1280 宽的窗口里约 11px，再小就看不清了
+   ===================================================================== */
+:root {
+  --t-xs: 16px;   /* 标签、角标、次要提示 */
+  --t-sm: 18px;   /* 说明文字、小按钮 */
+  --t-md: 21px;   /* 正文、普通按钮 */
+  --t-lg: 25px;   /* 牌名、卡片标题 */
+  --t-xl: 32px;   /* 大数字、区块标题 */
+}
+
+/* ---------- 挑战模式：卡牌（手牌和翻牌用同一套固定字号，不再随牌宽缩放） ---------- */
+html body.challenge15 #stage#stage#stage .card .cost   { font-size: 28px !important; font-weight: 800 !important; }
+html body.challenge15 #stage#stage#stage .card .type   { font-size: var(--t-xs) !important; font-weight: 600 !important; }
+html body.challenge15 #stage#stage#stage .card .name   { font-size: var(--t-lg) !important; font-weight: 700 !important; line-height: 1.2 !important; }
+html body.challenge15 #stage#stage#stage .card .effect { font-size: var(--t-sm) !important; font-weight: 600 !important; line-height: 1.35 !important; }
+html body.challenge15 #stage#stage#stage .card .leaf   { font-size: var(--t-xs) !important; font-weight: 400 !important; line-height: 1.3 !important; }
+html body.challenge15 #stage#stage#stage .card .unaffordable { font-size: var(--t-xs) !important; }
+
+/* ---------- 挑战模式：牌桌上的小字统一抬到 16/18 ---------- */
+html body.challenge15 #stage#stage#stage header :is(#round, #apMeter, #skipAnimations, #viewRank, #newGame) { font-size: var(--t-sm) !important; }
+html body.challenge15 #stage#stage#stage #notes .note { font-size: var(--t-sm) !important; }
+html body.challenge15 #stage#stage#stage #notes .note strong { font-size: var(--t-sm) !important; }
+html body.challenge15 #stage#stage#stage #notes .note small { font-size: var(--t-xs) !important; }
+html body.challenge15 #stage#stage#stage :is(#teacherSpeech, #guide) { font-size: var(--t-sm) !important; }
+html body.challenge15 #stage#stage#stage #skipTurn { font-size: var(--t-sm) !important; }
+html body.challenge15 #stage#stage#stage #v51Pet small,
+html body.challenge15 #stage#stage#stage #v51Standing small { font-size: var(--t-xs) !important; }
+html body.challenge15 #stage#stage#stage #v51Standing b { font-size: var(--t-sm) !important; }
+html body.challenge15 #stage#stage#stage #ranks h3 { font-size: var(--t-sm) !important; }
+html body.challenge15 #stage#stage#stage #ranks .rank-row :is(span, b) { font-size: var(--t-xs) !important; }
+html body.challenge15 #stage#stage#stage #handArea :is(#drawPile, #discardPile) small,
+html body.challenge15 #stage#stage#stage #handArea #handLabel,
+html body.challenge15 #stage#stage#stage #handArea #v27ap small { font-size: var(--t-xs) !important; }
+html body.challenge15 #stage#stage#stage #handArea #v27ap b > i { font-size: var(--t-sm) !important; }
+
+/* 翻牌区（挑 2 张带走）的牌名原来是白字压在白色牌身上，看不见；和手牌用同一个牌名颜色 */
+html body.challenge15 #stage#stage#stage .inline-picker .card .name { color: var(--cd, #3a2a1c) !important; text-shadow: none !important; }
+
+/* ---------- 普通模式：同一套字号阶梯 ---------- */
+html body #stage#stage#stage #v50Hand .v50-card .ti { font-size: var(--t-lg) !important; }
+html body #stage#stage#stage #v50Hand .v50-card :is(.ex, .ex b) { font-size: var(--t-xs) !important; line-height: 1.35 !important; }
+html body #stage#stage#stage #v50Hand .v50-card .tm { font-size: var(--t-xs) !important; }
+html body #stage#stage#stage #v50Hand .v50-card .tx { font-size: var(--t-sm) !important; }
+html body #stage#stage#stage #v50Hand .v50-card .ops button > span { font-size: var(--t-sm) !important; }
+html body #stage#stage#stage #v50Hand .v50-card .ops button > i { font-size: var(--t-xs) !important; }
+html body #stage#stage#stage .v50-track .v50-st u,
+html body #stage#stage#stage #v50TimeUnit,
+html body #stage#stage#stage #v50Pet :is(#v50BabySwap, #v50Count),
+html body #stage#stage#stage #v50Skills .v50-sk :is(em, u),
+html body #stage#stage#stage :is(#v50Quiz, #v50Mock, #v50Final) > span > small { font-size: var(--t-xs) !important; }
+
+/* ---------- 首页：两张模式卡的说明文字统一成一个字号 ---------- */
+body.mode-landing .choices .mode span,
+body.mode-landing .choices .mode span small { font-size: 18px !important; }
+
+/* 牌面右上角的「教材 / 普通」压在图标上，加一个浅色底条，字和图标分开 */
+html body.challenge15 #stage#stage#stage .card .type {
+  background: rgba(255, 252, 244, .88) !important; color: #5a4330 !important;
+  padding: 1px 8px !important; border-radius: 999px !important; z-index: 3 !important;
+  line-height: 1.4 !important; white-space: nowrap !important;
+}
+
+/* =====================================================================
+   第 4 项：挑战模式手牌——牌的大小固定，牌多了就叠起来（扇形），不再缩小
+   叠多少由 v56-ui.js 按手牌宽度算好，写进 --v56-ov（负数 = 往左压住前一张）
+   ===================================================================== */
+html body.challenge15 #stage#stage#stage #hand { gap: 0 !important; overflow: visible !important; padding-top: 30px !important; }
+html body.challenge15 #stage#stage#stage #hand .card.in-hand {
+  width: 214px !important; height: 317px !important; max-height: none !important; aspect-ratio: auto !important;
+  margin: 0 0 0 var(--v56-ov, 10px) !important;
+  transform: none !important;
+  rotate: var(--v56-rot, 0deg) !important;
+  translate: var(--v56-dx, 0px) var(--v56-rise, 0px) !important;
+  transform-origin: 50% 120% !important;
+  transition: translate .2s cubic-bezier(.2,.8,.2,1), rotate .2s ease, box-shadow .2s ease, scale .2s ease !important;
+}
+html body.challenge15 #stage#stage#stage #hand .card.in-hand:first-child { margin-left: 0 !important; }
+html body.challenge15 #stage#stage#stage.v24-picking #hand .card.in-hand { width: 190px !important; height: 281px !important; }
+
+/* 鼠标指着的那张：抬起、摆正、放到最上层；叠着的时候左右两边的牌让开 */
+html body.challenge15 #stage#stage#stage #hand .card.in-hand:is(:hover, :focus-visible) {
+  translate: 0 -46px !important; rotate: 0deg !important; scale: 1.06; z-index: 60 !important;
+  box-shadow: 0 18px 34px rgba(60, 35, 10, .35) !important;
+}
+html body.challenge15 #stage#stage#stage #hand.v56-tight .card.in-hand:is(:hover, :focus-visible) ~ .card.in-hand { --v56-dx: var(--v56-spread, 60px); }
+html body.challenge15 #stage#stage#stage #hand.v56-tight .card.in-hand:has(~ .card.in-hand:is(:hover, :focus-visible)) { --v56-dx: calc(-1 * var(--v56-spread, 60px)); }
+/* 正在选目标 / 可以选的牌，也抬起来 */
+html body.challenge15 #stage#stage#stage #hand .card.in-hand:is(.v26-lifted, .v27-eligible) { --v56-rise: -24px; z-index: 50 !important; }
+
+/* 手牌排序按钮，放在「手牌 N / 10」旁边 */
+html body.challenge15 #stage#stage#stage #v56Sort {
+  position: absolute; z-index: 13; font-weight: 600; font-size: var(--t-xs); line-height: 1.2; padding: 5px 14px; border-radius: 999px;
+  border: 2px solid #d9b977; background: #fff6c9; color: #5a3d25; cursor: pointer; box-shadow: 0 2px 0 #d9b97799;
+}
+html body.challenge15 #stage#stage#stage #v56Sort:hover { background: #ffefaa; }
+
+/* =====================================================================
+   第 5 项：牌桌（本回合打出的牌留在桌上）、新摸的牌发光、回合横幅
+   ===================================================================== */
+html body.challenge15 #stage #playZone #v56Table {
+  position: absolute; left: 22px; bottom: 16px; right: 22px; height: 150px; z-index: 1;
+  display: flex; align-items: flex-end; gap: 14px; pointer-events: none; transition: opacity .25s;
+}
+html body.challenge15 #stage #playZone #v56Table.empty { opacity: 0; }
+/* 中间在选学习点 / 挑牌时，牌桌退到后面，别挡住按钮 */
+html body.challenge15 #stage #playZone:has(.v24-target-grid, .inline-picker, .v26-result, .receipt-score) #v56Table { opacity: .18; }
+html body.challenge15 #stage #v56Table .v56-table-label {
+  writing-mode: vertical-rl; font-weight: 600; font-size: var(--t-xs); line-height: 1; color: #7a5b3a; letter-spacing: 2px;
+  background: #fff6dfcc; border-radius: 10px; padding: 10px 5px; align-self: center;
+}
+html body.challenge15 #stage #v56Table .v56-table-cards { display: flex; align-items: flex-end; }
+.v56-mini {
+  position: relative; box-sizing: border-box; width: 112px; height: 150px; flex: 0 0 auto;
+  border-radius: 14px; border: 3px solid #fff; background: #fffaf0; color: #3a2a1c;
+  box-shadow: 0 6px 14px rgba(70, 40, 10, .22); padding: 34px 8px 8px; text-align: center;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.v56-mini::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 26px; border-radius: 11px 11px 0 0; background: var(--v56-band); }
+.v56-mini > i { position: absolute; left: 6px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #3a2a1c; font-weight: 800; font-size: 15px; line-height: 22px; font-style: normal; }
+.v56-mini > b { font-weight: 700; font-size: 18px; line-height: 1.2; color: var(--v56-ink); word-break: keep-all; }
+.v56-mini > small { font-weight: 600; font-size: 14px; line-height: 1; color: #8a7560; }
+.v56-mini.v56-m { --v56-band: #9ec8f2; --v56-ink: #245b90; }
+.v56-mini.v56-p { --v56-band: #f4a99a; --v56-ink: #903b30; }
+.v56-mini.v56-t { --v56-band: #f6d36f; --v56-ink: #7a5710; }
+.v56-mini.v56-d { --v56-band: #9fd6a0; --v56-ink: #2f6b34; }
+html body.challenge15 #stage #v56Table .v56-mini:nth-child(odd) { rotate: -2deg; }
+html body.challenge15 #stage #v56Table .v56-mini:nth-child(even) { rotate: 2deg; }
+.v56-ghost { transition: none !important; }
+
+/* 新摸到的牌：金色光圈 + 「新」角标，2.4 秒后消失 */
+html body.challenge15 #stage#stage#stage #hand .card.in-hand.v56-new { box-shadow: 0 0 0 4px #ffd65a, 0 0 26px 6px #ffcf4acc !important; }
+html body.challenge15 #stage#stage#stage #hand .card.in-hand.v56-new::after {
+  content: '新'; position: absolute; top: -12px; left: 50%; translate: -50% 0; z-index: 9;
+  background: #ff8a3d; color: #fff; font-weight: 800; font-size: var(--t-xs); line-height: 1; padding: 5px 10px; border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.2); animation: v56-pop .35s cubic-bezier(.3,1.6,.5,1);
+}
+@keyframes v56-pop { from { scale: .2; } to { scale: 1; } }
+
+/* 回合横幅 */
+#v56Banner {
+  position: absolute; left: 50%; top: 42%; z-index: 9000; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  padding: 22px 120px; background: linear-gradient(90deg, transparent, #fff3d0f2 18%, #fff3d0f2 82%, transparent);
+  color: #5a3d25; white-space: nowrap;
+}
+#v56Banner b { font-weight: 800; font-size: 56px; line-height: 1.1; letter-spacing: 6px; text-shadow: 0 3px 0 #ffd98a; }
+#v56Banner span { font-weight: 600; font-size: var(--t-md); line-height: 1.2; color: #8a6440; }
+
+/* =====================================================================
+   第 6 项：选学习点的卡片，和顶部熟悉度条同一种写法
+   ===================================================================== */
+html body.challenge15 #stage .v24-target-card .v56-tc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; width: 100%; }
+html body.challenge15 #stage .v24-target-card .v56-tc-head b { font-size: var(--t-md) !important; }
+html body.challenge15 #stage .v24-target-card .v56-tc-head strong { font-weight: 800; font-size: var(--t-md); line-height: 1; color: #8a5a2a; }
+html body.challenge15 #stage .v24-target-card .v56-tc-taught { font-size: var(--t-xs) !important; }
+html body.challenge15 #stage .v24-target-card .v56-tc-kind { font-size: var(--t-xs) !important; color: #7a6a58 !important; }
+html body.challenge15 #stage .v24-target-card .v56-tc-warn {
+  display: block; margin-top: 6px; padding: 4px 8px; border-radius: 8px; font-weight: 700; font-size: var(--t-xs); line-height: 1.3; font-style: normal;
+  background: #ffe3d6; color: #9a3b22; border: 1px solid #f2b39c;
+}
+html body.challenge15 #stage .v24-target-card.v56-warned { border-color: #f2b39c !important; }
+
+/* =====================================================================
+   第 7 项：结束页按钮
+   ===================================================================== */
+html body.challenge15 #result .overlay-head > #again { display: none !important; }
+#v56ResultBar { display: flex; align-items: center; gap: 12px; }
+#v56ResultBar > :is(button, a, details > summary) {
+  font-weight: 700; font-size: var(--t-md); line-height: 1; padding: 12px 22px; border-radius: 999px; cursor: pointer; text-decoration: none;
+  border: 2px solid #d9b977; background: #fff6c9; color: #5a3d25; box-shadow: 0 3px 0 #d9b97799; list-style: none;
+}
+#v56ResultBar > details > summary { font-weight: 700; font-size: var(--t-md); line-height: 1; padding: 12px 22px; border-radius: 999px; border: 2px solid #e3d3b5; background: #fffaf0; color: #6b5640; cursor: pointer; list-style: none; }
+#v56ResultBar > details > summary::-webkit-details-marker { display: none; }
+#v56ResultBar > #v56Again { background: #ff9a5c; border-color: #e57a3a; color: #fff; box-shadow: 0 3px 0 #c9652c; }
+#v56ResultBar > :is(button, a):hover { filter: brightness(1.04); translate: 0 -1px; }
+#v56More { position: relative; }
+#v56More .v56-more-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 50; min-width: 260px;
+  display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 16px;
+  background: #fffaf0; border: 2px solid #e3d3b5; box-shadow: 0 12px 28px rgba(70,40,10,.22);
+}
+#v56More .v56-more-menu > :is(button, label) {
+  display: block !important; margin: 0 !important; text-align: left; font-weight: 600 !important; font-size: var(--t-sm) !important; line-height: 1.3 !important;
+  padding: 9px 12px !important; border-radius: 10px; border: 0 !important; background: transparent !important; color: #5a3d25 !important; cursor: pointer;
+}
+#v56More .v56-more-menu > :is(button, label):hover { background: #fff0c9 !important; }
+#v56More .v56-more-menu > #clearBoard { color: #a2412b !important; }
+#finalReport details.v56-wrong-only .question-list > .right { display: none; }
+#finalReport .v56-show-all { margin: 8px 0; font-weight: 600; font-size: var(--t-xs); line-height: 1; padding: 6px 12px; border-radius: 999px; border: 1px solid #d9b977; background: #fff6c9; color: #5a3d25; cursor: pointer; }
+
+/* =====================================================================
+   第 8 项：「我的小模型」对话框白天用暖色纸张风（夜间保持原来的深色）；没练完的那条显示进度条
+   ===================================================================== */
+html:not([data-theme="night"]) body dialog#v30ModelsDialog {
+  background: #fffaf0 !important; color: #3a2a1c !important; border: 4px solid #fff !important; border-radius: 26px !important;
+  box-shadow: 0 24px 60px rgba(70, 40, 10, .35) !important; font-size: 15px;
+}
+html:not([data-theme="night"]) body dialog#v30ModelsDialog::backdrop { background: rgba(60, 38, 18, .38); }
+html:not([data-theme="night"]) body dialog#v30ModelsDialog :is(h2, strong) { color: #5a3d25 !important; }
+html:not([data-theme="night"]) body dialog#v30ModelsDialog :is(p, small, summary) { color: #7a6650 !important; }
+html:not([data-theme="night"]) body dialog#v30ModelsDialog .v30-model-list > article {
+  background: #fff3d9 !important; border: 2px solid #f0dcb4 !important; border-radius: 16px !important; color: #3a2a1c !important;
+}
+html:not([data-theme="night"]) body dialog#v30ModelsDialog :is(button, .v30-file):not(.v30-close) {
+  background: #fff !important; color: #5a3d25 !important; border: 1px solid #e3cfa6 !important; border-radius: 999px !important;
+  box-shadow: 0 2px 0 #e3cfa699 !important;
+}
+html:not([data-theme="night"]) body dialog#v30ModelsDialog :is(button, .v30-file):not(.v30-close):hover { background: #fff0c9 !important; }
+html:not([data-theme="night"]) body dialog#v30ModelsDialog .v30-close { background: #fff3d9 !important; color: #5a3d25 !important; border: 2px solid #f0dcb4 !important; }
+html:not([data-theme="night"]) body dialog#v30ModelsDialog :is(input, textarea, select) { background: #fff !important; color: #3a2a1c !important; border: 1px solid #e3cfa6 !important; }
+html:not([data-theme="night"]) body dialog#v30ModelsDialog .v56-pending-job[data-v56-state="run"] { background: #eaf6e6 !important; border-color: #b9dcb0 !important; }
+html body dialog#v30ModelsDialog .v56-pending-job[data-v56-state="err"] small { color: #a2412b !important; }
+html body dialog#v30ModelsDialog .v56-pending-job[data-v56-state="off"] small { color: #9a6a20 !important; }
+html body dialog#v30ModelsDialog .v56-job-bar { margin-top: 8px; height: 8px; border-radius: 999px; background: #d6ead0; overflow: hidden; }
+html body dialog#v30ModelsDialog .v56-job-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #6cbf63, #4aa35a); border-radius: 999px; transition: width .6s ease; }
+html[data-theme="night"] body dialog#v30ModelsDialog .v56-pending-job[data-v56-state="run"] { background: rgba(108, 191, 99, .14) !important; border-color: rgba(108, 191, 99, .45) !important; }
+html[data-theme="night"] body dialog#v30ModelsDialog .v56-job-bar { background: rgba(255,255,255,.12); }
+/* 选学习点：宽卡片排成几行，名字和熟悉度一行、「教过…」一行、提示一行 */
+html body.challenge15 #stage#stage#stage .v24-target-grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)) !important; gap: 10px !important; align-content: start; }
+html body.challenge15 #stage#stage#stage .v24-target-grid .v24-target-card {
+  width: auto !important; height: auto !important; min-height: 0 !important; padding: 10px 16px !important;
+  text-align: left !important; align-items: stretch !important; justify-content: flex-start !important; gap: 4px !important;
+}
+html body.challenge15 #stage#stage#stage .v24-target-card .v56-tc-taught { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; }
+html body.challenge15 #stage#stage#stage .v24-target-card .v56-tc-warn { margin-top: 2px; }
+/* 夜间 game.css 有一条 #playZone * { color: 浅色 !important }，浅色卡片上的字会看不见；这里把 v56 加的字色压回来 */
+html[data-theme] body.challenge15 #stage#stage .v24-target-card .v56-tc-head strong { color: #8a5a2a !important; }
+html[data-theme] body.challenge15 #stage#stage .v24-target-card .v56-tc-warn { color: #9a3b22 !important; }
+html[data-theme] body.challenge15 #stage#stage .v24-target-card .v56-tc-kind { color: #7a6a58 !important; }
+html[data-theme] body.challenge15 #stage#stage #v56Table .v56-mini > b { color: var(--v56-ink) !important; }
+html[data-theme] body.challenge15 #stage#stage #v56Table .v56-mini > i { color: #3a2a1c !important; }
+html[data-theme] body.challenge15 #stage#stage #v56Table .v56-mini > small { color: #8a7560 !important; }
+html[data-theme] body.challenge15 #stage#stage #v56Table .v56-table-label { color: #7a5b3a !important; }
+/* 牌桌左边被老师立绘挡住，已出的牌靠右摆 */
+html body.challenge15 #stage #playZone #v56Table { justify-content: flex-end; left: 330px; }
+/* 结束页按钮：夜间主题的通用按钮样式会把它们染黑，这里压回来；右边给齿轮留位置 */
+html[data-theme] body #result #v56ResultBar { margin-right: 64px; }
+html[data-theme] body #result #v56ResultBar > :is(button, a) { background: #fff6c9 !important; color: #5a3d25 !important; border: 2px solid #d9b977 !important; }
+html[data-theme] body #result #v56ResultBar > #v56Again { background: #ff9a5c !important; border-color: #e57a3a !important; color: #fff !important; }
+html[data-theme] body #result #v56ResultBar > details > summary { background: #fffaf0 !important; color: #6b5640 !important; }
+html[data-theme] body #result#result #v56More .v56-more-menu > :is(#v30ExportTraining, #clearBoard, #challengeV20Filter) { background: transparent !important; color: #5a3d25 !important; border: 0 !important; box-shadow: none !important; }
+html[data-theme] body #result#result #v56More .v56-more-menu > :is(#v30ExportTraining, #clearBoard, #challengeV20Filter):hover { background: #fff0c9 !important; }
+html[data-theme] body #result#result #v56More .v56-more-menu > #clearBoard { color: #a2412b !important; }
+
+/* =====================================================================
+   v56b（虚拟机试玩反馈）
+   ===================================================================== */
+/* 手牌和挑牌区的牌：同一个尺寸（200×296），挑牌阶段和出牌阶段也不变 */
+html body.challenge15 #stage#stage#stage #hand .card.in-hand,
+html body.challenge15 #stage#stage#stage.v24-picking #hand .card.in-hand { width: 200px !important; height: 296px !important; }
+html body.challenge15 #stage#stage#stage #centerContent .inline-picker { display: flex !important; justify-content: center !important; gap: 10px !important; flex-wrap: nowrap !important; }
+html body.challenge15 #stage#stage#stage #centerContent .inline-picker .card { width: 200px !important; height: 296px !important; margin: 0 !important; flex: 0 0 auto !important; }
+/* 挑牌区标题和按钮收紧一点，好放下和手牌一样大的牌 */
+html body.challenge15 #stage#stage#stage #centerContent:has(.inline-picker) > h2 { margin: 0 0 8px !important; font-size: var(--t-md) !important; }
+html body.challenge15 #stage#stage#stage #centerContent .inline-actions { margin-top: 8px !important; }
+
+/* 挑牌阶段：手牌也能用鼠标指着看（会抬起来），点了只提示先挑牌 */
+html body.challenge15 #stage#stage#stage.v24-picking #hand .card.in-hand { pointer-events: auto !important; filter: none !important; }
+
+/* 牌面文字：避免最后一个字单独掉到下一行（「只给答 / 案」） */
+html body.challenge15 #stage .card :is(.effect, .leaf, .name) { text-wrap: balance; }
+/* 类型条现在只有「过牌 · 稀有」这么短，不用再截断 */
+html body.challenge15 #stage#stage#stage .card .type { max-width: none !important; overflow: visible !important; text-overflow: clip !important; }
+
+/* 左下角行动值圆章：「剩余行动值」在圆里会折成三行，改成一行的「行动值」 */
+html body.challenge15 #stage#stage#stage #handArea #v27ap small { font-size: 0 !important; white-space: nowrap !important; }
+html body.challenge15 #stage#stage#stage #handArea #v27ap small::after { content: '行动值'; font-size: var(--t-xs); font-weight: 700; }
+
+/* 每日挑战：不能换考试、不能编辑卡组 */
+body.v56-daily #rules :is(#editDeck, #deckSource, .et-dice) { display: none !important; }
+body.v56-daily #rules .et-pick { pointer-events: none !important; opacity: .75; }
+body.v56-daily #rules .et-pick .ch { display: none !important; }
+#v56DailyDeck { font-weight: 600; color: #8a5a2a; }
+
+/* 声音设置里的曲风下拉 */
+.v56-style-row select { font-size: 16px; padding: 6px 10px; border-radius: 10px; }
+/* 挑牌区原来整体缩到 0.9，和手牌就不一样大了 */
+html body.challenge15 #stage#stage#stage #centerContent .inline-picker { zoom: 1 !important; }
+html body.challenge15 #stage#stage#stage #handArea #v27ap small::after { color: #7a5410 !important; }
+
+/* =====================================================================
+   v56c：普通模式恢复保存弹窗暖色纸张风
+   ===================================================================== */
+html:not([data-theme="night"]) body dialog#v36SaveModel {
+  background: #fffaf0 !important; color: #3a2a1c !important; border: 4px solid #fff !important; border-radius: 24px !important;
+  box-shadow: 0 24px 60px rgba(70, 40, 10, .35) !important;
+}
+html:not([data-theme="night"]) body dialog#v36SaveModel::backdrop { background: rgba(60, 38, 18, .38); }
+html:not([data-theme="night"]) body dialog#v36SaveModel :is(h2, p, label) { color: #4a3525 !important; }
+html:not([data-theme="night"]) body dialog#v36SaveModel input { background: #fff !important; color: #3a2a1c !important; border: 1.5px solid #dec7a4 !important; border-radius: 10px; padding: 8px 10px; }
+html:not([data-theme="night"]) body dialog#v36SaveModel .v36-save-actions button {
+  background: #fff !important; color: #5a3d25 !important; border: 1.5px solid #e3cfa6 !important; border-radius: 999px !important;
+  padding: 8px 16px; font-weight: 700; box-shadow: 0 2px 0 #e3cfa699 !important;
+}
+html:not([data-theme="night"]) body dialog#v36SaveModel .v36-save-actions button:first-child { background: #ff9a5c !important; border-color: #e57a3a !important; color: #fff !important; }
+html:not([data-theme="night"]) body dialog#v36SaveModel .v30-close { background: #fff3d9 !important; color: #5a3d25 !important; border: 2px solid #e4cfa9 !important; }
+
+/* =====================================================================
+   v56e：普通模式回退为轻快暖色贴纸风（保留清晰微调）+ 挑战模式全面修整
+   ===================================================================== */
+
+/* ---------- 普通模式：保留暖色贴纸风，仅做清晰度与朝向微调 ---------- */
+/* 项 15：选考试卡片去掉 -0.8deg 倾斜，避免无显卡环境软件光栅化发糊 */
+html body.v50p #intro .exam-ticket { transform: none !important; }
+/* 小鲸鱼朝向左侧老师（独立 scale 不影响浮动动画） */
+html body.v50:not(.v50-off) img#v50Baby[data-k="deepseek"] { scale: -1 1; }
+/* 左侧「换老师」与同列贴纸按钮保持一致暖白风格；掌握度面板与底部引导提示拉开间距 */
+html[data-theme] body.v50:not(.v50-off) .v50-deck #v56Switch,
+html body.v50:not(.v50-off) .v50-deck #v56Switch {
+  background: #fffaf1 !important; color: #5a3d25 !important; border: 4px solid #fff !important;
+  border-radius: 999px !important; box-shadow: 0 5px 0 #e2d2b2, 0 10px 18px rgba(64, 38, 22, .16) !important;
+  font-weight: 700 !important;
+}
+html body.v50:not(.v50-off) .v50-skills { top: 470px !important; }
+/* 隐藏旧隐藏工具条产生的 (0,0) 飘字；宠物头顶 +N 道飘字置顶居中 */
+html body.v50:not(.v50-off) .v46-fly { display: none !important; }
+html body.v50:not(.v50-off) #v50Pet .v50-fly {
+  z-index: 20 !important; left: 50% !important; top: -24px !important; translate: -50% 0;
+}
+
+/* ---------- 挑战模式 项 1：老师立绘完整露出，不被挑牌区和手牌遮挡 ---------- */
+html body.challenge15.v51 #stage .person.teacher {
+  width: 448px !important; left: -10px !important; bottom: 0 !important; z-index: 4 !important;
+}
+html body.challenge15.v51 #stage .person.teacher img#teacher {
+  left: 0 !important; width: 100% !important; max-height: 760px !important;
+}
+html body.challenge15.v51 #stage #teacherSpeech {
+  left: 18px !important; width: 290px !important; bottom: calc(100% + 26px) !important;
+}
+html body.challenge15.v51 #stage #teacherSkill {
+  left: 18px !important; bottom: calc(100% - 22px) !important;
+}
+html body.challenge15.v51 #stage #center {
+  margin-left: 444px !important;
+}
+html body.challenge15.v51 #stage #playZone #v56Table {
+  left: 22px !important;
+}
+html body.challenge15.v51 #stage #handArea {
+  padding: 0 345px 0 450px !important;
+}
+html body.challenge15.v51 #stage #v27ap {
+  left: 196px !important; bottom: 26px !important;
+  display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: center !important;
+  padding: 6px !important;
+}
+/* 去掉行动值下面的小圆点 */
+html body.challenge15 #stage#stage#stage #v27ap span { display: none !important; }
+
+/* ---------- 挑战模式 项 2：小鲸鱼朝向老师 + 柔和圆角名字胶囊 + 去掉「点我换小模型」 ---------- */
+html body.challenge15.v51 #v51Baby[src*="deepseek"] { scale: -1 1; }
+html body.challenge15.v51 #v51Pet small { display: none !important; }
+html[data-theme] body.challenge15.v51 #v51Pet #v51BabyName,
+html body.challenge15.v51 #v51Pet #v51BabyName {
+  display: inline-block !important; margin-top: 4px !important; padding: 4px 16px !important;
+  border-radius: 999px !important; background: #fffaf0 !important; color: #5a3d25 !important;
+  border: 3px solid #fff !important;
+  box-shadow: 0 3px 0 #e2d2b2, 0 6px 14px rgba(70, 40, 10, .18) !important;
+  font-size: 18px !important; font-weight: 700 !important; line-height: 1.25 !important;
+}
+
+/* ---------- 挑战模式 项 3：出牌提示卡统一用暖色纸张风（不再出现紫黑条） ---------- */
+html[data-theme] body.challenge15.v51 #stage #centerContent:has(>h2:first-child):not(:has(.inline-picker)):not(:has(.v24-target-grid)),
+html body.challenge15.v51 #stage #centerContent:has(>h2:first-child):not(:has(.inline-picker)):not(:has(.v24-target-grid)) {
+  background: #fffaf1 !important; color: #5a3d25 !important;
+  border: 3px solid #f0dcb4 !important; border-radius: 22px !important;
+  box-shadow: 0 6px 0 rgba(140, 96, 60, .18), 0 14px 28px rgba(70, 40, 10, .14) !important;
+}
+html[data-theme] body.challenge15.v51 #stage #centerContent:not(:has(.inline-picker)):not(:has(.v24-target-grid)) > h2 {
+  color: #5a3d25 !important;
+}
+html[data-theme] body.challenge15.v51 #stage #centerContent:not(:has(.inline-picker)):not(:has(.v24-target-grid)) :is(p, .receipt-meta) {
+  color: #7a624c !important;
+}
+html[data-theme] body.challenge15.v51 #stage #centerContent .receipt-score {
+  color: #c86f28 !important;
+}
+html[data-theme] body.challenge15.v51 #stage #centerContent .v26-result {
+  background: #fffaf1 !important; color: #5a3d25 !important;
+  border: 3px solid #f0dcb4 !important; border-radius: 20px !important;
+  box-shadow: 0 6px 0 rgba(140, 96, 60, .18), 0 14px 26px rgba(70, 40, 10, .12) !important;
+}
+html[data-theme] body.challenge15.v51 #stage #centerContent .v26-result b { color: #5a3d25 !important; }
+html[data-theme] body.challenge15.v51 #stage #centerContent .v26-result span { color: #7a624c !important; }
+
+/* ---------- 挑战模式 项 5 & 7：卡牌下半部改为纵向弹性流，彻底杜绝文字堆叠 ---------- */
+html body.challenge15.v51 #stage#stage#stage :is(#hand, .inline-picker, #viewerBody .viewer-grid, #openingCards) .card {
+  display: flex !important; flex-direction: column !important; align-items: center !important; justify-content: flex-start !important;
+  padding: 122px 10px 10px !important; gap: 3px !important; box-sizing: border-box !important;
+}
+html body.challenge15.v51 #stage#stage#stage :is(#hand, .inline-picker, #viewerBody .viewer-grid, #openingCards) .card :is(.name, .leaf, .effect) {
+  position: static !important; inset: auto !important; top: auto !important; left: auto !important; right: auto !important; bottom: auto !important;
+  width: 100% !important; max-height: none !important; transform: none !important;
+  display: block !important; -webkit-line-clamp: unset !important; text-align: center !important;
+  margin: 0 !important; padding: 0 !important;
+}
+html body.challenge15.v51 #stage#stage#stage :is(#hand, .inline-picker, #viewerBody .viewer-grid, #openingCards) .card .name {
+  font-size: 22px !important; line-height: 1.18 !important; font-weight: 700 !important;
+}
+html body.challenge15.v51 #stage#stage#stage :is(#hand, .inline-picker, #viewerBody .viewer-grid, #openingCards) .card .leaf {
+  font-size: 14.5px !important; line-height: 1.25 !important; margin-top: 2px !important;
+}
+html body.challenge15.v51 #stage#stage#stage :is(#hand, .inline-picker, #viewerBody .viewer-grid, #openingCards) .card .effect {
+  font-size: 16.5px !important; line-height: 1.3 !important; margin-top: 3px !important;
+}
+/* 稀有/罕见卡底部星星不与不可出牌提示重叠 */
+html body.challenge15.v51 #stage#stage#stage .card:has(.rarity-stars) .unaffordable {
+  bottom: 24px !important; left: 8px !important; right: 8px !important; text-align: center !important;
+}
+/* 牌库 / 弃牌堆查看器：固定 200×296 卡片网格，排版与手牌一致；返回按钮给右上角设置齿轮让位 */
+html body.challenge15.v51 #viewer #closeViewer {
+  margin-right: 72px !important;
+}
+html body.challenge15.v51 #viewerBody .viewer-grid {
+  display: grid !important; grid-template-columns: repeat(auto-fill, 200px) !important;
+  justify-content: flex-start !important; gap: 16px !important; padding-top: 10px !important;
+}
+html body.challenge15.v51 #viewerBody .viewer-grid .card {
+  width: 200px !important; height: 296px !important; margin: 0 !important;
+}
+
+/* ---------- 挑战模式 项 8：手牌超 10 张时的手动弃牌选择器 ---------- */
+html body.challenge15.v51 #stage#stage#stage #centerContent:has(.v56-discard-picker) {
+  display: flex !important; flex-direction: column !important; align-items: center !important;
+  overflow: hidden !important; padding: 8px 12px 10px !important;
+}
+html body.challenge15.v51 #stage#stage#stage #centerContent .inline-picker.v56-discard-picker {
+  flex: 1 1 0 !important; min-height: 0 !important; width: 100% !important; max-height: none !important;
+  flex-wrap: wrap !important; justify-content: center !important; align-content: flex-start !important;
+  overflow-y: auto !important; overflow-x: hidden !important;
+  padding: 6px 8px !important; gap: 10px !important;
+}
+html body.challenge15.v51 #stage#stage#stage #centerContent .inline-picker.v56-discard-picker .card {
+  width: 158px !important; height: 224px !important; padding: 92px 8px 6px !important;
+}
+html body.challenge15.v51 #stage#stage#stage #centerContent .inline-picker.v56-discard-picker .card .name { font-size: 19px !important; }
+html body.challenge15.v51 #stage#stage#stage #centerContent .inline-picker.v56-discard-picker .card .leaf { font-size: 13px !important; }
+html body.challenge15.v51 #stage#stage#stage #centerContent .inline-picker.v56-discard-picker .card .effect { font-size: 14.5px !important; }
+html body.challenge15.v51 #stage#stage#stage #centerContent .inline-picker.v56-discard-picker .card.selected {
+  box-shadow: 0 0 0 4px #e85a4a, 0 10px 20px rgba(180, 45, 30, .35) !important;
+  transform: translateY(-4px) !important;
+}
+html body.challenge15.v51 #stage#stage#stage #centerContent:has(.v56-discard-picker) .inline-actions {
+  flex: none !important; margin-top: 8px !important;
+}
+
+/* ---------- 挑战模式 项 6：目标学习点卡片行高自适应，不裁切不叠行 ---------- */
+html body.challenge15 #stage#stage#stage .v24-target-grid {
+  display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: max-content !important; align-items: stretch !important;
+  row-gap: 12px !important; column-gap: 10px !important;
+}
+html body.challenge15 #stage#stage#stage .v24-target-grid .v24-target-card {
+  display: block !important; width: 100% !important; height: auto !important;
+  min-height: 0 !important; max-height: none !important; overflow: visible !important;
+}
+html body.challenge15 #stage#stage#stage .v24-target-grid .v24-target-card .v56-tc-taught {
+  margin-top: 4px !important;
+}
+html body.challenge15 #stage#stage#stage .v24-target-grid .v24-target-card .v56-tc-warn {
+  margin-top: 6px !important;
+}
+
+/* ---------- 挑战模式 项 11：「复印 / 追问过程」可选手牌高亮发金光，非可选压暗 ---------- */
+html body.challenge15.v27-handpick #stage#stage#stage #hand .card.in-hand:not(.v27-eligible) {
+  opacity: .42 !important; filter: grayscale(.45) brightness(.9) !important;
+  translate: 0 14px !important;
+}
+html body.challenge15.v27-handpick #stage#stage#stage #hand .card.in-hand.v27-eligible {
+  opacity: 1 !important; filter: none !important;
+  translate: 0 -36px !important; rotate: 0deg !important; z-index: 65 !important; cursor: pointer !important;
+  box-shadow: 0 0 0 5px #ffd24a, 0 0 28px 8px rgba(255, 204, 54, .88), 0 12px 24px rgba(60, 30, 10, .35) !important;
+}
+html body.challenge15.v27-handpick #stage#stage#stage #hand .card.in-hand.v27-eligible::before {
+  content: '点我选中'; position: absolute; bottom: 8px; left: 50%; translate: -50% 0; z-index: 12;
+  padding: 3px 12px; border-radius: 999px; background: #ff8e38; color: #fff;
+  font-size: 14px; font-weight: 800; box-shadow: 0 2px 6px rgba(0,0,0,.22); white-space: nowrap;
+}
+/* 选材料时顶部按钮同样一点即用，隐藏多余的「确认使用」按钮 */
+html body.challenge15.v27-handpick #stage#stage#stage #confirmTarget { display: none !important; }
+
+/* ---------- 项 13：「我的小模型」后台训练停止按钮 ---------- */
+html body dialog#v30ModelsDialog .v56-stop-job {
+  margin-top: 8px; padding: 5px 14px !important; font-size: 13px !important; font-weight: 700 !important;
+  background: #fdeae6 !important; color: #a13828 !important; border: 1.5px solid #efb2a5 !important;
+  border-radius: 999px !important; cursor: pointer;
+}
+html body dialog#v30ModelsDialog .v56-stop-job:hover:not(:disabled) {
+  background: #fbd6ce !important;
+}
+
+/* =====================================================================
+   v56f 第 2 项：牌头三件东西各占一块，不再互相压住
+   左上费用圆 · 右上类型条（按字数自适应宽度）· 图标居中放在类型条下面
+   挑牌区、手牌、查看器里大小一致
+   ===================================================================== */
+html body.challenge15 #stage#stage#stage .card .type {
+  left: auto !important; right: 12px !important; top: 14px !important;
+  width: auto !important; max-width: 120px !important; text-align: center !important;
+  padding: 2px 10px !important;
+}
+html body.challenge15 #stage#stage#stage .card .art {
+  left: 50% !important; right: auto !important; top: 46px !important;
+  width: 58px !important; height: 58px !important; translate: -50% 0 !important;
+  transform: none !important; opacity: .95 !important;
+}
+html body.challenge15 #stage#stage#stage .card .art svg { width: 100% !important; height: 100% !important; }
+html body.challenge15 #stage#stage#stage .card .cost { box-shadow: 0 2px 0 rgba(0,0,0,.12) !important; }
+
+/* v56f 第 4 项：普通模式点牌后原牌留在原地，只轻轻按下去一下（飞走的是复制品） */
+html body.v50 .v50-card.v56-sent { animation: v56sent .5s ease-out; }
+@keyframes v56sent { 0% { scale: 1; } 30% { scale: .94; filter: brightness(1.08); } 100% { scale: 1; } }
+
+/* v56f 第 6 项：「自己选 / 想测哪一项」面板——只让黄色「其他基础」区域滚动，
+   「怎么教 / 教几道 / 开始教」永远露在底部；关闭 × 居中、不跟着面板歪 */
+html body.v50 .v50-picker:not([hidden]) {
+  display: flex !important; flex-direction: column !important;
+  max-height: 860px !important; overflow: hidden !important;
+}
+html body.v50 .v50-picker > * { flex: 0 0 auto; }
+html body.v50 .v50-picker > .others { flex: 1 1 auto !important; min-height: 90px !important; max-height: none !important; overflow: auto !important; }
+html body.v50 .v50-picker > .foot { margin-top: 14px !important; padding-top: 10px; border-top: 2px dashed #f0d9b5; }
+html body.v50 .v50-picker > .x {
+  display: grid !important; place-items: center !important; padding: 0 !important;
+  line-height: 1 !important; font-size: 28px !important; font-weight: 700 !important; color: #8a6a4a !important;
+  rotate: none !important; transform: none !important; z-index: 2;
+}
+
+/* v56f 第 1 项：首页底部「真训练实验室」和上面那行说明一样居中（旧规则给了左边 12px 的固定外边距） */
+html body.v50p.mode-landing #stage .lab-link {
+  display: table !important; width: max-content !important;
+  margin: 14px auto 0 !important; position: static !important; transform: none !important;
+}
+
+/* =====================================================================
+   v56f：省电画面（html.v56-lowfx，见 v56-motion.js）——没有显卡时自动开启
+   ===================================================================== */
+html.v56-lowfx *, html.v56-lowfx *::before, html.v56-lowfx *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html.v56-lowfx .card-fly, html.v56-lowfx .v27-fly, html.v56-lowfx .v56-ghost { box-shadow: none !important; filter: none !important; will-change: transform; }
+html.v56-lowfx body.challenge15 #stage#stage#stage #hand .card.in-hand {
+  transition: translate .16s ease-out, rotate .16s ease-out, scale .16s ease-out !important;
+}
+
+/* v56h 第 3 项：挑牌 / 翻看牌库 / 换一手——按钮和标题放在同一行（标题居中，按钮靠右），
+   不会被牌桌底边切掉，也不跟右边牌桌上的小牌挤在一起；手动弃牌面板牌多，保持原来的下方布局 */
+html body.challenge15 #stage#stage#stage #centerContent:has(> .inline-picker:not(.v56-discard-picker)) { position: relative !important; }
+html body.challenge15 #stage#stage#stage #centerContent > .inline-picker:not(.v56-discard-picker) ~ .inline-actions {
+  position: absolute !important; top: 2px !important; right: 18px !important; left: auto !important; bottom: auto !important;
+  display: flex !important; flex-direction: row-reverse !important; align-items: center !important; gap: 12px !important;
+  width: auto !important; margin: 0 !important; translate: none !important; z-index: 6;
+}
+html body.challenge15 #stage#stage#stage #centerContent > .inline-picker:not(.v56-discard-picker) ~ .inline-actions #v24TurnActions {
+  display: flex !important; flex-direction: row-reverse !important; align-items: center !important; gap: 12px !important;
+}
+html body.challenge15 #stage#stage#stage #centerContent > .inline-picker:not(.v56-discard-picker) ~ .inline-actions .muted {
+  font-size: 14px !important; color: #8a6a4a !important; opacity: 1 !important; white-space: nowrap;
+}
+
+/* 牌桌上的确认类按钮统一：珊瑚色主按钮 + 白色次按钮，按下去会往下沉（按压反馈），不能点时是明显的灰色 */
+html body.challenge15 #stage#stage#stage :is(#confirmTurn, #resolveChoice, #confirmTarget) {
+  width: auto !important; min-width: 128px !important; padding: 9px 24px !important; border-radius: 999px !important;
+  border: 3px solid #fff !important; background: #ff8f78 !important; color: #fff !important;
+  font-size: 18px !important; font-weight: 800 !important; letter-spacing: .5px; opacity: 1 !important; filter: none !important;
+  box-shadow: 0 5px 0 #d9604a, 0 8px 16px rgba(80, 40, 20, .22) !important;
+  translate: 0 0; transition: translate .08s ease, box-shadow .08s ease, background-color .15s ease !important; cursor: pointer;
+}
+html body.challenge15 #stage#stage#stage :is(#confirmTurn, #resolveChoice, #confirmTarget):hover:not(:disabled) { background: #ff7d63 !important; }
+html body.challenge15 #stage#stage#stage :is(#confirmTurn, #resolveChoice, #confirmTarget):active:not(:disabled) {
+  translate: 0 4px !important; box-shadow: 0 1px 0 #d9604a, 0 3px 6px rgba(80, 40, 20, .2) !important;
+}
+html body.challenge15 #stage#stage#stage :is(#confirmTurn, #resolveChoice, #confirmTarget):disabled {
+  background: #efe4d2 !important; color: #a88f72 !important; cursor: not-allowed;
+  box-shadow: 0 4px 0 #d8c6a8 !important;
+}
+html body.challenge15 #stage#stage#stage :is(#skipTurn, #cancelTarget) {
+  width: auto !important; padding: 8px 18px !important; border-radius: 999px !important; border: 3px solid #fff !important;
+  background: #fffaf1 !important; color: #6b4a36 !important; font-size: 16px !important; font-weight: 700 !important;
+  text-decoration: none !important; opacity: 1 !important;
+  box-shadow: 0 4px 0 #e2d2b2, 0 6px 12px rgba(80, 40, 20, .14) !important;
+  translate: 0 0; transition: translate .08s ease, box-shadow .08s ease !important; cursor: pointer;
+}
+html body.challenge15 #stage#stage#stage :is(#skipTurn, #cancelTarget):active {
+  translate: 0 3px !important; box-shadow: 0 1px 0 #e2d2b2 !important;
+}
+
+/* v56h 第 1 项：老师出题库列表里每份题库的说明小字太淡，加深；「靠规律」这类标签也改成看得清的底色 */
+html body #customLibrary :is(#customSaved, #quickResult) article > p {
+  color: #6b4a36 !important; opacity: 1 !important; font-size: 15px !important; line-height: 1.6 !important;
+}
+html body #customLibrary :is(#customSaved, #quickResult) article .v37-bank-tag {
+  color: #7a4a12 !important; background: #ffe3a3 !important; border: 1px solid #e0b45a !important;
+  opacity: 1 !important; font-weight: 700 !important; padding: 1px 8px !important; border-radius: 999px !important;
+}
+
+/* =====================================================================
+   v56h 第 4 项：普通模式——老师建议气泡缩小成一张便签；小模型名牌点了才出来；去掉底部「点一张牌…」
+   ===================================================================== */
+html body.v50:not(.v50-off) .v50-advice {
+  width: 380px !important; padding: 16px 20px 14px 22px !important; border-radius: 22px !important;
+  font-size: 19px !important; line-height: 1.5 !important; transform: none !important;
+  border-left: 8px solid #ffb38a !important;
+}
+html body.v50:not(.v50-off) .v50-advice b { font-size: 20px !important; }
+html body.v50:not(.v50-off) .v50-advice .who {
+  position: static !important; display: inline-block !important; margin: 0 0 6px !important; transform: none !important;
+  padding: 2px 12px !important; font-size: 14px !important; border-width: 2px !important;
+}
+html body.v50:not(.v50-off) .v50-advice .tail { display: none !important; }
+html body.v50:not(.v50-off) .v50-advice .v50-quick { display: flex !important; justify-content: flex-end !important; gap: 10px !important; margin-top: 10px !important; }
+html body.v50:not(.v50-off) .v50-advice .v50-quick button {
+  padding: 6px 16px !important; font-size: 16px !important; border-radius: 999px !important; transform: none !important;
+}
+html body.v50:not(.v50-off) .v50-advice .v50-quick button:active { translate: 0 3px; box-shadow: none !important; }
+
+/* 小模型：名牌（名字 / 换 / 已学几道）和「问问它」平时收起，点小模型才出来 */
+html body.v50:not(.v50-off) #v50Pet img#v50Baby { pointer-events: auto !important; cursor: pointer; }
+html body.v50:not(.v50-off) #v50Pet:not(.v56-pet-open) :is(.v50-tag, .v50-ask) { display: none !important; }
+html body.v50:not(.v50-off) #v50Pet.v56-pet-open :is(.v50-tag, .v50-ask) { animation: v56petpop .18s ease-out; }
+@keyframes v56petpop { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: 0 0; } }
+
+/* 底部「点一张牌，老师马上开始教 ♪」多余，去掉（新手教学时它会显示教学步骤，保留） */
+html body.v50:not(.v50-off):not(.v50-tutorial) .v50-tip { display: none !important; }
+
+/* v56h 第 5 项：普通模式顶栏整体缩小、摆正，不那么占地方 */
+html body.v50:not(.v50-off) .v50-exam { transform: none !important; scale: .8; transform-origin: 0 0; }
+html body.v50:not(.v50-off) .v50-track { scale: .8; transform-origin: 50% 0; }
+html body.v50:not(.v50-off) .v50-res { scale: .8; transform-origin: 100% 0; }
+html body.v50:not(.v50-off) :is(.v50-exam, .v50-track, .v50-res .stk) { box-shadow: 0 4px 0 rgba(140, 96, 60, .25), 0 8px 16px rgba(60, 30, 10, .18) !important; }
+
+/* v56i：两处「关于 · 素材署名」——竖排、能滚动、字看得清 */
+html body #settingsAbout:not([hidden]) { display: block !important; overflow-y: auto !important; padding: 80px 24px 60px !important; box-sizing: border-box !important; }
+html body #settingsAbout:not([hidden]) > :not(.v27-close) { display: block; max-width: 900px !important; margin: 0 auto 22px !important; }
+html body #settingsAbout h1 { font-size: 42px !important; }
+html body #settingsAbout p { font-size: 20px !important; line-height: 1.7 !important; }
+html body #materialCredits:not([hidden]) { overflow-y: auto !important; box-sizing: border-box !important; }
+html body #materialCredits > p { color: #4a3b2c !important; }
+html body #materialCredits .credits-list article { background: #fffaf2 !important; border-color: #d9b98c !important; }
+html body #materialCredits .credits-list :is(h2, p) { color: #4a3b2c !important; }
+html body #materialCredits .credits-list a { color: #8a5a12 !important; }
+html body :is(#settingsAbout, #materialCredits) .v56-thanks { font-size: 24px !important; font-weight: 700 !important; }
+html[data-theme=night] body #materialCredits > p { color: var(--v26-ink, #efe6d8) !important; }
+
+/* v58：夜间主题会把「⚙ → 关于」的底色清成透明，下面的开局界面透上来和字叠在一起；白天夜间都固定深底浅字 */
+html body #settingsAbout:not([hidden]) { background: #0b0b10f7 !important; color: #e9e5dc !important; }
+html body #settingsAbout:not([hidden]) p { color: #e9e5dc !important; }
+html body #settingsAbout a { color: #f2c97a !important; }
+html body #settingsFullCredits { padding: 10px 18px !important; font-size: 18px !important; background: #2a2430 !important; color: #f2dda6 !important; border: 1px solid #b5965c !important; border-radius: 6px !important; cursor: pointer; }
+html body #settingsFullCredits:disabled { cursor: default; opacity: .8; }
+/* v58：完整署名页在夜间时顶部半透明、浅字压浅底；固定纸色底、深色字 */
+html body #materialCredits:not([hidden]) { background: #f6eee0 !important; }
+html body #materialCredits :is(h1, .v56-thanks, .overlay-head, .overlay-head *) { color: #4a3b2c !important; }
+html body #materialCredits .v56-thanks { color: #8a4a12 !important; }
+html[data-theme] body #materialCredits.material-credits > p { color: #4a3b2c !important; }
+html[data-theme] body #materialCredits.material-credits > p.v56-thanks { color: #8a4a12 !important; }
+/* v59：普通模式点小鲸鱼弹出的「问问它 / 换一个小模型」被下面掌握度面板 #v50Skills 的透明边缘挡住，鼠标点不到（脚本点正常）；按钮提到上层 */
+html body #v50Pet button { position: relative; z-index: 6; }
+/* v59：挑战模式小鲸鱼下面的「问问它」 */
+html body.challenge15 #v59Ask { display: block; margin: 6px auto 0; padding: 6px 18px; font-size: 22px; font-weight: 700; border-radius: 14px; background: #fff6e3; color: #6b4a1f; border: 1px solid #d9b97f; cursor: pointer; position: relative; z-index: 6; }
+html[data-theme=night] body.challenge15 #v59Ask { background: #302834; color: #f4e2bf; border-color: #a5885c; }
+/* v59：1 个学习点的自定义题库不能进卡牌挑战 */
+html body .custom-play-off { opacity: .55 !important; cursor: not-allowed !important; filter: grayscale(.6); pointer-events: auto; }

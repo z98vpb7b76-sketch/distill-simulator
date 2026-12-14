@@ -1,0 +1,513 @@
+/* v53: keep ink attached to the surface that owns it. */
+:root {
+  --v53-paper: #fffaf1;
+  --v53-ink: #4a3525;
+  --v53-muted: #715943;
+  --v53-line: #dec7a4;
+  --v53-accent: #9a5b2f;
+  --v53-dark: #25202b;
+  --v53-light: #f3e6cf;
+}
+.v53-no-break { white-space: nowrap; }
+html body :is(#llmPanel,.v53-lab) { scrollbar-width: thin; scrollbar-color: #b38b62 #e9dac5; }
+html body :is(#llmPanel,.v53-lab,#settingsDisplay) :is(input[type=checkbox],input[type=range]) { accent-color: var(--v53-accent); }
+html body :is(#llmPanel,.v53-lab) * { scrollbar-width: thin; scrollbar-color: #b38b62 #e9dac5; }
+
+html body.v50p.mode-landing { overflow-x: clip; }
+html body.v50p.mode-landing #stage {
+  width: min(1240px, 100%) !important;
+  min-width: 0 !important;
+  margin-inline: auto !important;
+  padding-inline: clamp(16px, 4vw, 48px) !important;
+  box-sizing: border-box;
+}
+html body.v50p.mode-landing #stage .setup-bar {
+  position: relative !important;
+  inset: auto !important;
+  transform: none !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  margin: 0 auto 14px;
+  padding-right: 44px;
+}
+html body.v50p.mode-landing #stage .setup-bar #v47TorchPill {
+  position: static !important;
+  transform: none !important;
+  white-space: nowrap;
+}
+html body.v50p.mode-landing #stage #openModelSettings { position: static !important; }
+html body.v50p.mode-landing .cast-preview {
+  width: min(100%, 1130px);
+  display: grid !important;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  justify-items: center;
+  gap: clamp(8px, 1vw, 16px) !important;
+}
+html body.v50p.mode-landing .cast-preview figure { width: 100% !important; min-width: 0; margin: 0; }
+html body.v50p.mode-landing .cast-preview img { width: 100% !important; }
+html body.v50p.mode-landing .cast-preview figcaption { color: var(--v53-ink) !important; }
+html body.mode-landing #stage > :is(small,.lab-link) { max-width: 100%; }
+@media (min-width: 961px) and (max-width: 1120px) {
+  html body.v50p.mode-landing #stage .setup-bar { gap: 8px !important; }
+  html body.v50p.mode-landing #stage .setup-bar button:not(#openModelSettings):not(#v47TorchPill) {
+    padding-inline: 14px !important;
+    font-size: 16px !important;
+  }
+}
+@media (max-width: 1050px) {
+  html body.v50p.mode-landing .cast-preview { grid-template-columns: repeat(4, minmax(0, 1fr)); width: min(600px, 100%); }
+  html body.v50p.mode-landing .cast-preview figure { height: 93px !important; }
+  html body.v50p.mode-landing .cast-preview img { height: 60px !important; }
+  html body.v50p.mode-landing img.v50-landpet { width: 76px !important; height: 76px !important; right: 20px !important; }
+}
+@media (max-width: 525px) {
+  html body.mode-landing .mode .v53-no-break { white-space: normal; }
+}
+html body .v50-babypick .x { display: grid; place-items: center; padding: 0; line-height: 1; }
+
+html body #settingsDisplay:not([hidden]) {
+  display: grid !important;
+  place-items: center;
+  padding: 16px !important;
+  background: #17121ab0 !important;
+}
+html body #settingsDisplay > .v53-display-card {
+  position: relative;
+  box-sizing: border-box;
+  width: min(560px, 100%) !important;
+  max-width: 100% !important;
+  padding: 22px 24px;
+  border: 1px solid var(--v53-line);
+  border-radius: 21px;
+  background: var(--v53-paper);
+  color: var(--v53-ink);
+  box-shadow: 0 14px 45px #0005;
+}
+html[data-theme=night] body #settingsDisplay > .v53-display-card { background: var(--v53-dark); color: var(--v53-light); border-color: #755f48; }
+html body #settingsDisplay .v53-display-card h1 { color: inherit !important; padding-right: 46px; }
+html body #settingsDisplay .v53-display-card p { width: 100%; padding: 10px 0 !important; background: none; border: 0; color: inherit; }
+html body #settingsDisplay .v53-display-card #settingsDisplayClose { position: absolute !important; }
+html[data-theme=night] body #settingsDisplay .v53-display-card select { background: #322a37 !important; color: var(--v53-light) !important; }
+html[data-theme=night] body #settingsHome :is(h2,button) { color: var(--v53-light) !important; }
+
+html[data-theme] body.v50p #intro .intro-center :is(h1,h2,p,.muted,.eyebrow),
+html[data-theme] body.v50p #rules .rules :is(h1,h2,.muted,summary,#startExam,#dailyLabel),
+html[data-theme] body.v50p #rules .rules .challenge-guide,
+html[data-theme] body.v50p #rules .rules .setup-exam :is(label,b,small,span),
+html[data-theme] body.v50p.mode-landing #stage .choices .mode :is(b,span,small,em) {
+  color: var(--v53-ink) !important;
+}
+html[data-theme] body.v50p #intro .exam-ticket :is(h2,p,small),
+html[data-theme] body.v50p #rules .rules .et-pill :is(b,span,small) { color: var(--v53-ink) !important; }
+html[data-theme] body.v50 #examChooser :is(.et-memory-label,.et-memory small) {
+  color: var(--v53-muted) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-theme] body.v50 #examChooser .et-memory.over :is(.et-memory-label,small) { color: #882c23 !important; }
+html[data-theme] body.v50 #examChooser :is(.et-tile,.et-mix) :is(b,small,span) { color: var(--v53-ink) !important; }
+html[data-theme] body.v50 #examChooser :is(.et-confirm,.et-mix-actions .primary) {
+  background: #f7b8a6 !important;
+  color: #61291e !important;
+  text-align: center !important;
+  justify-content: center !important;
+}
+html[data-theme=night] body.v50 #traceDialog :is(h1,h2,p,li,span,time,b) { color: var(--v53-light) !important; }
+html[data-theme=night] body.v50 #traceDialog .trace-columns > section { background: var(--v53-dark) !important; }
+
+/* Normal play: all cards share the available width, with individual hit targets. */
+html body.v50 .v50-hand {
+  left: 275px;
+  right: 365px;
+  bottom: 18px;
+  height: 336px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 14px;
+}
+html body.v50 .v50-hand > .v50-card {
+  position: relative;
+  flex: 0 1 220px;
+  min-width: 0;
+  height: 308px;
+  bottom: 0 !important;
+  transform-origin: center;
+  transition: transform .18s, box-shadow .18s;
+}
+html body.v50 .v50-hand > .v50-card:is(:hover,:focus-within,.pick) { bottom: 0 !important; transform: translateY(-8px) !important; }
+html body.v50 .v50-card .top { height: 70px; }
+html body.v50 .v50-card .ti { margin-inline: 6px; }
+html body.v50 .v50-card .ex { margin-inline: 7px; color: var(--v53-muted); }
+html body.v50 .v50-card .ops { margin: 8px 6px 0; }
+html body.v50 .v50-card .ops button { padding: 6px 8px; font-size: 16px; }
+html body.v50 .v50-card .ops button i { color: #804716; }
+html body.v50 .v50-card .ops button.hot :is(span,i) { color: #5e2419; }
+html body.v50 .v50-card .rec { right: 3px; top: -12px; padding-inline: 8px; transform: none; color: #5e2419; }
+html body.v50 .v50-skills {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-content: start;
+  top: 515px;
+  width: 640px;
+  left: calc(50% - 320px);
+  max-height: 184px;
+  overflow: auto;
+  padding: 5px;
+  gap: 8px;
+}
+html body.v50 .v50-skills::before { content: '掌握度 · ' attr(data-count) ' 个学习点'; grid-column: 1 / -1; padding: 4px 12px; justify-self: center; background: var(--v53-paper); color: var(--v53-ink); border-radius: 999px; font-size: 16px; }
+html body.v50 .v50-sk { width: auto; min-width: 0; margin: 0; padding: 5px 8px; gap: 5px; }
+html body.v50 .v50-sk :is(em,u) { font-size: 15px; }
+html body.v50 .v50-sk .bar { min-width: 35px; }
+html body.v50 #v50CoinBox { gap: 7px; white-space: nowrap; }
+html body.v50 #v50CoinBox span { font-size: 19px; }
+html body.v50 .v50-skip { left: auto; right: 42px; bottom: 378px; }
+html body.v50 #lesson:not([hidden]) {
+  display: flex !important;
+  flex-direction: column;
+  gap: 9px;
+  overflow: auto !important;
+}
+html body.v50 #lesson :is(#lessonAnswer,#lessonProgress,#lessonSteps) { position: static !important; }
+html body.v50 #lessonProgress,html body.v50 .v50-fly { white-space: nowrap; flex-shrink: 0; }
+html body.v50 #v20Chat::before,html body.v50 #v20Chat::after { display: none !important; }
+
+/* Result content and action areas scroll independently; announcements sit above the sheet. */
+html[data-theme] body.v50:not(.v50-off) #leaderboard :is(.rank-row,.rank-row *,aside,#boardSpeech,#boardReferenceNote,.rank-head) { color: var(--v53-ink) !important; }
+html[data-theme] body.v50:not(.v50-off) #leaderboard .rank-row { background: #fff !important; }
+html[data-theme] body.v50:not(.v50-off) #leaderboard .rank-row:first-child { background: #fff6c9 !important; }
+html[data-theme] body.v50:not(.v50-off) #leaderboard .rank-row.mine { background: #d9f1dd !important; }
+html[data-theme] body.v50:not(.v50-off) #leaderboard :is(#boardSort,#boardExam,#boardSpeech) { background: #fff !important; color: var(--v53-ink) !important; }
+html[data-theme] body.v50:not(.v50-off) #testQuestions :is(.question,.result-group summary,summary span,summary small,.question *) { color: var(--v53-ink) !important; }
+html[data-theme] body.v50:not(.v50-off) #testQuestions .question { background: var(--v53-paper) !important; }
+html body.v50 #testReport .test-columns > div:first-child { min-height: 0; overflow: auto !important; }
+html body.v50 #leaderboard .board-columns { grid-template-columns: minmax(0,1fr) minmax(0,550px); grid-template-rows: minmax(0,1fr); bottom: 150px !important; }
+html body.v50 #leaderboard .board-columns > * { min-width: 0; min-height: 0; }
+html body.v50 #leaderboard .board-columns > aside { transform: none; color: var(--v53-ink); }
+html body.v50 #leaderboard #lastFinal { max-height: 150px; overflow: auto; }
+html body.v50 #leaderboard .board-actions { position: sticky; bottom: 0; padding: 9px; background: #fff6c9; }
+html body.v50 #leaderboard #v30ExportTraining { position: static !important; margin: 0 !important; }
+html body.v50:has(#leaderboard:not([hidden])) :is(#leftToasts,#rightToasts),
+html body.v50:has(#testReport:not([hidden])) :is(#leftToasts,#rightToasts) {
+  position: absolute !important;
+  width: max-content !important;
+  max-width: 560px !important;
+  top: 10px !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 90;
+}
+html body.v50 :is(#testReport,#leaderboard):not([hidden]) .v53-training-status { font-size: 16px; color: var(--v53-muted); margin: 6px 0; }
+
+/* Challenge play: reserve a permanent lane for the piles and controls. */
+html body.challenge15.v51 #stage #handArea { padding-left: 287px !important; padding-right: 404px !important; }
+html body.challenge15.v51 #stage #hand { display: flex !important; justify-content: center !important; gap: 10px; }
+html body.challenge15.v51 #stage #hand .card.in-hand {
+  flex: 0 0 auto !important;
+  box-sizing: border-box;
+  width: min(214px, calc((100% - 90px) / var(--v53-hand-count, 5))) !important;
+  height: clamp(170px, 28cqw, 310px) !important;
+  max-height: 310px;
+  margin: 0 !important;
+  transform: none !important;
+  transition: translate .18s ease, box-shadow .18s ease;
+}
+html body.challenge15.v51 #stage #hand:has(> :nth-child(6)) { --v53-hand-count: 6; }
+html body.challenge15.v51 #stage #hand:has(> :nth-child(7)) { --v53-hand-count: 7; }
+html body.challenge15.v51 #stage #hand:has(> :nth-child(8)) { --v53-hand-count: 8; }
+html body.challenge15.v51 #stage #hand:has(> :nth-child(9)) { --v53-hand-count: 9; }
+html body.challenge15.v51 #stage #hand:has(> :nth-child(10)) { --v53-hand-count: 10; }
+html body.challenge15.v51 #stage #hand .card.in-hand:is(:hover,:focus-visible) { translate: 0 -18px; z-index: 30 !important; }
+html body.challenge15.v51 #stage.v24-picking #hand .card.in-hand { max-height: 260px; }
+html body.challenge15.v51 #stage #hand .card.in-hand :is(.cost,.name,.type) { overflow: visible !important; }
+html body.challenge15.v51 #stage #hand .card.in-hand .name { font-size: clamp(15px,13cqw,24px) !important; white-space: normal; line-height: 1.1; }
+html body.challenge15.v51 #stage .card .type { right: 10% !important; top: 6% !important; font-size: 7cqw !important; }
+html body.challenge15.v51 #stage .card[data-cat="教材"] { --cd: #245b90; }
+html body.challenge15.v51 #stage .card[data-cat="道具"] { --cd: #903b30; }
+html body.challenge15.v51 #stage .card[data-cat="摸牌"] { --cd: #216347; }
+html body.challenge15.v51 #stage .card[data-cat="小测"] { --cd: #805015; }
+html body.challenge15.v51 #stage .card .leaf { color: var(--v53-muted) !important; }
+html body.challenge15.v51 #stage #handLabel { left: 19px !important; top: auto !important; bottom: 247px !important; }
+html body.challenge15.v51 #stage #drawPile { left: 16px !important; }
+html body.challenge15.v51 #stage #v27ap { left: 195px !important; bottom: 29px !important; width: 80px !important; height: 80px !important; }
+html body.challenge15.v51 #stage .turn-actions { z-index: 15; position: relative; min-height: 30px; padding: 0; pointer-events: none; }
+html body.challenge15.v51 #stage #buffs { display: block; padding: 4px 11px; border-radius: 18px; background: var(--v53-paper); color: var(--v53-ink) !important; font-size: 17px !important; }
+html body.challenge15.v51 #stage #toast { position: absolute !important; top: auto !important; bottom: 14px !important; left: 50% !important; right: auto !important; transform: translateX(-50%); max-width: 55%; pointer-events: none; }
+html body.challenge15.v51 #stage #playZone:has(.v24-target-grid) { overflow: hidden !important; }
+html body.challenge15.v51 #stage #centerContent:has(.v24-target-grid) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-height: 0;
+  display: flex !important;
+  flex-direction: column;
+  justify-content: flex-start !important;
+  gap: 4px !important;
+  overflow: hidden !important;
+  padding: 8px 12px 5px !important;
+  background: var(--v53-paper) !important;
+  color: var(--v53-ink) !important;
+}
+html body.challenge15.v51 #stage #centerContent > .v24-target-grid { flex: 1 1 0; min-height: 0; width: 100%; overflow: auto !important; align-content: start; }
+html body.challenge15.v51 #stage #centerContent .v24-target-actions { flex: none; position: sticky; bottom: 0; margin: 0; background: var(--v53-paper); }
+html body.challenge15.v51 #stage #centerContent:has(.inline-picker) .inline-actions { transform: none !important; margin-top: 10px !important; }
+html[data-theme] body.challenge15.v51 #stage > header :is(a,b,span,strong,button) { color: var(--v53-ink) !important; }
+html[data-theme] body.challenge15.v51 #stage > header :is(#round,#apMeter,button) { background: var(--v53-paper) !important; }
+html[data-theme] body.challenge15.v51 #result :is(#v51Reveal,#finalReport,#fullRanks,.v51-comparison,.v27-stats > div) { color: var(--v53-ink) !important; }
+html[data-theme] body.challenge15.v51 #result :is(#v51Reveal,#finalReport,#fullRanks,.v27-stats > div) { background: var(--v53-paper) !important; }
+html[data-theme] body.challenge15.v51 #result :is(#v51FinalPlace,#v51FinalHint,h2,h3,.v27-stats b,.v27-stats span,.v27-stats small,.rank-row span,.rank-row strong,.rank-row small) { color: var(--v53-ink) !important; }
+html[data-theme] body.challenge15.v51 #result .v51-reveal-top > strong { color: #933d2d; }
+
+.v53-lab { font-family: 'Microsoft YaHei',sans-serif; }
+.v53-lab main { max-width: 1180px; padding: 14px 16px 24px; }
+.v53-lab header { margin-bottom: 9px; }
+.v53-lab .grid { grid-template-columns: minmax(310px,420px) minmax(0,1fr); gap: 12px; }
+.v53-lab .card { min-width: 0; padding: 12px 15px; }
+.v53-lab h2 { margin-bottom: 4px; }
+.v53-lab .row { margin: 4px 0; }
+.v53-lab p.note { margin: 4px 0 7px; }
+.v53-lab .leaf { padding: 3px 0; gap: 2px 8px; }
+.v53-lab .leaf input[type=range] { margin: 2px 0; }
+.v53-lab #leaves { max-height: 216px; overflow: auto; }
+.v53-lab #ask { min-width: 0; }
+.v53-lab #go { color: #4a2f14; white-space: nowrap; }
+@media (max-width: 720px) { .v53-lab .grid { grid-template-columns: 1fr; } }
+html[data-theme] body.v50p.mode-landing #stage .choices a.mode {
+  background: var(--v53-paper) !important;
+  border-color: #fff !important;
+  color: var(--v53-ink) !important;
+  text-shadow: none !important;
+}
+html[data-theme] body.v50p.mode-landing #stage .choices a.mode :is(b,span,small,em),
+html[data-theme] body.v50p.mode-landing #stage > small {
+  color: var(--v53-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+  text-shadow: none !important;
+}
+html[data-theme] body.v50p.mode-landing .cast-preview figcaption { text-shadow: none !important; }
+html body.v50p.mode-landing #stage { padding-block: 12px 24px !important; }
+html body.v50p.mode-landing #stage .choices { margin: 20px auto 8px !important; }
+html body.v50p.mode-landing #stage .choices a.mode { min-height: 0 !important; padding: 14px 20px !important; }
+html body #settingsDisplay:not([hidden]) { grid-template-columns: minmax(0,1fr); }
+html body #settingsDisplay .v53-display-card label:has(#settingSkip) { justify-content: flex-start; gap: 10px; align-items: center; }
+@media (max-width:1050px) {
+  html body.v50p.mode-landing #stage > h1 { font-size: 38px !important; padding: 9px 28px !important; }
+  html body.v50p.mode-landing #stage .choices a.mode::before { height: 46px !important; margin-bottom: 5px !important; }
+}
+html[data-theme] body.challenge15.v51 #stage #hand {
+  width: 100% !important;
+  max-width: none !important;
+}
+html[data-theme] body.challenge15.v51 #stage #hand .card.in-hand {
+  height: auto !important;
+  aspect-ratio: 214 / 317;
+  transform: none !important;
+}
+html[data-theme] body.challenge15.v51 #stage #hand .card:is(.v26-lifted,.v27-eligible) { translate: 0 -18px; }
+html body.challenge15.v51 #stage #handLabel {
+  z-index: 12 !important;
+  top: auto !important;
+  bottom: 244px !important;
+  background: var(--v53-paper) !important;
+  color: var(--v53-ink) !important;
+  height: auto !important;
+  white-space: nowrap;
+}
+html body.challenge15.v51 #stage #drawPile { box-sizing: border-box; }
+html body.challenge15.v51 #stage #v27ap { left: 202px !important; }
+html body.challenge15.v51 #stage .turn-actions { justify-content: flex-end; }
+html[data-theme=night] body.challenge15.v51 #stage #playZone :is(h1,p,.zone-star) { color: #fff0d2 !important; text-shadow: 0 1px 3px #211b21; }
+html[data-theme=night] body.challenge15.v51 #stage #guide { color: var(--v53-ink) !important; }
+html[data-theme=night] body.challenge15.v51 #stage > header :is(#skipAnimations,#viewRank,button.v20SwitchExam) {
+  background: var(--v53-dark) !important;
+  color: var(--v53-light) !important;
+}
+html[data-theme=night] body.challenge15.v51 #stage :is(#endTurn,#confirmTarget,#cancelTarget) { color: var(--v53-ink) !important; }
+html body.challenge15.v51 #stage #cancelTarget { background: var(--v53-paper) !important; }
+html[data-theme] body.v50 #lesson :is(.lesson-head,#lessonProgress,#lessonMode,#lessonQuestion,#lessonSteps,#lessonCost,#lessonAnswer) {
+  color: var(--v53-ink) !important;
+}
+html[data-theme] body.v50 #lesson #lessonSteps li { color: var(--v53-ink) !important; }
+html[data-theme] body.v50 #lesson #lessonAnswer { flex-shrink: 0; }
+html body.v50 .v50-hand .v50-card .top span { color: #29465e; }
+html body.v50 .v50-hand .v50-card .ti { color: var(--v53-ink); }
+
+/* Explicit contrast for panels that the legacy night skin also targets. */
+html[data-theme] body.v50p.challenge15 #rules .rules {
+  background: var(--v53-paper) !important;
+  color: var(--v53-ink) !important;
+  border-color: #fff !important;
+}
+html[data-theme] body.v50p.challenge15 #rules .rules :is(.teacher-option,.demo-link,#deckSource,#editDeck,#openCustomLibrary) {
+  background: #fff !important;
+  color: var(--v53-ink) !important;
+  border-color: var(--v53-line) !important;
+}
+html[data-theme] body.v50p.challenge15 #rules .rules :is(.teacher-start-heading b,.teacher-start-heading span,.teacher-option b,#v51DailyInfo,#v51DailyBest,details li,details p) { color: var(--v53-ink) !important; }
+html[data-theme] body.v50p.challenge15 #rules .rules #daily { background: #c0e2ff !important; color: var(--v53-ink) !important; }
+html[data-theme] body.v50:not(.v50-off) #leaderboard .board-columns > aside {
+  background: #fff6c9 !important;
+  color: var(--v53-ink) !important;
+  transform: none !important;
+}
+html[data-theme] body.v50:not(.v50-off) #leaderboard :is(#roundBest,#roundSummary,#boardSpeech,#lastFinal,#lastFinal p,#storageNotice) { color: var(--v53-ink) !important; }
+html[data-theme] body.v50:not(.v50-off) #miniBoard :is(p,span,small) {
+  color: var(--v53-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-theme] body.v50:not(.v50-off) #leaderboard #boardContinue,
+html[data-theme] body.v50:not(.v50-off) #testReport #reportFinal { color: #582820 !important; }
+html[data-theme] body.v50:not(.v50-off) #testReport #testKind { background: #9ecbff; color: #263a56 !important; }
+html[data-theme] body.v50 #intro #startPlan { color: #532c21 !important; }
+html[data-theme] body.challenge15.v51 #stage #handArea #hand .card.in-hand {
+  transform: none !important;
+  rotate: none !important;
+}
+html[data-theme] body.challenge15.v51 #stage #center:has(.v24-target-grid) { position: relative; z-index: 20 !important; }
+html[data-theme] body.challenge15.v51 #stage #center:has(.v24-target-grid) #playZone {
+  border-color: #fff !important;
+}
+html[data-theme] body.challenge15.v51 #stage .v24-target-card { background: #fff5df !important; color: var(--v53-ink) !important; }
+html[data-theme] body.challenge15.v51 #stage .v24-target-card.selected { background: #ffe9aa !important; }
+/* 学习点卡底色是浅色，game.css 用 --v27-ink/--v27-sub 给字上色，夜间这两个变量是浅色，字会看不见 */
+html[data-theme] body.challenge15.v51 #stage .v24-target-card b { color: var(--v53-ink) !important; }
+html[data-theme] body.challenge15.v51 #stage .v24-target-card :is(span, i) { color: var(--v53-muted) !important; }
+html[data-theme] body.challenge15.v51 #stage #confirmTarget:not(:disabled) { color: #2f543e !important; }
+html[data-theme] body.challenge15.v51 #stage #centerContent #cancelTarget { color: var(--v53-ink) !important; }
+html[data-theme] body.challenge15.v51 #result :is(.v27-tips li,.v27-vs,.note,summary,.question-list .right,.question-list .wrong) { color: var(--v53-ink) !important; }
+html[data-theme] body.challenge15.v51 #result .note { background: #fff7e7 !important; }
+html body.challenge15.v51 #stage #handArea:not(:has(#hand .card)) #handLabel { opacity: .85; }
+@media (max-height: 735px) {
+  html body.v50p.mode-landing #stage .choices a.mode { padding: 9px 16px !important; }
+  html body.v50p.mode-landing #stage .choices .mode > span { margin-block: 0 !important; line-height: 1.25 !important; }
+  html body.v50p.mode-landing #stage .choices .mode > b { margin: 5px 0 !important; font-size: 26px !important; }
+  html body.v50p.mode-landing #stage .choices .mode > em { margin-top: 6px !important; padding: 8px 22px !important; }
+  html body.v50p.mode-landing .cast-preview { margin-block: 10px 4px !important; }
+}
+html[data-theme] body.v50p.challenge15 #rules .rules .teacher-option.compact[data-teacher],
+html[data-theme] body.v50p.challenge15 #rules .rules :is(#deckSource,#editDeck,#openCustomLibrary),
+html[data-theme] body.v50p.challenge15 #rules .rules #v51Daily #daily {
+  background: #fffaf1 !important;
+  color: var(--v53-ink) !important;
+  border-color: var(--v53-line) !important;
+}
+html[data-theme] body.v50p.challenge15 #rules .rules > p { color: var(--v53-ink) !important; }
+html[data-theme] body.v50 #examChooser .et-memory :is(.et-memory-caption,.et-memory-label,small) {
+  color: var(--v53-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-theme] body.v50 #examChooser .et-memory.over :is(.et-memory-caption,.et-memory-label,small) { color: #882c23 !important; }
+html[data-theme] body.v50 #examChooser :is(.et-mix .et-btn,.et-choose button,.et-pick-actions button,button[data-confirm]) {
+  text-align: center !important;
+  justify-content: center !important;
+}
+html[data-theme] body.v50 #v20Chat :is(#v20ChatHead,#v20ChatHead *) {
+  color: var(--v53-ink) !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html[data-theme] body.v50 #v20Chat #v20ChatHead :is(button,span) { text-shadow: none !important; }
+html[data-theme] body.challenge15.v51 #result .result-columns {
+  background: #fff8ec !important;
+  border: 1px solid var(--v53-line) !important;
+}
+html[data-theme] body.challenge15.v51 #result .result-columns :is(h2,label,small) { color: var(--v53-muted) !important; }
+html[data-theme] body.challenge15.v51 #result :is(.score-big small,.v51-reveal-top small) { color: var(--v53-ink) !important; }
+html[data-theme] body.challenge15.v51 #result .overlay-head .eyebrow { color: var(--v53-muted) !important; }
+html[data-theme] body.challenge15.v51 #stage .card .type {
+  color: #403227 !important;
+  text-shadow: none !important;
+  text-align: right;
+}
+html body.v50:has(#leaderboard:not([hidden])) :is(#leftToasts,#rightToasts),
+html body.v50:has(#testReport:not([hidden])) :is(#leftToasts,#rightToasts) {
+  top: auto !important;
+  bottom: 20px !important;
+  transform: none !important;
+}
+html body.v50:has(:is(#leaderboard,#testReport):not([hidden])) #leftToasts { left: 155px !important; }
+html body.v50:has(:is(#leaderboard,#testReport):not([hidden])) #rightToasts { left: auto !important; right: 155px !important; }
+html body.v50:has(:is(#leaderboard,#testReport):not([hidden])) .toast-stack .toast:not(:last-child) { display: none; }
+html body.v53-lab { scrollbar-width: thin; scrollbar-color: #b38b62 #e9dac5; }
+html body.v53-lab :is(input[type=checkbox],input[type=range]) { accent-color: #ae7949; }
+html body.v53-lab #leaves { scrollbar-width: thin; scrollbar-color: #b38b62 #453641; }
+html body.v53-lab #ask::placeholder { color: var(--sub); opacity: 1; }
+@media (max-height:735px) {
+  .v53-lab #leaves { max-height: 130px; }
+  .v53-lab #chart { height: 185px; }
+}
+html[data-theme] body.v50 #examChooser .et-bar { background: var(--v53-paper) !important; color: var(--v53-ink) !important; }
+html[data-theme] body.v50 #examChooser .et-bar button[data-mixgo] {
+  display: inline-flex;
+  justify-content: center !important;
+  align-items: center;
+  text-align: center !important;
+  background: #f7b8a6 !important;
+  color: #61291e !important;
+}
+html[data-theme] body.v50 #examChooser .et-bar :is(span,small) { color: var(--v53-ink) !important; }
+html[data-theme] body.challenge15.v51 #v51Pet :is(#v51BabyName,small) {
+  background: var(--v53-paper);
+  color: var(--v53-ink) !important;
+  text-shadow: none !important;
+}
+html[data-theme] body.v50p.challenge15.v51 #stage #rules .rules .teacher-option.compact {
+  background: #fffaf1 !important;
+  color: var(--v53-ink) !important;
+}
+html[data-theme] body.v50p.challenge15.v51 #stage #rules .rules .teacher-option.compact[aria-pressed=true] {
+  border-color: #d8aa5d !important;
+}
+html[data-theme] body.v50p.mode-landing #stage .choices .mode > span .v53-no-break { display: block !important; margin: 0 !important; min-height: 0 !important; }
+@media (max-height:735px) and (max-width:1050px) {
+  html body.v50p.mode-landing .cast-preview figure { height: 77px !important; }
+  html body.v50p.mode-landing .cast-preview img { height: 47px !important; }
+  html body.v50p.mode-landing #stage .choices a.mode::before { height: 38px !important; }
+  html body.v50p.mode-landing #stage > h1 { line-height: 1.25; }
+  .v53-lab #leaves { max-height: 116px; }
+}
+.trace-columns .spend-modelQuestions { background: #b47d48; }
+html[data-theme] body.v50 #traceDialog .trace-columns > section {
+  background: var(--v53-dark) !important;
+  color: var(--v53-light) !important;
+}
+html[data-theme] body.v50 #traceDialog .trace-columns > section :is(h2,p,li,span,time,b) {
+  color: var(--v53-light) !important;
+}
+html[data-theme] body.v50 #traceDialog .trace-difference {
+  background: var(--v53-paper) !important;
+  color: var(--v53-ink) !important;
+}
+html[data-theme] body.v50 dialog#v42AfterFinalSave {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: auto;
+  width: min(520px, calc(100vw - 36px)) !important;
+  max-height: calc(100vh - 36px);
+  padding: 24px !important;
+  border: 1px solid var(--v53-line);
+  border-radius: 20px;
+  background: var(--v53-paper) !important;
+  color: var(--v53-ink) !important;
+}
+html[data-theme=night] body.v50 dialog#v42AfterFinalSave {
+  background: var(--v53-dark) !important;
+  color: var(--v53-light) !important;
+  border-color: #755f48;
+}
+html[data-theme] body.v50 #v42AfterFinalSave :is(h2,p,label) { color: inherit !important; }
+html[data-theme] body.v50 #v42AfterFinalSave h2 { padding-right: 38px; margin: 0 0 12px; font-size: 23px; }
+html[data-theme] body.v50 #v42AfterFinalSave label { display: grid; gap: 5px; }
+html[data-theme] body.v50 #v42AfterFinalSave input { width: 100%; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--v53-line); background: var(--v53-paper); color: var(--v53-ink); font: inherit; }
+html[data-theme] body.v50 #v42AfterFinalSave .v36-save-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; }
+html[data-theme] body.v50 #v42AfterFinalSave button { border: 1px solid var(--v53-line); border-radius: 12px; padding: 8px 12px; background: var(--v53-paper) !important; color: var(--v53-ink) !important; font: inherit; }
+html[data-theme] body.v50 #v42AfterFinalSave .v30-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border-radius: 50%; line-height: 1; }
+html[data-theme] body.v50 #v42AfterFinalSave .v36-save-actions button:first-child:not(:disabled) { background: #ffb6a4 !important; color: #5e291f !important; }

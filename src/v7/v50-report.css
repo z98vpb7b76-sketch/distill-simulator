@@ -1,0 +1,89 @@
+/* 资源圆体 Resource Han Rounded（SIL OFL 1.1，许可见 assets/fonts/ResourceHanRounded/） */
+@font-face{font-family:'ResourceHanRounded';src:url('../../assets/fonts/ResourceHanRounded/ResourceHanRoundedCN-Regular.woff2') format('woff2');font-weight:400 600;font-display:swap}@font-face{font-family:'ResourceHanRounded';src:url('../../assets/fonts/ResourceHanRounded/ResourceHanRoundedCN-Bold.woff2') format('woff2');font-weight:700 900;font-display:swap}
+/* v50 成绩页 + 排行榜：贴纸风，分数揭晓动画，小团子按成绩换表情。只改外观，内容和按钮仍由旧逻辑填。 */
+html body.v50:not(.v50-off) #testReport,html body.v50:not(.v50-off) #leaderboard{position:absolute!important;inset:0!important;padding:0!important;border-radius:0!important;background:rgba(60,34,20,.55)!important;backdrop-filter:blur(6px);color:#6b4a36!important;font-family:'ResourceHanRounded','YouYuan','幼圆','Microsoft YaHei',sans-serif!important;text-align:left}
+html body.v50:not(.v50-off) #testReport *,html body.v50:not(.v50-off) #leaderboard *{font-family:inherit!important}
+/* 主卡片 */
+html body.v50:not(.v50-off) #testReport:before,html body.v50:not(.v50-off) #leaderboard:before{content:'';position:absolute;left:150px;top:80px;width:1620px;height:900px;border-radius:44px;background:#fffaf1;border:6px solid #fff;box-shadow:0 10px 0 rgba(140,96,60,.35),0 40px 80px rgba(30,15,5,.45);transform:rotate(-.6deg);animation:v50pop .45s cubic-bezier(.2,1.4,.4,1) both}
+html body.v50:not(.v50-off) #testReport>*,html body.v50:not(.v50-off) #leaderboard>*{position:absolute;z-index:1}
+/* 顶部 */
+html body.v50:not(.v50-off) #testReport .overlay-head{left:190px;right:230px;top:58px;display:flex;justify-content:space-between;align-items:center;height:auto;padding:0;border:0;background:none}
+html body.v50:not(.v50-off) #testKind{padding:10px 28px;border-radius:999px;background:#6aa8ff;color:#fff!important;font-size:24px;font-weight:700;border:5px solid #fff;box-shadow:0 5px 0 rgba(140,96,60,.3);transform:rotate(-2deg)}
+html body.v50:not(.v50-off) #testCost{padding:8px 22px;border-radius:999px;background:#fff;color:#8a6a4a!important;font-size:19px;border:4px solid #f0d9b5}
+html body.v50:not(.v50-off) #testTitle{left:0;right:0;top:130px;text-align:center;font-size:30px!important;color:#8a6a4a!important;font-weight:700}
+/* 左栏：分数印章 + 小团子 + 建议 */
+html body.v50:not(.v50-off) #testReport .test-columns{left:200px;right:200px;top:190px;bottom:170px;height:auto!important;display:grid!important;grid-template-columns:600px 1fr;gap:40px}
+html body.v50:not(.v50-off) #testReport .test-columns>div:first-child{height:auto!important;overflow:visible!important;padding:0!important;display:flex;flex-direction:column;align-items:center;text-align:center}
+html body.v50:not(.v50-off) #testScore{display:grid;place-items:center;width:250px;height:250px;margin:0 auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#fff6d8 55%,#ffe0a0 100%);border:8px solid #fff;box-shadow:0 0 0 6px var(--ring,#ffd76b),0 10px 0 rgba(140,96,60,.3),0 20px 40px rgba(60,30,10,.3);font-size:76px!important;font-weight:700;color:var(--ink,#e0901a)!important;letter-spacing:-2px;transform:rotate(-6deg);animation:v50stamp .6s .25s cubic-bezier(.2,1.6,.4,1) both;font-family:'ResourceHanRounded','YouYuan','幼圆','Microsoft YaHei',sans-serif!important}
+html body.v50:not(.v50-off) #testReport.mood-great #testScore{--ring:#8fd9a0;--ink:#3f9a5a}
+html body.v50:not(.v50-off) #testReport.mood-bad #testScore{--ring:#ff9a8b;--ink:#e0685a}
+html body.v50:not(.v50-off) #testBreakdown{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+html body.v50:not(.v50-off) #testBreakdown p{margin:0!important;padding:5px 16px;border-radius:999px;background:#fff;border:3px solid #f0d9b5;font-size:18px;font-weight:700;color:#6b4a36!important}
+html body.v50:not(.v50-off) #testReport .report-student{position:relative;display:flex!important;align-items:center;gap:6px;margin-top:18px;width:100%}
+html body.v50:not(.v50-off) #testReport .report-student img{display:none!important}
+html body.v50:not(.v50-off) .v50-rpet{flex:none;width:190px;height:190px;filter:drop-shadow(0 0 20px rgba(255,214,140,.9)) drop-shadow(0 8px 8px rgba(80,40,10,.3));animation:v50float 3s ease-in-out infinite}
+html body.v50:not(.v50-off) #testReport.mood-great .v50-rpet{animation:v50yay .7s .8s ease-out both,v50float 3s 1.6s ease-in-out infinite}
+html body.v50:not(.v50-off) #testReport.mood-bad .v50-rpet{animation:v50sad 2.6s ease-in-out infinite}
+html body.v50:not(.v50-off) #testSpeech{flex:1;margin:0!important;padding:16px 20px;border-radius:24px;background:#fff;border:4px solid #fff;box-shadow:0 5px 0 rgba(140,96,60,.3);font-size:21px;line-height:1.5;color:#6b4a36!important;text-align:left;position:relative}
+html body.v50:not(.v50-off) #testSpeech:before{content:'';position:absolute;left:-14px;top:40%;width:24px;height:24px;background:#fff;transform:rotate(45deg)}
+html body.v50:not(.v50-off) #testAdvice{margin:18px 0 0!important;padding:16px 20px 16px 64px;border-radius:24px;background:#fff6c9;font-size:19px;line-height:1.55;color:#6b4a36!important;text-align:left;position:relative;transform:rotate(1deg);box-shadow:0 6px 14px rgba(60,30,10,.18)}
+html body.v50:not(.v50-off) #testAdvice:before{content:'老师说';position:absolute;left:12px;top:14px;width:44px;font-size:14px;font-weight:700;color:#ff7a6b;line-height:1.2}
+/* 右栏：各学习点 */
+html body.v50:not(.v50-off) #testQuestions{height:auto!important;max-height:none!important;overflow:auto;padding:6px 14px 6px 6px}
+html body.v50:not(.v50-off) #testQuestions .result-group,html body.v50:not(.v50-off) #testQuestions>details{margin:0 0 12px!important;border-radius:22px!important;background:#fff!important;border:4px solid #fff!important;box-shadow:0 5px 0 rgba(140,96,60,.25)!important;overflow:hidden;animation:v50slide .4s both}
+html body.v50:not(.v50-off) #testQuestions summary{padding:14px 20px!important;font-size:20px!important;color:#6b4a36!important;cursor:pointer;background:#fffaf1!important}
+html body.v50:not(.v50-off) #testQuestions .question{border-radius:16px!important;margin:8px 14px!important;background:#fffaf1!important;border:2px dashed #f0d9b5!important;font-size:17px!important}
+html body.v50:not(.v50-off) #testQuestions .question *{color:#6b4a36!important}
+/* 按钮 */
+html body.v50:not(.v50-off) #testReport .actions{left:150px!important;right:150px!important;bottom:110px!important;top:auto!important;height:auto;min-height:0!important;padding:0!important;background:none!important;display:flex!important;justify-content:center;gap:18px}
+html body.v50:not(.v50-off) #testReport .actions button,html body.v50:not(.v50-off) #leaderboard .board-actions button,html body.v50:not(.v50-off) #leaderboard .overlay-head button{padding:14px 30px!important;border-radius:999px!important;background:#fff!important;border:4px solid #f0d9b5!important;color:#6b4a36!important;font-size:22px!important;font-weight:700!important;box-shadow:0 5px 0 rgba(140,96,60,.3)!important;cursor:pointer;transition:transform .15s}
+html body.v50:not(.v50-off) #testReport .actions button:hover,html body.v50:not(.v50-off) #leaderboard button:hover{transform:translateY(-3px)}
+html body.v50:not(.v50-off) #testReport #reportFinal,html body.v50:not(.v50-off) #leaderboard #boardContinue{background:#ff9a8b!important;color:#fff!important;border-color:#fff!important;box-shadow:0 6px 0 #e0685a!important}
+html body.v50:not(.v50-off) #testReport #repairReport{background:#ffd76b!important;color:#8a5a12!important;border-color:#fff!important;box-shadow:0 6px 0 #e0a030!important}
+/* 彩带 */
+.v50-confetti{position:absolute;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.v50-confetti i{position:absolute;top:-30px;width:16px;height:24px;border-radius:4px;animation:v50fall linear forwards}
+/* 排行榜 */
+html body.v50:not(.v50-off) #leaderboard .overlay-head{left:200px;right:200px;top:110px;display:flex;justify-content:space-between;align-items:flex-start;padding:0;border:0;background:none}
+html body.v50:not(.v50-off) #leaderboard .overlay-head>div:last-child{display:flex;gap:12px}
+html body.v50:not(.v50-off) #boardTitle{font-size:34px!important;color:#6b4a36!important}
+html body.v50:not(.v50-off) #leaderboard select{padding:8px 14px;border-radius:999px;border:3px solid #f0d9b5;background:#fff;color:#6b4a36;font-size:17px}
+html body.v50:not(.v50-off) #boardReferenceNote{font-size:16px!important;color:#b08a6a!important}
+html body.v50:not(.v50-off) #leaderboard .board-columns{left:200px;right:200px;top:230px;bottom:110px;display:grid!important;grid-template-columns:1fr 520px;gap:36px;height:auto!important}
+html body.v50:not(.v50-off) #leaderboard .board-columns>div:first-child{overflow:auto;padding-right:10px}
+html body.v50:not(.v50-off) #leaderboard .rank-head{font-size:16px!important;color:#b08a6a!important;padding:0 18px 6px!important}
+html body.v50:not(.v50-off) #leaderboard .rank-row{margin:0 0 10px!important;padding:12px 18px!important;border-radius:999px!important;background:#fff!important;border:4px solid #fff!important;box-shadow:0 5px 0 rgba(140,96,60,.22)!important;font-size:19px!important;animation:v50slide .4s both}
+html body.v50:not(.v50-off) #leaderboard .rank-row:nth-child(1){background:#fff6c9!important}
+html body.v50:not(.v50-off) #leaderboard .board-columns>aside{padding:26px 26px 20px;border-radius:32px;background:#fff6c9;transform:rotate(1.2deg);box-shadow:0 10px 24px rgba(60,30,10,.22);overflow:auto;text-align:center}
+html body.v50:not(.v50-off) #leaderboard .board-columns>aside .eyebrow{color:#ff7a6b!important;font-weight:700}
+html body.v50:not(.v50-off) #roundBest{font-size:56px!important;color:#e0901a!important;margin:4px 0!important}
+html body.v50:not(.v50-off) #leaderboard .report-student img{display:none!important}
+html body.v50:not(.v50-off) #leaderboard .report-student{display:flex!important;align-items:center;gap:8px;text-align:left}
+html body.v50:not(.v50-off) #leaderboard .v50-rpet{width:150px;height:150px}
+html body.v50:not(.v50-off) #boardSpeech{padding:12px 16px;border-radius:20px;background:#fff;font-size:18px!important}
+html body.v50:not(.v50-off) #leaderboard .board-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+html body.v50:not(.v50-off) #leaderboard .board-actions button{padding:10px 18px!important;font-size:17px!important}
+@keyframes v50pop{0%{opacity:0;transform:scale(.85) rotate(-.6deg)}100%{opacity:1;transform:scale(1) rotate(-.6deg)}}
+@keyframes v50stamp{0%{opacity:0;transform:scale(2.2) rotate(-20deg)}70%{opacity:1;transform:scale(.92) rotate(-4deg)}100%{transform:scale(1) rotate(-6deg)}}
+@keyframes v50slide{0%{opacity:0;transform:translateX(40px)}100%{opacity:1;transform:none}}
+@keyframes v50sad{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(4px) rotate(-3deg)}}
+@keyframes v50fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(1150px) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){html body.v50 #testReport *,html body.v50 #leaderboard *,html body.v50 #testReport:before,html body.v50 #leaderboard:before{animation:none!important}}
+html body.v50:not(.v50-off) #testQuestions summary i{background:#f3e2c8!important;border-radius:8px!important;border:0!important;height:14px!important}
+html body.v50:not(.v50-off) #testQuestions summary i i{background:repeating-linear-gradient(45deg,#8fd9a0 0 10px,#b4ecc0 10px 20px)!important;border-radius:8px!important}
+html body.v50:not(.v50-off) #leaderboard .board-columns{bottom:120px}
+html body.v50:not(.v50-off) #leaderboard .board-columns>aside{padding:20px 22px 16px;max-height:100%;box-sizing:border-box}
+html body.v50:not(.v50-off) #roundBest{font-size:44px!important}
+html body.v50:not(.v50-off) #leaderboard .v50-rpet{width:120px;height:120px}
+html body.v50:not(.v50-off) #leaderboard .board-actions button{padding:8px 14px!important;font-size:16px!important}
+html body.v50:not(.v50-off) #testQuestions .result-track{display:block;flex:1;max-width:260px;height:16px!important;border-radius:8px!important;background:#f3e2c8!important;border:0!important;overflow:hidden}
+html body.v50:not(.v50-off) #testQuestions .result-track i{display:block;height:100%;border-radius:8px;background:repeating-linear-gradient(45deg,#8fd9a0 0 10px,#b4ecc0 10px 20px)!important}
+html body.v50:not(.v50-off) #testQuestions .result-group.weak .result-track i{background:repeating-linear-gradient(45deg,#ffa98f 0 10px,#ffc8b4 10px 20px)!important}
+html body.v50:not(.v50-off) #testQuestions .result-group.weak>summary b{color:#e0685a!important}
+html body.v50:not(.v50-off) #leaderboard .board-columns{bottom:130px}
+html body.v50:not(.v50-off) span.v50-rpet{position:relative;display:inline-block;flex:none;width:190px;height:190px;filter:none}
+html body.v50:not(.v50-off) span.v50-rpet img{display:block!important;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(80,40,10,.3))}
+html body.v50:not(.v50-off) span.v50-rpet i{position:absolute;right:-4px;top:-6px;font-style:normal;font-size:38px;color:#ffd76b;text-shadow:0 0 10px #fff3b0}
+html body.v50:not(.v50-off) span.v50-rpet.mood-bad img{filter:saturate(.7) drop-shadow(0 8px 8px rgba(80,40,10,.3));transform:rotate(-5deg)}
+html body.v50:not(.v50-off) #leaderboard span.v50-rpet{width:120px;height:120px}
+html body.v50:not(.v50-off) #testReport .report-student span.v50-rpet img,html body.v50:not(.v50-off) #leaderboard .report-student span.v50-rpet img{display:block!important}
